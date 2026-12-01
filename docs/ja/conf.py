@@ -141,17 +141,48 @@ def _write_version_includes(app: Any, config: Any) -> None:
 def _add_partial_target_tags(app: Any) -> None:
     """SOC tags that the full docs build learns from the toolchain headers.
 
-    The Pages build does not compile a dummy project. ESP32-S3 has USB OTG,
-    USB Serial/JTAG, a 40 MHz crystal, and two CPU cores.
+    The Pages build does not compile a dummy project. These match ESP32-S3
+    caps used by the translated pages (USB, PSRAM, sleep, GPIO, Xtensa).
     """
     if app.config.idf_target == 'esp32s3':
-        app.tags.add('SOC_USB_OTG_SUPPORTED')
-        app.tags.add('SOC_USB_SERIAL_JTAG_SUPPORTED')
-        app.tags.add('SOC_XTAL_SUPPORT_40M')
+        for tag in (
+            'CONFIG_IDF_TARGET_ARCH_XTENSA',
+            'SOC_USB_OTG_SUPPORTED',
+            'SOC_USB_OTG_CONSOLE_SUPPORTED',
+            'SOC_USB_SERIAL_JTAG_SUPPORTED',
+            'SOC_XTAL_SUPPORT_40M',
+            'SOC_SPIRAM_SUPPORTED',
+            'SOC_SPIRAM_XIP_SUPPORTED',
+            'SOC_LCDCAM_CAM_SUPPORTED',
+            'SOC_RTCIO_INPUT_OUTPUT_SUPPORTED',
+            'SOC_RTCIO_WAKE_SUPPORTED',
+            'SOC_RTCIO_HOLD_SUPPORTED',
+            'SOC_RTC_FAST_MEM_SUPPORTED',
+            'SOC_RTC_SLOW_MEM_SUPPORTED',
+            'SOC_WIFI_SUPPORTED',
+            'SOC_BT_SUPPORTED',
+            'SOC_HP_CPU_HAS_MULTIPLE_CORES',
+            'SOC_ULP_SUPPORTED',
+            'SOC_ULP_FSM_SUPPORTED',
+            'SOC_RISCV_COPROC_SUPPORTED',
+            'SOC_PM_SUPPORT_EXT0_WAKEUP',
+            'SOC_PM_SUPPORT_EXT1_WAKEUP',
+            'SOC_PM_SUPPORT_TOUCH_SENSOR_WAKEUP',
+            'SOC_GPIO_SUPPORT_HP_PERIPH_PD_SLEEP_WAKEUP',
+            'SOC_UART_WAKEUP_SUPPORT_ACTIVE_THRESH_MODE',
+            'SOC_MEMPROT_SUPPORTED',
+            'SOC_BOD_SUPPORTED',
+            'SOC_CPU_HAS_FPU',
+            'SOC_SIMD_INSTRUCTION_SUPPORTED',
+        ):
+            app.tags.add(tag)
         # Normally filled from soc_caps.h by the docs build. ESP32-S3 has two cores.
         from esp_docs.esp_extensions.format_esp_target import sub
 
         sub.add_pair('{IDF_TARGET_SOC_CPU_CORES_NUM}', '2')
+        # Filled from sdkconfig in a full docs build. ESP32-S3 ROM offset is 0x0.
+        sub.add_pair('{IDF_TARGET_CONFIG_BOOTLOADER_OFFSET_IN_FLASH}', '0x0')
+        sub.add_pair('{IDF_TARGET_CONFIG_PARTITION_TABLE_OFFSET}', '0x8000')
 
 
 def setup(app: Any) -> None:  # noqa: F811

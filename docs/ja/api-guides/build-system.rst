@@ -815,15 +815,15 @@ CMake は通常、リンカのコマンドラインでコンポーネントラ�
 
 .. highlight:: cmake
 
-The ESP-IDF CMake helper function ``idf_component_add_link_dependency`` adds a link-only dependency between one component and another. In almost all cases, it is better to use the ``PRIV_REQUIRES`` feature in ``idf_component_register`` to create a dependency. However, in some cases, it's necessary to add the link-time dependency of another component to this component, i.e., the reverse order to ``PRIV_REQUIRES`` （例: 英語版の `SPI Flash ドライバーの上書き <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/spi_flash/spi_flash_override_driver.html>`_）。
+ESP-IDF の CMake ヘルパー関数 ``idf_component_add_link_dependency`` は、あるコンポーネントから別のコンポーネントへの、リンクだけの依存を追加します。ほとんどの場合、依存を作るには ``idf_component_register`` の ``PRIV_REQUIRES`` を使う方が適切です。ただし、このコンポーネントへ、別のコンポーネントのリンク時の依存を足す必要があることがあります。``PRIV_REQUIRES`` とは逆の向きです（例: 英語版の `SPI Flash ドライバーの上書き <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/spi_flash/spi_flash_override_driver.html>`_）。
 
-To make another component depend on this component at link time::
+別のコンポーネントが、リンク時にこのコンポーネントへ依存するようにするには、次のように書きます::
 
   idf_component_add_link_dependency(FROM other_component)
 
-Place this line after the line with ``idf_component_register``.
+この行は、``idf_component_register`` のある行のあとに置きます。
 
-It's also possible to specify both components by name::
+両方のコンポーネントを名前で指定することもできます::
 
   idf_component_add_link_dependency(FROM other_component TO that_component)
 
@@ -831,56 +831,56 @@ It's also possible to specify both components by name::
 .. _override_project_config:
 .. _プロジェクトの一部を上書きする:
 
-Overriding Parts of the Project
-===============================
+プロジェクトの一部を上書きする
+==================================
 
 .. _project_include.cmake:
 
 Project_include.cmake
 ---------------------
 
-For components that have build requirements that must be evaluated before any component CMakeLists files are evaluated, you can create a file called ``project_include.cmake`` in the component directory. This CMake file is included when ``project.cmake`` is evaluating the entire project.
+コンポーネントの CMakeLists を評価する前にビルド要件を評価しなければならないコンポーネントでは、コンポーネントディレクトリに ``project_include.cmake`` というファイルを作れます。この CMake ファイルは、``project.cmake`` がプロジェクト全体を評価するときにインクルードされます。
 
-``project_include.cmake`` files are used inside ESP-IDF, for defining project-wide build features such as ``esptool`` command line arguments and the ``bootloader`` "special app".
+ESP-IDF の内部では、``project_include.cmake`` を使って、``esptool`` のコマンドライン引数や ``bootloader`` の「特別な app」など、プロジェクト全体のビルド機能を定義しています。
 
-Unlike component ``CMakeLists.txt`` files, when including a ``project_include.cmake`` file the current source directory (``CMAKE_CURRENT_SOURCE_DIR`` and working directory) is the project directory. Use the variable ``COMPONENT_DIR`` for the absolute directory of the component.
+コンポーネントの ``CMakeLists.txt`` とは違い、``project_include.cmake`` をインクルードしているときの現在のソースディレクトリ（``CMAKE_CURRENT_SOURCE_DIR`` と作業ディレクトリ）は、プロジェクトディレクトリです。コンポーネントの絶対パスには、変数 ``COMPONENT_DIR`` を使います。
 
-Note that ``project_include.cmake`` isn't necessary for the most common component uses, such as adding include directories to the project, or ``LDFLAGS`` to the final linking step. These values can be customized via the ``CMakeLists.txt`` file itself. 詳細は `任意のプロジェクト変数`_ を参照してください。
+インクルードディレクトリをプロジェクトへ足す、最終リンクへ ``LDFLAGS`` を足す、といったよくある用途では、``project_include.cmake`` は必要ありません。これらの値は ``CMakeLists.txt`` 自身でカスタマイズできます。詳細は `任意のプロジェクト変数`_ を参照してください。
 
-``project_include.cmake`` files are included in the order given in ``BUILD_COMPONENTS`` variable (as logged by CMake). This means that a component's ``project_include.cmake`` file will be included after it's all dependencies' ``project_include.cmake`` files, unless both components are part of a dependency cycle. This is important if a ``project_include.cmake`` file relies on variables set by another component. See also :ref:`above <component-requirements-implementation>`.
+``project_include.cmake`` は、``BUILD_COMPONENTS`` 変数の順序（CMake がログに出す順序）でインクルードされます。そのため、両方のコンポーネントが依存の循環に入っていない限り、あるコンポーネントの ``project_include.cmake`` は、その依存すべての ``project_include.cmake`` のあとにインクルードされます。``project_include.cmake`` が別のコンポーネントの設定した変数に頼る場合、この順序は重要です。:ref:`上記 <component-requirements-implementation>` も参照してください。
 
-Take great care when setting variables or targets in a ``project_include.cmake`` file. As the values are included in the top-level project CMake pass, they can influence or break functionality across all components!
+``project_include.cmake`` で変数やターゲットを設定するときは、十分に注意してください。値は最上位プロジェクトの CMake 処理に取り込まれるため、すべてのコンポーネントの動作に影響したり、壊したりすることがあります。
 
 
 Kconfig.projbuild
 -----------------
 
-This is an equivalent to ``project_include.cmake`` for :ref:`component-configuration` Kconfig files. If you want to include configuration options at the top level of menuconfig, rather than inside the "Component Configuration" sub-menu, then these can be defined in the Kconfig.projbuild file alongside the ``CMakeLists.txt`` file.
+これは、:ref:`コンポーネントの設定 <component-configuration>` の Kconfig に対する、``project_include.cmake`` に相当するファイルです。設定オプションを "Component Configuration" サブメニューの中ではなく、menuconfig の最上位に含めたいときは、``CMakeLists.txt`` と並べた Kconfig.projbuild に定義できます。
 
-Take care when adding configuration values in this file, as they will be included across the entire project configuration. Where possible, it's generally better to create a Kconfig file for :ref:`component-configuration`.
+このファイルに設定値を足すときは注意してください。プロジェクト設定の全体に含まれることになります。可能な場合は、:ref:`コンポーネントの設定 <component-configuration>` 用の Kconfig を作る方が、一般的には適切です。
 
 詳細は、英語版の `Kconfig ファイル <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/kconfig/configuration_structure.html#kconfig-files>`_ を参照してください。
 
-Wrappers to Redefine or Extend Existing Functions
--------------------------------------------------
+既存の関数を再定義または拡張するラッパー
+------------------------------------------
 
-Thanks to the linker's wrap feature, it is possible to redefine or extend the behavior of an existing ESP-IDF function. To do so, you will need to provide the following CMake declaration in your project's ``CMakeLists.txt`` file:
+リンカの wrap 機能を使うと、既存の ESP-IDF 関数の振る舞いを再定義したり、広げたりできます。そのために、プロジェクトの ``CMakeLists.txt`` に次の CMake 宣言を書きます。
 
 .. code-block:: cmake
 
     target_link_libraries(${COMPONENT_LIB} INTERFACE "-Wl,--wrap=function_to_redefine")
 
-Where ``function_to_redefine`` is the name of the function to redefine or extend. This option will let the linker replace all the calls to ``function_to_redefine`` functions in the binary libraries with calls to ``__wrap_function_to_redefine`` function. Thus, you must define this new symbol in your application.
+``function_to_redefine`` は、再定義または拡張する関数の名前です。このオプションにより、リンカはバイナリライブラリ内の ``function_to_redefine`` への呼び出しを、すべて ``__wrap_function_to_redefine`` への呼び出しに置き換えます。そのため、アプリケーションでこの新しいシンボルを定義する必要があります。
 
-The linker will provide a new symbol named ``__real_function_to_redefine`` which points to the former implementation of the function to redefine. It can be called from the new implementation, making it an extension of the former one.
+リンカは、再定義する関数の元の実装を指す ``__real_function_to_redefine`` という新しいシンボルを用意します。新しい実装から呼び出せるので、元の実装を広げる形にできます。
 
-This mechanism is shown in the example :example:`build_system/wrappers`. Check :idf_file:`examples/build_system/wrappers/README.md` for more details.
+この仕組みは、例 :example:`build_system/wrappers` で示しています。詳細は :idf_file:`examples/build_system/wrappers/README.md` を参照してください。
 
 
-Override the Default Bootloader
--------------------------------
+既定のブートローダーを上書きする
+--------------------------------
 
-Thanks to the optional ``bootloader_components`` directory present in your ESP-IDF project, it is possible to override the default ESP-IDF bootloader. To do so, a new ``bootloader_components/main`` component should be defined, which will make the project directory tree look like the following:
+ESP-IDF プロジェクトにある任意の ``bootloader_components`` ディレクトリを使うと、既定の ESP-IDF ブートローダーを上書きできます。そのために、新しい ``bootloader_components/main`` コンポーネントを定義します。プロジェクトのディレクトリツリーは次のようになります。
 
     - myProject/
                  - CMakeLists.txt
@@ -894,9 +894,9 @@ Thanks to the optional ``bootloader_components`` directory present in your ESP-I
                  - build/
 
 
-Here, the ``my_bootloader.c`` file becomes source code for the new bootloader, which means that it will need to perform all the required operations to set up and load the ``main`` application from flash.
+ここで ``my_bootloader.c`` は、新しいブートローダーのソースコードになります。フラッシュから ``main`` アプリケーションをセットアップして読み込むために必要な処理を、すべて行う必要があります。
 
-It is also possible to conditionally replace the bootloader depending on a certain condition, such as the target for example. This can be achieved thanks to the ``BOOTLOADER_IGNORE_EXTRA_COMPONENT`` CMake variable. This list can be used to tell the ESP-IDF bootloader project to ignore and not compile the given components present in ``bootloader_components``. For example, if one wants to use the default bootloader for ESP32 target, then ``myProject/CMakeLists.txt`` should look like the following::
+ターゲットなど、ある条件に応じてブートローダーを条件付きで置き換えることもできます。CMake 変数 ``BOOTLOADER_IGNORE_EXTRA_COMPONENT`` を使います。このリストで、``bootloader_components`` にある指定したコンポーネントを、ESP-IDF のブートローダープロジェクトが無視してコンパイルしないように伝えられます。たとえば ESP32 ターゲットでは既定のブートローダーを使うなら、``myProject/CMakeLists.txt`` は次のようになります::
 
     include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 
@@ -906,11 +906,11 @@ It is also possible to conditionally replace the bootloader depending on a certa
 
     project(main)
 
-It is important to note that this can also be used for any other bootloader components than ``main``. In all cases, the prefix ``bootloader_component`` must not be specified.
+これは ``main`` 以外のブートローダーコンポーネントにも使えます。いずれの場合も、接頭辞 ``bootloader_component`` は指定しません。
 
-See :example:`custom_bootloader/bootloader_override` for an example of overriding the default bootloader.
+既定のブートローダーを上書きする例は、:example:`custom_bootloader/bootloader_override` を参照してください。
 
-Similarly to regular applications, it is possible to include external components, not placed in `bootloader_component`, as part of the bootloader build thanks to the build property ``BOOTLOADER_EXTRA_COMPONENT_DIRS``. It can either refer to a directory that contains several components, or refer to a single component. For example:
+通常のアプリケーションと同様に、`bootloader_component` に置いていない外部コンポーネントを、ビルドプロパティ ``BOOTLOADER_EXTRA_COMPONENT_DIRS`` によってブートローダーのビルドへ含められます。複数のコンポーネントを含むディレクトリを指すことも、単一のコンポーネントを指すこともできます。たとえば次のとおりです。
 
     include($ENV{IDF_PATH}/tools/cmake/project.cmake)
 
@@ -918,63 +918,63 @@ Similarly to regular applications, it is possible to include external components
 
     project(main)
 
-See :example:`custom_bootloader/bootloader_extra_dir` for an example of adding extra components to the bootloader build.
+ブートローダーのビルドへコンポーネントを追加する例は、:example:`custom_bootloader/bootloader_extra_dir` を参照してください。
 
 .. _config_only_component:
 
-Configuration-Only Components
-=============================
+設定だけのコンポーネント
+========================
 
-Special components which contain no source files, only ``Kconfig.projbuild`` and ``Kconfig``, can have a one-line ``CMakeLists.txt`` file which calls the function ``idf_component_register()`` with no arguments specified. This function will include the component in the project build, but no library will be built *and* no header files will be added to any included paths.
+ソースファイルを含まず、``Kconfig.projbuild`` と ``Kconfig`` だけを持つ特別なコンポーネントでは、引数なしで関数 ``idf_component_register()`` を呼ぶ 1 行の ``CMakeLists.txt`` にできます。この関数はコンポーネントをプロジェクトのビルドへ含めますが、ライブラリはビルドされず、ヘッダファイルもどのインクルードパスにも追加されません。
 
 
-Debugging CMake
-===============
+CMake をデバッグする
+====================
 
-For full details about CMake_ and CMake commands, see the `CMake v3.22 documentation`_.
+CMake_ と CMake コマンドの詳細は、`CMake v3.22 のドキュメント <CMake v3.22 documentation_>`_ を参照してください。
 
-Some tips for debugging the ESP-IDF CMake-based build system:
+ESP-IDF の CMake ベースのビルドシステムをデバッグするときのヒントです。
 
-- When CMake runs, it prints quite a lot of diagnostic information including lists of components and component paths.
-- Running ``cmake -DDEBUG=1`` will produce more verbose diagnostic output from the IDF build system.
-- Running ``cmake`` with the ``--trace`` or ``--trace-expand`` options will give a lot of information about control flow. See the `cmake command line documentation`_.
+- CMake を実行すると、コンポーネントの一覧やコンポーネントのパスを含む、かなり多くの診断情報が表示されます。
+- ``cmake -DDEBUG=1`` を実行すると、IDF ビルドシステムから、より詳しい診断出力が出ます。
+- ``cmake`` に ``--trace`` または ``--trace-expand`` を付けると、制御の流れについて多くの情報が得られます。`cmake のコマンドラインのドキュメント <cmake command line documentation_>`_ を参照してください。
 
-When included from a project CMakeLists file, the ``project.cmake`` file defines some utility modules and global variables and then sets ``IDF_PATH`` if it was not set in the system environment.
+プロジェクトの CMakeLists からインクルードされると、``project.cmake`` はいくつかのユーティリティモジュールとグローバル変数を定義し、システム環境で ``IDF_PATH`` が未設定なら、それを設定します。
 
-It also defines an overridden custom version of the built-in CMake_ ``project`` function. This function is overridden to add all of the ESP-IDF specific project functionality.
+また、組み込みの CMake_ ``project`` 関数を上書きしたカスタム版も定義します。ESP-IDF 固有のプロジェクト機能をすべて加えるために、この関数を上書きしています。
 
 
 .. _warn-undefined-variables:
 
-Warning On Undefined Variables
-------------------------------
+未定義変数に対する警告
+----------------------
 
-By default, the function of warnings on undefined variables is disabled.
+既定では、未定義の変数に対する警告は無効です。
 
-To enable this function, we can pass the ``--warn-uninitialized`` flag to CMake_ or pass the ``--cmake-warn-uninitialized`` flag to ``idf.py`` so it will print a warning if an undefined variable is referenced in the build. This can be very useful to find buggy CMake files.
+有効にするには、CMake_ に ``--warn-uninitialized`` を渡すか、``idf.py`` に ``--cmake-warn-uninitialized`` を渡します。ビルドの中で未定義の変数が参照されると、警告が表示されます。不具合のある CMake ファイルを見つけるときに役立ちます。
 
-Browse the :idf_file:`/tools/cmake/project.cmake` file and supporting functions in :idf:`/tools/cmake/` for more details.
+詳細は、:idf_file:`/tools/cmake/project.cmake` と、:idf:`/tools/cmake/` にある補助関数を参照してください。
 
 
 .. _component_cmakelists_example:
 .. _コンポーネント CMakeLists の例:
 
 
-Example Component CMakeLists
-============================
+コンポーネント CMakeLists の例
+================================
 
-Because the build environment tries to set reasonable defaults that will work most of the time, component ``CMakeLists.txt`` can be very small or even empty （`最小のコンポーネント CMakeLists`_ を参照）。 However, overriding `preset_component_variables`_ is usually required for some functionality.
+ビルド環境は、ほとんどの場合にそのまま使える妥当な既定値を設定しようとするので、コンポーネントの ``CMakeLists.txt`` はとても短くでき、空にすることもできます（`最小のコンポーネント CMakeLists`_ を参照）。ただし、一部の機能では、通常 `preset_component_variables`_ の上書きが必要です。
 
-Here are some more advanced examples of component CMakeLists files.
+コンポーネントの CMakeLists の、より進んだ例を示します。
 
 
 .. _add_conditional_config:
 .. _条件付き設定を追加する:
 
-Adding Conditional Configuration
---------------------------------
+条件付き設定を追加する
+----------------------
 
-The configuration system can be used to conditionally compile some files depending on the options selected in the project configuration.
+設定システムを使うと、プロジェクト設定で選んだオプションに応じて、一部のファイルを条件付きでコンパイルできます。
 
 .. highlight:: none
 
@@ -996,9 +996,9 @@ The configuration system can be used to conditionally compile some files dependi
    idf_component_register(SRCS "${srcs}"
                         ...)
 
-This example makes use of the CMake `if <cmake if_>`_ function and `list APPEND <cmake list_>`_ function.
+この例では、CMake の `if <cmake if_>`_ と `list の APPEND <cmake list_>`_ を使っています。
 
-This can also be used to select or stub out an implementation, as such:
+実装を選ぶことも、スタブに差し替えることもできます。たとえば次のとおりです。
 
 ``Kconfig``::
 
@@ -1038,20 +1038,20 @@ This can also be used to select or stub out an implementation, as such:
                         ...)
 
 
-Conditions Which Depend on the Target
--------------------------------------
+ターゲットに依存する条件
+------------------------
 
-The current target is available to CMake files via ``IDF_TARGET`` variable.
+現在のターゲットは、変数 ``IDF_TARGET`` を通じて CMake ファイルから参照できます。
 
-In addition to that, if target ``xyz`` is used (``IDF_TARGET=xyz``), then Kconfig variable ``CONFIG_IDF_TARGET_XYZ`` will be set.
+さらに、ターゲット ``xyz`` を使っているとき（``IDF_TARGET=xyz``）は、Kconfig 変数 ``CONFIG_IDF_TARGET_XYZ`` が設定されます。
 
-Note that component dependencies may depend on ``IDF_TARGET`` variable, but not on Kconfig variables. Also one can not use Kconfig variables in ``include`` statements in CMake files, but ``IDF_TARGET`` can be used in such context.
+コンポーネントの依存は ``IDF_TARGET`` に依存できますが、Kconfig 変数には依存できません。また、CMake ファイルの ``include`` 文では Kconfig 変数は使えません。``IDF_TARGET`` はこの文脈で使えます。
 
 
-Source Code Generation
-----------------------
+ソースコードの生成
+------------------
 
-Some components will have a situation where a source file isn't supplied with the component itself but has to be generated from another file. Say our component has a header file that consists of the converted binary data of a BMP file, converted using a hypothetical tool called bmp2h. The header file is then included in as C source file called graphics_lib.c::
+コンポーネント自身にはソースファイルが付属せず、別のファイルから生成しなければならないことがあります。たとえば、コンポーネントに BMP ファイルのバイナリデータを変換したヘッダがあり、仮想のツール bmp2h で変換したとします。そのヘッダを、graphics_lib.c という C ソースファイルからインクルードします::
 
     add_custom_command(OUTPUT logo.h
          COMMAND bmp2h -i ${COMPONENT_DIR}/logo.bmp -o logo.h
@@ -1064,89 +1064,89 @@ Some components will have a situation where a source file isn't supplied with th
     set_property(DIRECTORY "${COMPONENT_DIR}" APPEND PROPERTY
          ADDITIONAL_CLEAN_FILES logo.h)
 
-This answer is adapted from the `CMake FAQ entry <cmake faq generated files_>`_, which contains some other examples that will also work with ESP-IDF builds.
+この方法は `CMake FAQ の項目 <cmake faq generated files_>`_ を基にしています。ESP-IDF のビルドでも使える、ほかの例も載っています。
 
-In this example, logo.h will be generated in the current directory (the build directory) while logo.bmp comes with the component and resides under the component path. Because logo.h is a generated file, it should be cleaned when the project is cleaned. For this reason, it is added to the `ADDITIONAL_CLEAN_FILES`_ property.
+この例では、logo.h は現在のディレクトリ（ビルドディレクトリ）に生成され、logo.bmp はコンポーネントに付属してコンポーネントのパスにあります。logo.h は生成されたファイルなので、プロジェクトをクリーンするときに削除する必要があります。そのため、`ADDITIONAL_CLEAN_FILES`_ プロパティへ追加しています。
 
 .. note::
 
-   If generating files as part of the project CMakeLists.txt file, not a component CMakeLists.txt, then use build property ``PROJECT_DIR`` instead of ``${COMPONENT_DIR}`` and ``${PROJECT_NAME}.elf`` instead of ``${COMPONENT_LIB}``.)
+   プロジェクトの CMakeLists.txt の一部としてファイルを生成する場合（コンポーネントの CMakeLists.txt ではない場合）は、``${COMPONENT_DIR}`` の代わりにビルドプロパティ ``PROJECT_DIR`` を、``${COMPONENT_LIB}`` の代わりに ``${PROJECT_NAME}.elf`` を使います。
 
-If a a source file from another component included ``logo.h``, then ``add_dependencies`` would need to be called to add a dependency between the two components, to ensure that the component source files were always compiled in the correct order.
+別のコンポーネントのソースファイルが ``logo.h`` をインクルードするなら、2 つのコンポーネントの間に依存を足すために ``add_dependencies`` を呼ぶ必要があります。コンポーネントのソースファイルが、常に正しい順序でコンパイルされるようにするためです。
 
 
 .. _cmake_embed_data:
 
-Embedding Binary Data
----------------------
+バイナリデータを埋め込む
+------------------------
 
-Sometimes you have a file with some binary or text data that you'd like to make available to your component, but you don't want to reformat the file as a C source.
+コンポーネントから使いたいバイナリデータやテキストデータのファイルがあり、C のソースへ整形し直したくないことがあります。
 
-You can specify argument ``EMBED_FILES`` in the component registration, giving space-delimited names of the files to embed::
+コンポーネントの登録で引数 ``EMBED_FILES`` を指定し、埋め込むファイル名を空白区切りで渡せます::
 
   idf_component_register(...
                          EMBED_FILES server_root_cert.der)
 
-Or if the file is a string, you can use the variable ``EMBED_TXTFILES``. This will embed the contents of the text file as a null-terminated string::
+ファイルの中身が文字列なら、変数 ``EMBED_TXTFILES`` を使えます。テキストファイルの内容を、ゼロ終端の文字列として埋め込みます::
 
   idf_component_register(...
                          EMBED_TXTFILES server_root_cert.pem)
 
 .. highlight:: c
 
-The file's contents will be added to the .rodata section in flash, and are available via symbol names as follows::
+ファイルの内容はフラッシュの .rodata セクションへ追加され、次のシンボル名で参照できます::
 
   extern const uint8_t server_root_cert_pem_start[] asm("_binary_server_root_cert_pem_start");
   extern const uint8_t server_root_cert_pem_end[]   asm("_binary_server_root_cert_pem_end");
 
-The names are generated from the full name of the file, as given in ``EMBED_FILES``. Characters /, ., etc. are replaced with underscores. The _binary prefix in the symbol name is added by objcopy and is the same for both text and binary files.
+名前は、``EMBED_FILES`` に渡したファイルの完全な名前から生成されます。``/`` や ``.`` などの文字はアンダースコアに置き換わります。シンボル名の _binary 接頭辞は objcopy が付け、テキストファイルでもバイナリファイルでも同じです。
 
 .. highlight:: cmake
 
-To embed a file into a project, rather than a component, you can call the function ``target_add_binary_data`` like this::
+コンポーネントではなくプロジェクトへファイルを埋め込むには、関数 ``target_add_binary_data`` を次のように呼びます::
 
   target_add_binary_data(myproject.elf "main/data.bin" TEXT)
 
-Place this line after the ``project()`` line in your project CMakeLists.txt file. Replace ``myproject.elf`` with your project name. The final argument can be ``TEXT`` to embed a null-terminated string, or ``BINARY`` to embed the content as-is.
+この行は、プロジェクトの CMakeLists.txt で ``project()`` の行のあとに置きます。``myproject.elf`` はプロジェクト名に置き換えます。最後の引数は、ゼロ終端の文字列として埋め込む ``TEXT`` か、内容をそのまま埋め込む ``BINARY`` です。
 
-Use the optional ``ALIGN`` argument to align the embedded data's start symbol to a positive power of two. For example, to align binary data to 16 bytes::
+任意の引数 ``ALIGN`` を使うと、埋め込んだデータの開始シンボルを、2 の正の累乗へ揃えられます。たとえばバイナリデータを 16 バイト境界へ揃えるには、次のようにします::
 
   target_add_binary_data(myproject.elf "main/data.bin" BINARY ALIGN 16)
 
-For an example of using this technique, see the "main" component of the file_serving example :example_file:`protocols/http_server/file_serving/main/CMakeLists.txt` - two files are loaded at build time and linked into the firmware.
+この方法の例は、file_serving の例の "main" コンポーネント :example_file:`protocols/http_server/file_serving/main/CMakeLists.txt` を参照してください。2 つのファイルをビルド時に読み込み、ファームウェアへリンクしています。
 
 .. highlight:: cmake
 
-It is also possible to embed a generated file::
+生成したファイルを埋め込むこともできます::
 
   add_custom_command(OUTPUT my_processed_file.bin
                     COMMAND my_process_file_cmd my_unprocessed_file.bin)
   target_add_binary_data(my_target "my_processed_file.bin" BINARY)
 
-In the example above, ``my_processed_file.bin`` is generated from ``my_unprocessed_file.bin`` through some command ``my_process_file_cmd``, then embedded into the target.
+上の例では、コマンド ``my_process_file_cmd`` によって ``my_unprocessed_file.bin`` から ``my_processed_file.bin`` が生成され、そのあとターゲットへ埋め込まれます。
 
-To specify a dependence on a target, use the ``DEPENDS`` argument::
+ターゲットへの依存を指定するには、引数 ``DEPENDS`` を使います::
 
   add_custom_target(my_process COMMAND ...)
   target_add_binary_data(my_target "my_embed_file.bin" BINARY DEPENDS my_process)
 
-The ``DEPENDS`` argument to ``target_add_binary_data`` ensures that the target executes first.
+``target_add_binary_data`` の ``DEPENDS`` 引数により、そのターゲットが先に実行されます。
 
 
-Code and Data Placements
-------------------------
+コードとデータの配置
+--------------------
 
-ESP-IDF has a feature called linker script generation that enables components to define where its code and data will be placed in memory through linker fragment files. These files are processed by the build system, and is used to augment the linker script used for linking app binary. 英語版の `リンカスクリプト生成 <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/linker-script-generation.html>`_ に、クイックスタートと仕組みの説明があります。
+ESP-IDF には、リンカスクリプト生成という機能があります。コンポーネントはリンカフラグメントファイルを通じて、自分のコードとデータをメモリのどこに置くかを定義できます。ビルドシステムがこれらのファイルを処理し、app バイナリのリンクに使うリンカスクリプトを補います。英語版の `リンカスクリプト生成 <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/linker-script-generation.html>`_ に、クイックスタートと仕組みの説明があります。
 
 
 .. _component-build-full-override:
 
-Fully Overriding the Component Build Process
---------------------------------------------
+コンポーネントのビルド処理を完全に上書きする
+----------------------------------------------
 
 .. highlight:: cmake
 
-Obviously, there are cases where all these recipes are insufficient for a certain component, for example when the component is basically a wrapper around another third-party component not originally intended to be compiled under this build system. In that case, it's possible to forego the ESP-IDF build system entirely by using a CMake feature called ExternalProject_. Example component CMakeLists::
+ここまでのやり方では足りないコンポーネントもあります。たとえば、このビルドシステムでコンパイルすることを想定していないサードパーティのコンポーネントを包むラッパーが、そのコンポーネントの本体である場合です。そのときは、CMake の機能 ExternalProject_ を使い、ESP-IDF のビルドシステムを使わずに済ませられます。コンポーネントの CMakeLists の例です::
 
   # External build process for quirc, runs in source dir and
   # produces libquirc.a
@@ -1171,61 +1171,61 @@ Obviously, there are cases where all these recipes are insufficient for a certai
    set_directory_properties( PROPERTIES ADDITIONAL_CLEAN_FILES
         "${COMPONENT_DIR}/quirc/libquirc.a")
 
-(The above CMakeLists.txt can be used to create a component named ``quirc`` that builds the quirc_ project using its own Makefile.)
+上の CMakeLists.txt で、``quirc`` という名前のコンポーネントを作れます。quirc_ プロジェクトを、それ自身の Makefile でビルドします。
 
-- ``externalproject_add`` defines an external build system.
+- ``externalproject_add`` は、外部のビルドシステムを定義します。
 
-  - ``SOURCE_DIR``, ``CONFIGURE_COMMAND``, ``BUILD_COMMAND`` and ``INSTALL_COMMAND`` should always be set. ``CONFIGURE_COMMAND`` can be set to an empty string if the build system has no "configure" step. ``INSTALL_COMMAND`` will generally be empty for ESP-IDF builds.
-  - Setting ``BUILD_IN_SOURCE`` means the build directory is the same as the source directory. Otherwise, you can set ``BUILD_DIR``.
-  - Consult the ExternalProject_ documentation for more details about ``externalproject_add()``
+  - ``SOURCE_DIR``、``CONFIGURE_COMMAND``、``BUILD_COMMAND``、``INSTALL_COMMAND`` は常に設定します。ビルドシステムに "configure" の段階がなければ、``CONFIGURE_COMMAND`` は空文字列にできます。ESP-IDF のビルドでは、``INSTALL_COMMAND`` は通常空です。
+  - ``BUILD_IN_SOURCE`` を設定すると、ビルドディレクトリはソースディレクトリと同じになります。そうしない場合は ``BUILD_DIR`` を設定できます。
+  - ``externalproject_add()`` の詳細は、ExternalProject_ のドキュメントを参照してください。
 
-- The second set of commands adds a library target, which points to the "imported" library file built by the external system. Some properties need to be set in order to add include directories and tell CMake where this file is.
-- Finally, the generated library is added to `ADDITIONAL_CLEAN_FILES`_. This means ``make clean`` will delete this library. (Note that the other object files from the build won't be deleted.)
+- 2 つ目の一連のコマンドは、外部システムがビルドした「インポートされた」ライブラリファイルを指すライブラリターゲットを追加します。インクルードディレクトリを足し、このファイルの場所を CMake に伝えるために、いくつかのプロパティを設定する必要があります。
+- 最後に、生成されたライブラリを `ADDITIONAL_CLEAN_FILES`_ へ追加します。``make clean`` がこのライブラリを削除するようになります。ビルドでできたほかのオブジェクトファイルは削除されません。
 
 
 .. _ADDITIONAL_CLEAN_FILES_note:
 
-ExternalProject Dependencies and Clean Builds
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+外部プロジェクトの依存とクリーンビルド
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-CMake has some unusual behavior around external project builds:
+外部プロジェクトのビルドについて、CMake には少し変わった振る舞いがあります。
 
-- `ADDITIONAL_CLEAN_FILES`_ only works when "make" or "ninja" is used as the build system. If an IDE build system is used, it won't delete these files when cleaning.
-- However, the ExternalProject_ configure & build commands will *always* be re-run after a clean is run.
-- Therefore, there are two alternative recommended ways to configure the external build command:
+- `ADDITIONAL_CLEAN_FILES`_ が効くのは、ビルドシステムに "make" または "ninja" を使っているときだけです。IDE のビルドシステムでは、クリーンしてもこれらのファイルは削除されません。
+- 一方、クリーンを実行したあと、ExternalProject_ の configure と build のコマンドは必ず再実行されます。
+- そのため、外部ビルドコマンドの設定には、推奨される方法が 2 つあります。
 
-    1. Have the external ``BUILD_COMMAND`` run a full clean compile of all sources. The build command will be run if any of the dependencies passed to ``externalproject_add`` with ``DEPENDS`` have changed, or if this is a clean build (ie any of ``idf.py clean``, ``ninja clean``, or ``make clean`` was run.)
-    2. Have the external ``BUILD_COMMAND`` be an incremental build command. Pass the parameter ``BUILD_ALWAYS 1`` to ``externalproject_add``. This means the external project will be built each time a build is run, regardless of dependencies. This is only recommended if the external project has correct incremental build behavior, and doesn't take too long to run.
+    1. 外部の ``BUILD_COMMAND`` で、すべてのソースをクリーンしてから完全にコンパイルします。``externalproject_add`` に ``DEPENDS`` で渡した依存のどれかが変わったとき、またはクリーンビルドのとき（``idf.py clean``、``ninja clean``、``make clean`` のいずれかを実行したとき）に、ビルドコマンドが実行されます。
+    2. 外部の ``BUILD_COMMAND`` をインクリメンタルビルドのコマンドにします。``externalproject_add`` にパラメータ ``BUILD_ALWAYS 1`` を渡します。依存に関係なく、ビルドを実行するたびに外部プロジェクトがビルドされます。外部プロジェクトのインクリメンタルビルドが正しく、実行に時間がかかりすぎない場合にだけ推奨します。
 
-The best of these approaches for building an external project will depend on the project itself, its build system, and whether you anticipate needing to frequently recompile the project.
+外部プロジェクトをビルドするのにどの方法がよいかは、プロジェクト自身、そのビルドシステム、そしてプロジェクトを頻繁に再コンパイルする必要があるかどうかによります。
 
 
 .. _custom-sdkconfig-defaults:
 
-Custom Sdkconfig Defaults
-=========================
+sdkconfig のカスタム既定値
+============================
 
 .. note::
 
   ``sdkconfig.defaults`` の詳細は、英語版の `sdkconfig.defaults ファイル <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/kconfig/configuration_structure.html#sdkconfig-defaults-file>`_ を参照してください。
 
-For example projects or other projects where you don't want to specify a full sdkconfig configuration, but you do want to override some key values from the ESP-IDF defaults, it is possible to create a file ``sdkconfig.defaults`` in the project directory. This file will be used when creating a new config from scratch, or when any new config value hasn't yet been set in the ``sdkconfig`` file.
+例のプロジェクトなど、sdkconfig の設定をすべて指定したくはないが、ESP-IDF の既定値のうち重要な値は上書きしたいプロジェクトでは、プロジェクトディレクトリに ``sdkconfig.defaults`` というファイルを作れます。このファイルは、設定を最初から作り直すとき、または新しい設定値がまだ ``sdkconfig`` に設定されていないときに使われます。
 
-To override the name of this file or to specify multiple files, set the ``SDKCONFIG_DEFAULTS`` environment variable or set ``SDKCONFIG_DEFAULTS`` in top-level ``CMakeLists.txt``. File names that are not specified as full paths are resolved relative to current project's directory.
+このファイルの名前を変えたり、複数のファイルを指定したりするには、環境変数 ``SDKCONFIG_DEFAULTS`` を設定するか、最上位の ``CMakeLists.txt`` で ``SDKCONFIG_DEFAULTS`` を設定します。フルパスでないファイル名は、現在のプロジェクトディレクトリからの相対パスとして解決されます。
 
-When specifying multiple files, use a semicolon as the list separator. Files listed first will be applied first. If a particular key is defined in multiple files, the definition in the latter file will override definitions from former files.
+複数のファイルを指定するときは、区切りにセミコロンを使います。先に挙げたファイルから適用されます。同じキーが複数のファイルで定義されていると、あとのファイルの定義が前のファイルの定義を上書きします。
 
-Some of the IDF examples include a ``sdkconfig.ci`` file. This is part of the continuous integration (CI) test framework and is ignored by the normal build process.
+IDF の例の一部には ``sdkconfig.ci`` があります。これは継続的インテグレーション（CI）のテストフレームワークの一部であり、通常のビルド処理では無視されます。
 
 
-Target-dependent Sdkconfig Defaults
+ターゲットごとの sdkconfig 既定値
 -----------------------------------
 
-If and only if an ``sdkconfig.defaults`` file exists, the build system will also attempt to load defaults from an ``sdkconfig.defaults.TARGET_NAME`` file, where ``TARGET_NAME`` is the value of ``IDF_TARGET``. For example, for ``esp32`` target, default settings will be taken from ``sdkconfig.defaults`` first, and then from ``sdkconfig.defaults.esp32``. If there are no generic default settings, an empty ``sdkconfig.defaults`` still needs to be created if the build system should recognize any additional target-dependent ``sdkconfig.defaults.TARGET_NAME`` files.
+``sdkconfig.defaults`` がある場合に限り、ビルドシステムは ``sdkconfig.defaults.TARGET_NAME`` からも既定値を読み込もうとします。``TARGET_NAME`` は ``IDF_TARGET`` の値です。たとえば ``esp32`` ターゲットでは、既定の設定はまず ``sdkconfig.defaults`` から、次に ``sdkconfig.defaults.esp32`` から取られます。共通の既定設定がなくても、ターゲットごとの ``sdkconfig.defaults.TARGET_NAME`` をビルドシステムに認識させたいなら、空の ``sdkconfig.defaults`` を作る必要があります。
 
-If ``SDKCONFIG_DEFAULTS`` is used to override the name of defaults file/files, the name of target-specific defaults file will be derived from ``SDKCONFIG_DEFAULTS`` value/values using the rule above. When there are multiple files in ``SDKCONFIG_DEFAULTS``, target-specific file will be applied right after the file bringing it in, before all latter files in ``SDKCONFIG_DEFAULTS``
+``SDKCONFIG_DEFAULTS`` で既定ファイルの名前を上書きしている場合、ターゲット固有の既定ファイルの名前は、上の規則に従って ``SDKCONFIG_DEFAULTS`` の値から導かれます。``SDKCONFIG_DEFAULTS`` に複数のファイルがあるとき、ターゲット固有のファイルは、それを持ち込んだファイルの直後、``SDKCONFIG_DEFAULTS`` のそれ以降のファイルより前に適用されます。
 
-For the following example, suppose the build target is ``esp32`` and these files exist in the project directory:
+次の例では、ビルドターゲットが ``esp32`` で、プロジェクトディレクトリに次のファイルがあるとします。
 
 .. code-block:: none
 
@@ -1233,73 +1233,73 @@ For the following example, suppose the build target is ``esp32`` and these files
     sdkconfig.defaults.esp32
     sdkconfig_devkit1
 
-**Example 1**: ``SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig_devkit1"``
+**例 1**: ``SDKCONFIG_DEFAULTS="sdkconfig.defaults;sdkconfig_devkit1"``
 
-The build system will apply the files in this order:
+ビルドシステムは、次の順序でファイルを適用します。
 
-1. ``sdkconfig.defaults``.
-2. ``sdkconfig.defaults.esp32`` - build system will always try to load target specific variation of every file listed in ``SDKCONFIG_DEFAULTS``.
-3. ``sdkconfig_devkit1``.
-4. The build system will also attempt to load a file named ``sdkconfig_devkit1.esp32``, but because there is no file with this name, no additional file will be loaded.
+1. ``sdkconfig.defaults``。
+2. ``sdkconfig.defaults.esp32``。ビルドシステムは、``SDKCONFIG_DEFAULTS`` に挙げた各ファイルについて、ターゲット固有の変種を常に読み込もうとします。
+3. ``sdkconfig_devkit1``。
+4. ビルドシステムは ``sdkconfig_devkit1.esp32`` というファイルも読み込もうとしますが、この名前のファイルはないので、追加のファイルは読み込まれません。
 
-**Example 2**: ``SDKCONFIG_DEFAULTS="sdkconfig_devkit1"``
+**例 2**: ``SDKCONFIG_DEFAULTS="sdkconfig_devkit1"``
 
-The build system will apply the files in this order:
+ビルドシステムは、次の順序でファイルを適用します。
 
-1. ``sdkconfig_devkit1``.
-2. The build system will also attempt to load a file named ``sdkconfig_devkit1.esp32``, but because there is no file with this name, no additional file will be loaded.
+1. ``sdkconfig_devkit1``。
+2. ビルドシステムは ``sdkconfig_devkit1.esp32`` というファイルも読み込もうとしますが、この名前のファイルはないので、追加のファイルは読み込まれません。
 
 .. warning::
 
-    In the second example, the standard ``sdkconfig.defaults`` (or its target specific variation) is not applied, because it was not explicitly included in ``SDKCONFIG_DEFAULTS``.
+    2 つ目の例では、標準の ``sdkconfig.defaults`` （およびそのターゲット固有の変種）は適用されません。``SDKCONFIG_DEFAULTS`` に明示的に含まれていないからです。
 
 プロジェクト設定の仕組みの詳細は、英語版の `プロジェクト設定ガイド <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/kconfig/project-configuration-guide.html>`_ を参照してください。設定ファイルのより低レベルの情報は、英語版の `設定ファイルの構造と関係 <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/kconfig/configuration_structure.html>`_ を参照してください。
 
 .. _flash_parameters:
 
-Flash Arguments
-===============
+書き込み引数
+============
 
-There are some scenarios that we want to flash the target board without IDF. For this case we want to save the built binaries, esptool and esptool write-flash arguments. It's simple to write a script to save binaries and esptool.
+IDF を使わずにターゲットボードへ書き込みたいことがあります。そのときは、ビルドしたバイナリ、esptool、および esptool の write-flash 引数を残しておきます。バイナリと esptool を保存するスクリプトは簡単に書けます。
 
-After running a project build, the build directory contains binary output files (``.bin`` files) for the project and also the following flashing data files:
+プロジェクトのビルドを実行したあと、ビルドディレクトリにはプロジェクトのバイナリ出力（``.bin`` ファイル）に加え、次の書き込み用データファイルがあります。
 
-- ``flash_project_args`` contains arguments to flash the entire project (app, bootloader, partition table, PHY data if this is configured).
-- ``flash_app_args`` contains arguments to flash only the app.
-- ``flash_bootloader_args`` contains arguments to flash only the bootloader.
+- ``flash_project_args`` には、プロジェクト全体（app、ブートローダー、パーティションテーブル、設定されていれば PHY データ）を書き込む引数が入ります。
+- ``flash_app_args`` には、app だけを書き込む引数が入ります。
+- ``flash_bootloader_args`` には、ブートローダーだけを書き込む引数が入ります。
 
 .. highlight:: bash
 
-You can pass any of these flasher argument files to ``esptool`` as follows::
+これらの書き込み引数ファイルは、次のように ``esptool`` へ渡せます::
 
   esptool --chip esp32 write-flash @build/flash_project_args
 
-Alternatively, it is possible to manually copy the parameters from the argument file and pass them on the command line.
+引数ファイルからパラメータを手でコピーし、コマンドラインに渡すこともできます。
 
-The build directory also contains a generated file ``flasher_args.json`` which contains project flash information, in JSON format. This file is used by ``idf.py`` and can also be used by other tools which need information about the project build.
+ビルドディレクトリには、生成された ``flasher_args.json`` もあります。プロジェクトの書き込み情報を JSON 形式で持ちます。このファイルは ``idf.py`` が使い、プロジェクトのビルドについての情報が必要なほかのツールも使えます。
 
 
-Building the Bootloader
-=======================
+ブートローダーをビルドする
+==========================
 
-The bootloader is a special "subproject" inside :idf:`/components/bootloader/subproject`. It has its own project CMakeLists.txt file and builds separate .ELF and .BIN files to the main project. However, it shares its configuration and build directory with the main project.
+ブートローダーは、:idf:`/components/bootloader/subproject` の中にある特別な「サブプロジェクト」です。独自のプロジェクト CMakeLists.txt を持ち、メインプロジェクトとは別の .ELF と .BIN をビルドします。一方、設定とビルドディレクトリはメインプロジェクトと共有します。
 
-The subproject is inserted as an external project from the top-level project, by the file :idf_file:`/components/bootloader/project_include.cmake`. The main build process runs CMake for the subproject, which includes discovering components (a subset of the main components) and generating a bootloader-specific config (derived from the main ``sdkconfig``).
+このサブプロジェクトは、ファイル :idf_file:`/components/bootloader/project_include.cmake` によって、最上位プロジェクトから外部プロジェクトとして挿入されます。メインのビルド処理はサブプロジェクトに対して CMake を実行します。その中には、コンポーネントの検出（メインのコンポーネントの一部）と、ブートローダー固有の設定の生成（メインの ``sdkconfig`` から導出）が含まれます。
 
 
 .. _write-pure-component:
 .. _純粋な CMake コンポーネントを書く:
 
-Writing Pure CMake Components
-=============================
+純粋な CMake コンポーネントを書く
+===================================
 
-The ESP-IDF build system "wraps" CMake with the concept of "components", and helper functions to automatically integrate these components into a project build.
+ESP-IDF のビルドシステムは、「コンポーネント」という考え方と、これらのコンポーネントをプロジェクトのビルドへ自動的に組み込むヘルパー関数で、CMake を包んでいます。
 
-However, underneath the concept of "components" is a full CMake build system. It is also possible to make a component which is pure CMake.
+ただし、その「コンポーネント」の下には、完全な CMake のビルドシステムがあります。純粋な CMake のコンポーネントを作ることもできます。
 
 .. highlight:: cmake
 
-Here is an example minimal "pure CMake" component CMakeLists file for a component named ``json``::
+``json`` という名前のコンポーネントについて、最小の「純粋な CMake」のコンポーネント CMakeLists の例です::
 
   add_library(json STATIC
   cJSON/cJSON.c
@@ -1307,19 +1307,19 @@ Here is an example minimal "pure CMake" component CMakeLists file for a componen
 
   target_include_directories(json PUBLIC cJSON)
 
-- This is actually an equivalent declaration to the `espressif/cjson <https://github.com/espressif/idf-extra-components/tree/master/cjson>`_ managed component.
-- This file is quite simple as there are not a lot of source files. For components with a large number of files, the globbing behavior of ESP-IDF's component logic can make the component CMakeLists style simpler.)
-- Any time a component adds a library target with the component name, the ESP-IDF build system will automatically add this to the build, expose public include directories, etc. If a component wants to add a library target with a different name, dependencies will need to be added manually via CMake commands.
+- これは、管理コンポーネント `espressif/cjson <https://github.com/espressif/idf-extra-components/tree/master/cjson>`_ と同等の宣言です。
+- ソースファイルが多くないので、このファイルはかなり単純です。ファイルが多いコンポーネントでは、ESP-IDF のコンポーネント処理が行うグロブの方が、コンポーネントの CMakeLists をより単純にできることがあります。
+- コンポーネントがコンポーネント名のライブラリターゲットを追加すると、ESP-IDF のビルドシステムはそれを自動的にビルドへ加え、公開インクルードディレクトリを公開します。コンポーネント名と違う名前のライブラリターゲットを追加したい場合は、CMake コマンドで依存を手作業で足す必要があります。
 
 
-Using Third-Party CMake Projects with Components
-================================================
+コンポーネントでサードパーティの CMake プロジェクトを使う
+===========================================================
 
-CMake is used for a lot of open-source C and C++ projects — code that users can tap into for their applications. One of the benefits of having a CMake build system is the ability to import these third-party projects, sometimes even without modification! This allows for users to be able to get functionality that may not yet be provided by a component, or use another library for the same functionality.
+オープンソースの C や C++ のプロジェクトの多くは CMake を使っています。アプリケーションから利用できるコードです。CMake のビルドシステムがあると、こうしたサードパーティのプロジェクトを、変更せずに取り込めることがあります。コンポーネントがまだ提供していない機能を得たり、同じ機能に別のライブラリを使ったりできます。
 
 .. highlight:: cmake
 
-Importing a library might look like this for a hypothetical library ``foo`` to be used in the ``main`` component::
+仮想のライブラリ ``foo`` を ``main`` コンポーネントで使うときの取り込みは、次のようになります::
 
   # Register the component
   idf_component_register(...)
@@ -1334,19 +1334,19 @@ Importing a library might look like this for a hypothetical library ``foo`` to b
   # Publicly link `foo` to `main` component
   target_link_libraries(main PUBLIC foo)
 
-For an actual example, take a look at :example:`build_system/cmake/import_lib`. Take note that what needs to be done in order to import the library may vary. It is recommended to read up on the library's documentation for instructions on how to import it from other projects. Studying the library's CMakeLists.txt and build structure can also be helpful.
+実際の例は :example:`build_system/cmake/import_lib` を参照してください。ライブラリを取り込むために必要な作業は、ライブラリによって異なります。ほかのプロジェクトから取り込む手順は、そのライブラリのドキュメントを読むことを推奨します。ライブラリの CMakeLists.txt とビルド構成を調べることも役立ちます。
 
-It is also possible to wrap a third-party library to be used as a component in this manner. For example, the :component:`mbedtls` component is a wrapper for Espressif's fork of `mbedtls <https://github.com/Mbed-TLS/mbedtls>`_. See its :component_file:`component CMakeLists.txt <mbedtls/CMakeLists.txt>`.
+同じ方法で、サードパーティのライブラリを包み、コンポーネントとして使うこともできます。たとえば :component:`mbedtls` コンポーネントは、Espressif がフォークした `mbedtls <https://github.com/Mbed-TLS/mbedtls>`_ のラッパーです。:component_file:`コンポーネントの CMakeLists.txt <mbedtls/CMakeLists.txt>` を参照してください。
 
-The CMake variable ``ESP_PLATFORM`` is set to 1 whenever the ESP-IDF build system is being used. Tests such as ``if (ESP_PLATFORM)`` can be used in generic CMake code if special IDF-specific logic is required.
+CMake 変数 ``ESP_PLATFORM`` は、ESP-IDF のビルドシステムを使っているときは常に 1 です。IDF 固有の処理が必要なときは、一般的な CMake コードの中で ``if (ESP_PLATFORM)`` のような判定を使えます。
 
 
-Using ESP-IDF Components from External Libraries
-------------------------------------------------
+外部ライブラリから ESP-IDF のコンポーネントを使う
+---------------------------------------------------
 
-The above example assumes that the external library ``foo`` (or ``tinyxml`` in the case of the ``import_lib`` example) doesn't need to use any ESP-IDF APIs apart from common APIs such as libc, libstdc++, etc. If the external library needs to use APIs provided by other ESP-IDF components, this needs to be specified in the external CMakeLists.txt file by adding a dependency on the library target ``idf::<componentname>``.
+上の例は、外部ライブラリ ``foo`` （``import_lib`` の例では ``tinyxml``）が、libc や libstdc++ などの共通 API 以外の ESP-IDF API を必要としない前提です。外部ライブラリがほかの ESP-IDF コンポーネントの提供する API を使う必要があるなら、外部の CMakeLists.txt で、ライブラリターゲット ``idf::<componentname>`` への依存を追加して指定します。
 
-For example, in the ``foo/CMakeLists.txt`` file::
+たとえば ``foo/CMakeLists.txt`` では次のようにします::
 
   add_library(foo bar.c fizz.cpp buzz.cpp)
 
@@ -1356,35 +1356,35 @@ For example, in the ``foo/CMakeLists.txt`` file::
   endif()
 
 
-Using Prebuilt Libraries with Components
-========================================
+コンポーネントでビルド済みライブラリを使う
+==========================================
 
 .. highlight:: cmake
 
-Another possibility is that you have a prebuilt static library (``.a`` file), built by some other build process.
+別のビルド処理で作った、ビルド済みのスタティックライブラリ（``.a`` ファイル）を持っている場合もあります。
 
-The ESP-IDF build system provides a utility function ``add_prebuilt_library`` for users to be able to easily import and use prebuilt libraries::
+ESP-IDF のビルドシステムは、ビルド済みライブラリを簡単に取り込んで使うためのユーティリティ関数 ``add_prebuilt_library`` を提供します::
 
   add_prebuilt_library(target_name lib_path [REQUIRES req1 req2 ...] [PRIV_REQUIRES req1 req2 ...])
 
-where:
+各引数の意味は次のとおりです。
 
-- ``target_name``- name that can be used to reference the imported library, such as when linking to other targets
-- ``lib_path``- path to prebuilt library; may be an absolute or relative path to the component directory
+- ``target_name`` - インポートしたライブラリを参照する名前。ほかのターゲットへリンクするときなどに使います
+- ``lib_path`` - ビルド済みライブラリへのパス。絶対パスか、コンポーネントディレクトリからの相対パスです
 
-Optional arguments ``REQUIRES`` and ``PRIV_REQUIRES`` specify dependency on other components. These have the same meaning as the arguments for ``idf_component_register``.
+任意の引数 ``REQUIRES`` と ``PRIV_REQUIRES`` は、ほかのコンポーネントへの依存を指定します。意味は ``idf_component_register`` の引数と同じです。
 
-Take note that the prebuilt library must have been compiled for the same target as the consuming project. Configuration relevant to the prebuilt library must also match. If not paid attention to, these two factors may contribute to subtle bugs in the app.
+ビルド済みライブラリは、それを使うプロジェクトと同じターゲット向けにコンパイルされている必要があります。ビルド済みライブラリに関係する設定も一致している必要があります。ここを見落とすと、app で見つけにくい不具合の原因になることがあります。
 
-For an example, take a look at :example:`build_system/cmake/import_prebuilt`.
+例は :example:`build_system/cmake/import_prebuilt` を参照してください。
 
 
-Using ESP-IDF in Custom CMake Projects
-======================================
+カスタムの CMake プロジェクトで ESP-IDF を使う
+================================================
 
-ESP-IDF provides a template CMake project for easily creating an application. However, in some instances the user might already have an existing CMake project or may want to create a custom one. In these cases it is desirable to be able to consume IDF components as libraries to be linked to the user's targets (libraries/executables).
+ESP-IDF は、アプリケーションを簡単に作るためのテンプレート CMake プロジェクトを提供しています。一方、既存の CMake プロジェクトをすでに持っている場合や、独自のプロジェクトを作りたい場合もあります。そのときは、IDF のコンポーネントをライブラリとして使い、ユーザー自身のターゲット（ライブラリや実行ファイル）へリンクできると便利です。
 
-It is possible to do so by using the :ref:`build system APIs provided <cmake_buildsystem_api>` by :idf_file:`tools/cmake/idf.cmake`. For example:
+:idf_file:`tools/cmake/idf.cmake` が提供する :ref:`ビルドシステムの API <cmake_buildsystem_api>` を使うと、それができます。たとえば次のとおりです。
 
 .. code-block:: cmake
 
@@ -1407,55 +1407,55 @@ It is possible to do so by using the :ref:`build system APIs provided <cmake_bui
   # Let the build system know what the project executable is to attach more targets, dependencies, etc.
   idf_build_executable(${CMAKE_PROJECT_NAME}.elf)
 
-The example in :example:`build_system/cmake/idf_as_lib` demonstrates the creation of an application equivalent to :example:`hello world application <get-started/hello_world>` using a custom CMake project.
+:example:`build_system/cmake/idf_as_lib` の例は、カスタムの CMake プロジェクトで、:example:`Hello World アプリケーション <get-started/hello_world>` と同等のアプリケーションを作る方法を示しています。
 
 .. only:: esp32
 
-   .. note:: The IDF build system can only set compiler flags for source files that it builds. When an external CMakeLists.txt file is used and PSRAM is enabled, remember to add ``-mfix-esp32-psram-cache-issue`` to the C compiler arguments. このフラグの詳細は ``CONFIG_SPIRAM_CACHE_WORKAROUND`` を参照してください。
+   .. note:: IDF のビルドシステムがコンパイラフラグを設定できるのは、自身がビルドするソースファイルだけです。外部の CMakeLists.txt を使い、PSRAM を有効にしているときは、C コンパイラの引数に ``-mfix-esp32-psram-cache-issue`` を追加してください。このフラグの詳細は ``CONFIG_SPIRAM_CACHE_WORKAROUND`` を参照してください。
 
 
 .. _cmake_buildsystem_api:
 
-ESP-IDF CMake Build System API
-==============================
+ESP-IDF の CMake ビルドシステム API
+=======================================
 
-Idf-build-commands
-------------------
+idf_build のコマンド
+--------------------
 
 .. code-block:: none
 
   idf_build_get_property(var property [GENERATOR_EXPRESSION])
 
-Retrieve a :ref:`build property <cmake-build-properties>` *property* and store it in *var* accessible from the current scope. Specifying *GENERATOR_EXPRESSION* will retrieve the generator expression string for that property, instead of the actual value, which can be used with CMake commands that support generator expressions.
+:ref:`ビルドプロパティ <cmake-build-properties>` *property* を取得し、現在のスコープからアクセスできる *var* に格納します。*GENERATOR_EXPRESSION* を指定すると、実際の値ではなく、そのプロパティのジェネレータ式文字列を取得します。ジェネレータ式に対応する CMake コマンドで使えます。
 
 .. code-block:: none
 
   idf_build_set_property(property val [APPEND])
 
-Set a :ref:`build property <cmake-build-properties>` *property* with value *val*. Specifying *APPEND* will append the specified value to the current value of the property. If the property does not previously exist or it is currently empty, the specified value becomes the first element/member instead.
+:ref:`ビルドプロパティ <cmake-build-properties>` *property* を、値 *val* に設定します。*APPEND* を指定すると、指定した値をプロパティの現在の値へ追加します。プロパティがまだないか、現在空なら、指定した値が最初の要素になります。
 
 .. code-block:: none
 
   idf_build_component(component_dir [component_source])
 
-Present a directory *component_dir* that contains a component to the build system. Relative paths are converted to absolute paths with respect to current directory.
+コンポーネントを含むディレクトリ *component_dir* を、ビルドシステムへ提示します。相対パスは、現在のディレクトリを基準に絶対パスへ変換されます。
 
-An optional *component_source* argument can be specified to indicate the source of the component. (default: "project_components")
+任意の引数 *component_source* で、コンポーネントの出所を示せます（既定: "project_components"）。
 
-This argument determines the overriding priority for components with the same name. For detailed information, see :ref:`cmake-components-same-name`.
+この引数は、同じ名前のコンポーネントを上書きするときの優先順位を決めます。詳細は :ref:`同じ名前のコンポーネントが複数ある場合 <cmake-components-same-name>` を参照してください。
 
-This argument supports the following values (from highest to lowest priority):
+この引数は、次の値に対応します（優先順位の高い方から）。
 
-- "project_components" - project components
-- "project_extra_components" - components from ``EXTRA_COMPONENT_DIRS``
-- "project_managed_components" - custom project dependencies managed by the IDF Component Manager
-- "idf_components" - ESP-IDF built-in components, typically under :idf:`/components`
+- "project_components" - プロジェクトのコンポーネント
+- "project_extra_components" - ``EXTRA_COMPONENT_DIRS`` のコンポーネント
+- "project_managed_components" - IDF Component Manager が管理する、プロジェクトのカスタム依存
+- "idf_components" - ESP-IDF 組み込みのコンポーネント。通常は :idf:`/components` の下にあります
 
-For instance, if a component named "json" is present as both "idf_components", and "project_components", the component as "project_components" takes precedence over the one as "idf_components".
+たとえば "json" という名前のコンポーネントが "idf_components" と "project_components" の両方にあると、"project_components" の方が "idf_components" より優先されます。
 
 .. warning::
 
-    All calls to this command must be performed before `idf_build_process`. This command does not guarantee that the component will be processed during build (see the `COMPONENTS` argument description for `idf_build_process`).
+    このコマンドの呼び出しは、すべて `idf_build_process` より前に行う必要があります。このコマンドは、ビルド中にそのコンポーネントが処理されることを保証しません（`idf_build_process` の引数 `COMPONENTS` の説明を参照してください）。
 
 .. code-block:: none
 
@@ -1468,48 +1468,48 @@ For instance, if a component named "json" is present as both "idf_components", a
                     [BUILD_DIR build_dir]
                     [COMPONENTS component1 component2 ...])
 
-Performs the bulk of the behind-the-scenes magic for including ESP-IDF components such as component configuration, libraries creation, dependency expansion and resolution. Among these functions, perhaps the most important from a user's perspective is the libraries creation by calling each component's ``idf_component_register``. This command creates the libraries for each component, which are accessible using aliases in the form idf::*component_name*.
-These aliases can be used to link the components to the user's own targets, either libraries or executables.
+ESP-IDF のコンポーネントをビルドへ含めるための、中心的な処理を行います。コンポーネントの設定、ライブラリの作成、依存の展開と解決などです。その中で特に重要なのは、各コンポーネントの ``idf_component_register`` を呼んでライブラリを作る処理です。このコマンドは各コンポーネントのライブラリを作り、idf::*component_name* という形式のエイリアスでアクセスできます。
+これらのエイリアスを使うと、コンポーネントを自分のターゲット（ライブラリまたは実行ファイル）へリンクできます。
 
-The call requires the target chip to be specified with *target* argument. Optional arguments for the call include:
+呼び出しでは、引数 *target* でターゲットチップを指定する必要があります。任意の引数は次のとおりです。
 
-- PROJECT_DIR - directory of the project; defaults to CMAKE_SOURCE_DIR
-- PROJECT_NAME - name of the project; defaults to CMAKE_PROJECT_NAME
-- PROJECT_VER - version/revision of the project; defaults to "1"
-- SDKCONFIG - output path of generated sdkconfig file; defaults to PROJECT_DIR/sdkconfig or CMAKE_SOURCE_DIR/sdkconfig depending if PROJECT_DIR is set
-- SDKCONFIG_DEFAULTS - list of files containing default config to use in the build (list must contain full paths); defaults to empty. For each value *filename* in the list, the config from file *filename.target*, if it exists, is also loaded.
-- BUILD_DIR - directory to place ESP-IDF build-related artifacts, such as generated binaries, text files, components; defaults to CMAKE_BINARY_DIR
-- COMPONENTS - select components to process among the components known by the build system (added via `idf_build_component`). This argument is used to trim the build.
-  Other components are automatically added if they are required in the dependency chain, i.e., the public and private requirements of the components in this list are automatically added, and in turn the public and private requirements of those requirements, so on and so forth. If not specified, all components known to the build system are processed.
+- PROJECT_DIR - プロジェクトのディレクトリ。既定は CMAKE_SOURCE_DIR です
+- PROJECT_NAME - プロジェクトの名前。既定は CMAKE_PROJECT_NAME です
+- PROJECT_VER - プロジェクトのバージョンまたはリビジョン。既定は "1" です
+- SDKCONFIG - 生成される sdkconfig ファイルの出力パス。既定は、PROJECT_DIR が設定されていれば PROJECT_DIR/sdkconfig、そうでなければ CMAKE_SOURCE_DIR/sdkconfig です
+- SDKCONFIG_DEFAULTS - ビルドで使う既定設定を含むファイルのリスト（リストにはフルパスが必要）。既定は空です。リストの各値 *filename* について、ファイル *filename.target* が存在すれば、その設定も読み込まれます
+- BUILD_DIR - 生成されたバイナリ、テキストファイル、コンポーネントなど、ESP-IDF のビルド関連の生成物を置くディレクトリ。既定は CMAKE_BINARY_DIR です
+- COMPONENTS - ビルドシステムが知っているコンポーネント（`idf_build_component` で追加したもの）のうち、処理するコンポーネントを選びます。ビルドを絞るために使います。
+  依存の連鎖で必要になるほかのコンポーネントは自動的に追加されます。このリストのコンポーネントの公開要件と非公開要件が自動的に追加され、さらにそれらの要件の公開要件と非公開要件も追加され、以下同様です。指定しなければ、ビルドシステムが知っているすべてのコンポーネントが処理されます。
 
 .. code-block:: none
 
   idf_build_executable(executable)
 
-Specify the executable *executable* for ESP-IDF build. This attaches additional targets such as dependencies related to flashing, generating additional binary files, etc. Should be called after ``idf_build_process``.
+ESP-IDF のビルドで使う実行ファイル *executable* を指定します。書き込みに関する依存や、追加のバイナリファイルの生成など、追加のターゲットを結び付けます。``idf_build_process`` のあとに呼び出してください。
 
 .. code-block:: none
 
   idf_build_get_config(var config [GENERATOR_EXPRESSION])
 
-Get the value of the specified config. Much like build properties, specifying *GENERATOR_EXPRESSION* will retrieve the generator expression string for that config, instead of the actual value, which can be used with CMake commands that support generator expressions. Actual config values are only known after call to ``idf_build_process``, however.
+指定した config の値を取得します。ビルドプロパティと同様に、*GENERATOR_EXPRESSION* を指定すると、実際の値ではなく、その config のジェネレータ式文字列を取得します。ジェネレータ式に対応する CMake コマンドで使えます。ただし、実際の config の値が分かるのは ``idf_build_process`` を呼び出したあとです。
 
 .. code-block:: none
 
   idf_build_add_post_elf_dependency(elf_filename dep_target)
 
-Register a dependency that must run after the ELF is linked (post-ELF) and before the binary image is generated. This is useful when a component needs to post‑process the ELF in place prior to ``elf2image`` execution (for example, inserting metadata, stripping sections, or generating additional symbol files). The dependency target ``dep_target`` must be a valid CMake target. If your rule reads or modifies the ELF, declare the ELF file as a ``DEPENDS`` of your custom command.
+ELF をリンクしたあと（post-ELF）、バイナリイメージを生成する前に実行しなければならない依存を登録します。``elf2image`` を実行する前に、コンポーネントが ELF をその場で後処理するときに役立ちます（メタデータを挿入する、セクションを削る、追加のシンボルファイルを生成する、など）。依存ターゲット ``dep_target`` は、有効な CMake ターゲットでなければなりません。ルールが ELF を読んだり変更したりするなら、カスタムコマンドの ``DEPENDS`` に ELF ファイルを宣言してください。
 
 .. important::
 
-   When creating post‑ELF steps, ensure the build graph remains acyclic:
+   post-ELF の手順を作るときは、ビルドグラフが循環しないようにしてください。
 
-   - Do not make the ELF itself the output of your custom command. Produce a separate output (for example, ``app.elf.post``, ``app.elf.symbols``, or a simple marker file).
-   - If you must modify the ELF in place, also produce an additional output file and update its timestamp to be newer than the ELF after modification (for example, using ``cmake -E touch``). This ensures the output file has a newer timestamp than the modified ELF, so CMake considers the rule satisfied and won't re-run it on subsequent builds.
+   - ELF 自身をカスタムコマンドの出力にしないでください。別の出力を作ります（たとえば ``app.elf.post``、``app.elf.symbols``、または単純なマーカーファイル）。
+   - ELF をその場で変更しなければならない場合は、追加の出力ファイルも作り、変更後にそのタイムスタンプを ELF より新しくしてください（たとえば ``cmake -E touch`` を使います）。出力ファイルのタイムスタンプが変更後の ELF より新しければ、CMake はそのルールを満たしたとみなし、以降のビルドで再実行しません。
 
-   Following these rules ensures the post‑ELF hook runs in the intended order without triggering infinite rebuild loops.
+   これらの規則に従うと、post-ELF のフックは意図した順序で実行され、無限の再ビルドループを引き起こしません。
 
-Example:
+例:
 
 .. code-block:: cmake
 
@@ -1536,66 +1536,66 @@ Example:
 
   idf_build_get_post_elf_dependencies(elf_filename out_var)
 
-Retrieve the list of post-ELF dependencies registered for the given ELF file and store it in ``out_var``.
+指定した ELF ファイルに登録されている post-ELF 依存のリストを取得し、``out_var`` に格納します。
 
 
 .. _cmake-build-properties:
 
-Idf-build-properties
---------------------
+idf_build のプロパティ
+----------------------
 
-These are properties that describe the build. Values of build properties can be retrieved by using the build command ``idf_build_get_property``. For example, to get the Python interpreter used for the build:
+ビルドを表すプロパティです。値はビルドコマンド ``idf_build_get_property`` で取得できます。たとえば、ビルドに使う Python インタープリタを得るには次のようにします。
 
 .. code-block:: cmake
 
   idf_build_get_property(python PYTHON)
   message(STATUS "The Python interpreter is: ${python}")
 
-- BUILD_DIR - build directory; set from ``idf_build_process`` BUILD_DIR argument
-- BUILD_COMPONENTS - list of components included in the build; set by ``idf_build_process``
-- BUILD_COMPONENT_ALIASES - list of library alias of components included in the build; set by ``idf_build_process``
-- C_COMPILE_OPTIONS - compile options applied to all components' C source files
-- COMPILE_OPTIONS - compile options applied to all components' source files, regardless of it being C or C++
-- COMPILE_DEFINITIONS - compile definitions applied to all component source files
-- CXX_COMPILE_OPTIONS - compile options applied to all components' C++ source files
-- DEPENDENCIES_LOCK - lock file path used in component manager. The default value is `dependencies.lock` under the project path.
-- EXECUTABLE - project executable; set by call to ``idf_build_executable``
-- EXECUTABLE_NAME - name of project executable without extension; set by call to ``idf_build_executable``
-- EXECUTABLE_DIR - path containing the output executable
-- IDF_COMPONENT_MANAGER - the component manager is enabled by default, but if this property is set to ``0`` it was disabled by the IDF_COMPONENT_MANAGER environment variable
-- IDF_PATH - ESP-IDF path; set from IDF_PATH environment variable, if not, inferred from the location of ``idf.cmake``
-- IDF_TARGET - target chip for the build; set from the required target argument for ``idf_build_process``
-- IDF_VER - ESP-IDF version; set from either a version file or the Git revision of the IDF_PATH repository
-- INCLUDE_DIRECTORIES - include directories for all component source files
-- KCONFIGS - list of Kconfig files found in components in build; set by ``idf_build_process``
-- KCONFIG_PROJBUILDS - list of Kconfig.projbuild files found in components in build; set by ``idf_build_process``
-- MINIMAL_BUILD - perform a minimal build by including only the "common" components required by all other components, along with the components that are direct or transitive dependencies only of the ``main`` component. By default, this property is disabled (set to ``OFF``), but it can be enabled by setting it to ``ON``.
-- PROJECT_NAME - name of the project; set from ``idf_build_process`` PROJECT_NAME argument
-- PROJECT_DIR - directory of the project; set from ``idf_build_process`` PROJECT_DIR argument
-- PROJECT_VER - version of the project; set from ``idf_build_process`` PROJECT_VER argument
-- PYTHON - Python interpreter used for the build; set from PYTHON environment variable if available, if not "python" is used
-- SDKCONFIG - full path to output config file; set from ``idf_build_process`` SDKCONFIG argument
-- SDKCONFIG_DEFAULTS - list of files containing default config to use in the build; set from ``idf_build_process`` SDKCONFIG_DEFAULTS argument
-- SDKCONFIG_HEADER - full path to C/C++ header file containing component configuration; set by ``idf_build_process``
-- SDKCONFIG_CMAKE - full path to CMake file containing component configuration; set by ``idf_build_process``
-- SDKCONFIG_JSON - full path to JSON file containing component configuration; set by ``idf_build_process``
-- SDKCONFIG_JSON_MENUS - full path to JSON file containing config menus; set by ``idf_build_process``
+- BUILD_DIR - ビルドディレクトリ。``idf_build_process`` の引数 BUILD_DIR から設定されます
+- BUILD_COMPONENTS - ビルドに含まれるコンポーネントのリスト。``idf_build_process`` が設定します
+- BUILD_COMPONENT_ALIASES - ビルドに含まれるコンポーネントのライブラリエイリアスのリスト。``idf_build_process`` が設定します
+- C_COMPILE_OPTIONS - すべてのコンポーネントの C ソースファイルに適用されるコンパイルオプション
+- COMPILE_OPTIONS - C か C++ かにかかわらず、すべてのコンポーネントのソースファイルに適用されるコンパイルオプション
+- COMPILE_DEFINITIONS - すべてのコンポーネントのソースファイルに適用されるコンパイル定義
+- CXX_COMPILE_OPTIONS - すべてのコンポーネントの C++ ソースファイルに適用されるコンパイルオプション
+- DEPENDENCIES_LOCK - コンポーネントマネージャが使うロックファイルのパス。既定値は、プロジェクトのパスの下の ``dependencies.lock`` です
+- EXECUTABLE - プロジェクトの実行ファイル。``idf_build_executable`` の呼び出しで設定されます
+- EXECUTABLE_NAME - 拡張子を除いたプロジェクトの実行ファイル名。``idf_build_executable`` の呼び出しで設定されます
+- EXECUTABLE_DIR - 出力される実行ファイルを含むパス
+- IDF_COMPONENT_MANAGER - コンポーネントマネージャは既定で有効です。このプロパティが ``0`` なら、環境変数 IDF_COMPONENT_MANAGER によって無効にされています
+- IDF_PATH - ESP-IDF のパス。環境変数 IDF_PATH から設定され、未設定なら ``idf.cmake`` の場所から推定されます
+- IDF_TARGET - ビルドの対象チップ。``idf_build_process`` の必須引数 target から設定されます
+- IDF_VER - ESP-IDF のバージョン。バージョンファイル、または IDF_PATH リポジトリの Git リビジョンから設定されます
+- INCLUDE_DIRECTORIES - すべてのコンポーネントのソースファイル用のインクルードディレクトリ
+- KCONFIGS - ビルド内のコンポーネントで見つかった Kconfig ファイルのリスト。``idf_build_process`` が設定します
+- KCONFIG_PROJBUILDS - ビルド内のコンポーネントで見つかった Kconfig.projbuild ファイルのリスト。``idf_build_process`` が設定します
+- MINIMAL_BUILD - ほかのすべてのコンポーネントが必要とする「共通」コンポーネントと、``main`` コンポーネントだけの直接または間接の依存であるコンポーネントだけを含めて、最小のビルドを行います。既定ではこのプロパティは無効（``OFF``）ですが、``ON`` にすると有効になります
+- PROJECT_NAME - プロジェクトの名前。``idf_build_process`` の引数 PROJECT_NAME から設定されます
+- PROJECT_DIR - プロジェクトのディレクトリ。``idf_build_process`` の引数 PROJECT_DIR から設定されます
+- PROJECT_VER - プロジェクトのバージョン。``idf_build_process`` の引数 PROJECT_VER から設定されます
+- PYTHON - ビルドに使う Python インタープリタ。環境変数 PYTHON があればそれから設定され、なければ "python" が使われます
+- SDKCONFIG - 出力される設定ファイルへのフルパス。``idf_build_process`` の引数 SDKCONFIG から設定されます
+- SDKCONFIG_DEFAULTS - ビルドで使う既定設定を含むファイルのリスト。``idf_build_process`` の引数 SDKCONFIG_DEFAULTS から設定されます
+- SDKCONFIG_HEADER - コンポーネント設定を含む C/C++ ヘッダファイルへのフルパス。``idf_build_process`` が設定します
+- SDKCONFIG_CMAKE - コンポーネント設定を含む CMake ファイルへのフルパス。``idf_build_process`` が設定します
+- SDKCONFIG_JSON - コンポーネント設定を含む JSON ファイルへのフルパス。``idf_build_process`` が設定します
+- SDKCONFIG_JSON_MENUS - 設定メニューを含む JSON ファイルへのフルパス。``idf_build_process`` が設定します
 
 
-Idf-component-commands
-----------------------
+idf_component のコマンド
+--------------------------
 
 .. code-block:: none
 
   idf_component_get_property(var component property [GENERATOR_EXPRESSION])
 
-Retrieve a specified *component*'s :ref:`component property <cmake-component-properties>`, *property* and store it in *var* accessible from the current scope. Specifying *GENERATOR_EXPRESSION* will retrieve the generator expression string for that property, instead of the actual value, which can be used with CMake commands that support generator expressions.
+指定した *component* の :ref:`コンポーネントプロパティ <cmake-component-properties>` *property* を取得し、現在のスコープからアクセスできる *var* に格納します。*GENERATOR_EXPRESSION* を指定すると、実際の値ではなく、そのプロパティのジェネレータ式文字列を取得します。ジェネレータ式に対応する CMake コマンドで使えます。
 
 .. code-block:: none
 
   idf_component_set_property(component property val [APPEND])
 
-Set a specified *component*'s :ref:`component property <cmake-component-properties>`, *property* with value *val*. Specifying *APPEND* will append the specified value to the current value of the property. If the property does not previously exist or it is currently empty, the specified value becomes the first element/member instead.
+指定した *component* の :ref:`コンポーネントプロパティ <cmake-component-properties>` *property* を、値 *val* に設定します。*APPEND* を指定すると、指定した値をプロパティの現在の値へ追加します。プロパティがまだないか、現在空なら、指定した値が最初の要素になります。
 
 .. _cmake-component-register:
 
@@ -1614,163 +1614,163 @@ Set a specified *component*'s :ref:`component property <cmake-component-properti
                          [KCONFIG_PROJBUILD kconfig_projbuild]
                          [WHOLE_ARCHIVE])
 
-Register a component to the build system. Much like the ``project()`` CMake command, this should be called from the component's CMakeLists.txt directly (not through a function or macro) and is recommended to be called before any other command. Here are some guidelines on what commands can **not** be called before ``idf_component_register``:
+コンポーネントをビルドシステムへ登録します。CMake コマンド ``project()`` と同様に、コンポーネントの CMakeLists.txt から直接呼び出してください（関数やマクロを経由しません）。ほかのコマンドより前に呼ぶことを推奨します。``idf_component_register`` より前に呼べないコマンドの目安は次のとおりです。
 
-  - commands that are not valid in CMake script mode
-  - custom commands defined in project_include.cmake
-  - build system API commands except ``idf_build_get_property``; although consider whether the property may not have been set yet
+  - CMake のスクリプトモードで有効でないコマンド
+  - project_include.cmake で定義したカスタムコマンド
+  - ``idf_build_get_property`` 以外のビルドシステム API コマンド。ただし、そのプロパティがまだ設定されていない可能性も考慮してください
 
-Commands that set and operate on variables are generally okay to call before ``idf_component_register``.
+変数を設定したり操作したりするコマンドは、通常 ``idf_component_register`` より前に呼んでも問題ありません。
 
-The arguments for ``idf_component_register`` include:
+``idf_component_register`` の引数には、次のものがあります。
 
-  - SRCS - component source files used for creating a static library for the component; if not specified, component is a treated as a config-only component and an interface library is created instead.
-  - SRC_DIRS, EXCLUDE_SRCS - used to glob source files (.c, .cpp, .S) by specifying directories, instead of specifying source files manually via SRCS. Note that this is subject to the :ref:`limitations of globbing in CMake <cmake-file-globbing>`. Source files specified in EXCLUDE_SRCS are removed from the globbed files.
-  - INCLUDE_DIRS - paths, relative to the component directory, which will be added to the include search path for all other components which require the current component
-  - PRIV_INCLUDE_DIRS - directory paths, must be relative to the component directory, which will be added to the include search path for this component's source files only
-  - REQUIRES - public component requirements for the component
-  - PRIV_REQUIRES - private component requirements for the component; ignored on config-only components
-  - LDFRAGMENTS - component linker fragment files
-  - REQUIRED_IDF_TARGETS - specify the only target the component supports
-  - KCONFIG - override the default Kconfig file
-  - KCONFIG_PROJBUILD - override the default Kconfig.projbuild file
-  - WHOLE_ARCHIVE - if specified, the component library is surrounded by ``-Wl,--whole-archive``, ``-Wl,--no-whole-archive`` when linked. This has the same effect as setting ``WHOLE_ARCHIVE`` component property.
+  - SRCS - コンポーネントのスタティックライブラリを作るために使う、コンポーネントのソースファイル。指定しないと、コンポーネントは設定だけのコンポーネントとして扱われ、代わりにインターフェースライブラリが作られます。
+  - SRC_DIRS, EXCLUDE_SRCS - SRCS でソースファイルを手作業で指定する代わりに、ディレクトリを指定してソースファイル（.c、.cpp、.S）をグロブします。:ref:`CMake のグロブの制限 <cmake-file-globbing>` を受けます。EXCLUDE_SRCS に指定したソースファイルは、グロブした結果から除かれます。
+  - INCLUDE_DIRS - コンポーネントディレクトリからの相対パス。現在のコンポーネントを要求するほかのすべてのコンポーネントの、インクルード検索パスへ追加されます
+  - PRIV_INCLUDE_DIRS - ディレクトリのパス。コンポーネントディレクトリからの相対パスでなければなりません。このコンポーネントのソースファイルだけのインクルード検索パスへ追加されます
+  - REQUIRES - このコンポーネントの公開要件
+  - PRIV_REQUIRES - このコンポーネントの非公開要件。設定だけのコンポーネントでは無視されます
+  - LDFRAGMENTS - コンポーネントのリンカフラグメントファイル
+  - REQUIRED_IDF_TARGETS - コンポーネントが対応する唯一のターゲットを指定します
+  - KCONFIG - 既定の Kconfig ファイルを上書きします
+  - KCONFIG_PROJBUILD - 既定の Kconfig.projbuild ファイルを上書きします
+  - WHOLE_ARCHIVE - 指定すると、リンク時にコンポーネントライブラリが ``-Wl,--whole-archive`` と ``-Wl,--no-whole-archive`` で囲まれます。コンポーネントプロパティ ``WHOLE_ARCHIVE`` を設定するのと同じ効果です。
 
 .. only:: esp32p4
 
-  On ESP32-P4, ``idf_component_register`` also accepts ``ENABLE_LLVM_OPT`` to apply LLVM optimizations enabled in menuconfig to all source files in the component. Ignored when the selected compiler is not Clang. See :ref:`cmake-llvm-optimizations`.
+  ESP32-P4 では、``idf_component_register`` は ``ENABLE_LLVM_OPT`` も受け付けます。menuconfig で有効にした LLVM の最適化を、コンポーネント内のすべてのソースファイルへ適用します。選択したコンパイラが Clang でないときは無視されます。:ref:`LLVM の最適化 <cmake-llvm-optimizations>` を参照してください。
 
-The following are used for :ref:`embedding data into the component <cmake_embed_data>`, and is considered as source files when determining if a component is config-only. This means that even if the component does not specify source files, a static library is still created internally for the component if it specifies either:
+次の引数は :ref:`コンポーネントへデータを埋め込む <cmake_embed_data>` ために使い、コンポーネントが設定だけかどうかを判定するときはソースファイルとみなされます。そのため、ソースファイルを指定していなくても、次のどちらかを指定すると、コンポーネントのために内部でスタティックライブラリが作られます。
 
-  - EMBED_FILES - binary files to be embedded in the component
-  - EMBED_TXTFILES - text files to be embedded in the component
+  - EMBED_FILES - コンポーネントへ埋め込むバイナリファイル
+  - EMBED_TXTFILES - コンポーネントへ埋め込むテキストファイル
 
 
 .. _cmake-component-properties:
 
-Idf-component-properties
-------------------------
+idf_component のプロパティ
+----------------------------
 
-These are properties that describe a component. Values of component properties can be retrieved by using the build command ``idf_component_get_property``. For example, to get the directory of the ``freertos`` component:
+コンポーネントを表すプロパティです。値はビルドコマンド ``idf_component_get_property`` で取得できます。たとえば ``freertos`` コンポーネントのディレクトリを得るには、次のようにします。
 
 .. code-block:: cmake
 
   idf_component_get_property(dir freertos COMPONENT_DIR)
   message(STATUS "The 'freertos' component directory is: ${dir}")
 
-- COMPONENT_ALIAS - alias for COMPONENT_LIB used for linking the component to external targets; set by ``idf_build_component`` and alias library itself is created by ``idf_component_register``
-- COMPONENT_DIR - component directory; set by ``idf_build_component``
-- COMPONENT_OVERRIDEN_DIR - contains the directory of the original component if :ref:`this component overrides another component <cmake-components-same-name>`
-- COMPONENT_LIB - name for created component static/interface library; set by ``idf_build_component`` and library itself is created by ``idf_component_register``
-- COMPONENT_NAME - name of the component; set by ``idf_build_component`` based on the component directory name
-- COMPONENT_TYPE - type of the component, whether LIBRARY or CONFIG_ONLY. A component is of type LIBRARY if it specifies source files or embeds a file
-- COMPONENT_SOURCE - source of the component, one of "idf_components", "project_managed_components", "project_components", "project_extra_components". This is used to determine the override precedence of components with the same name.
-- EMBED_FILES - list of files to embed in component; set from ``idf_component_register`` EMBED_FILES argument
-- EMBED_TXTFILES - list of text files to embed in component; set from ``idf_component_register`` EMBED_TXTFILES argument
-- INCLUDE_DIRS - list of component include directories; set from ``idf_component_register`` INCLUDE_DIRS argument
-- KCONFIG - component Kconfig file; set by ``idf_build_component``
-- KCONFIG_PROJBUILD - component Kconfig.projbuild; set by ``idf_build_component``
-- LDFRAGMENTS - list of component linker fragment files; set from ``idf_component_register`` LDFRAGMENTS argument
-- MANAGED_PRIV_REQUIRES - list of private component dependencies added by the IDF component manager from dependencies in ``idf_component.yml`` manifest file
-- MANAGED_REQUIRES - list of public component dependencies added by the IDF component manager from dependencies in ``idf_component.yml`` manifest file
-- PRIV_INCLUDE_DIRS - list of component private include directories; set from ``idf_component_register`` PRIV_INCLUDE_DIRS on components of type LIBRARY
-- PRIV_REQUIRES - list of private component dependencies; set from value of ``idf_component_register`` PRIV_REQUIRES argument and dependencies in ``idf_component.yml`` manifest file
-- REQUIRED_IDF_TARGETS - list of targets the component supports; set from ``idf_component_register`` REQUIRED_IDF_TARGETS argument
-- REQUIRES - list of public component dependencies; set from value of ``idf_component_register`` REQUIRES argument and dependencies in ``idf_component.yml`` manifest file
-- SRCS - list of component source files; set from SRCS or SRC_DIRS/EXCLUDE_SRCS argument of ``idf_component_register``
-- WHOLE_ARCHIVE - if this property is set to ``TRUE`` (or any boolean "true" CMake value: 1, ``ON``, ``YES``, ``Y``), the component library is surrounded by ``-Wl,--whole-archive``, ``-Wl,--no-whole-archive`` when linked. This can be used to force the linker to include every object file into the executable, even if the object file doesn't resolve any references from the rest of the application. This is commonly used when a component contains plugins or modules which rely on link-time registration. This property is ``FALSE`` by default. It can be set to ``TRUE`` from the component CMakeLists.txt file.
+- COMPONENT_ALIAS - コンポーネントを外部ターゲットへリンクするために使う、COMPONENT_LIB のエイリアス。``idf_build_component`` が設定し、エイリアスライブラリ自体は ``idf_component_register`` が作ります
+- COMPONENT_DIR - コンポーネントのディレクトリ。``idf_build_component`` が設定します
+- COMPONENT_OVERRIDEN_DIR - :ref:`このコンポーネントが別のコンポーネントを上書きする <cmake-components-same-name>` 場合に、元のコンポーネントのディレクトリが入ります
+- COMPONENT_LIB - 作成されるコンポーネントのスタティックライブラリ、またはインターフェースライブラリの名前。``idf_build_component`` が設定し、ライブラリ自体は ``idf_component_register`` が作ります
+- COMPONENT_NAME - コンポーネントの名前。コンポーネントディレクトリの名前に基づき、``idf_build_component`` が設定します
+- COMPONENT_TYPE - コンポーネントの種類。LIBRARY または CONFIG_ONLY です。ソースファイルを指定するか、ファイルを埋め込むと、種類は LIBRARY になります
+- COMPONENT_SOURCE - コンポーネントの出所。"idf_components"、"project_managed_components"、"project_components"、"project_extra_components" のいずれかです。同じ名前のコンポーネントを上書きする優先順位を決めるために使います
+- EMBED_FILES - コンポーネントへ埋め込むファイルのリスト。``idf_component_register`` の引数 EMBED_FILES から設定されます
+- EMBED_TXTFILES - コンポーネントへ埋め込むテキストファイルのリスト。``idf_component_register`` の引数 EMBED_TXTFILES から設定されます
+- INCLUDE_DIRS - コンポーネントのインクルードディレクトリのリスト。``idf_component_register`` の引数 INCLUDE_DIRS から設定されます
+- KCONFIG - コンポーネントの Kconfig ファイル。``idf_build_component`` が設定します
+- KCONFIG_PROJBUILD - コンポーネントの Kconfig.projbuild。``idf_build_component`` が設定します
+- LDFRAGMENTS - コンポーネントのリンカフラグメントファイルのリスト。``idf_component_register`` の引数 LDFRAGMENTS から設定されます
+- MANAGED_PRIV_REQUIRES - IDF Component Manager が、``idf_component.yml`` マニフェストの依存から追加した、非公開のコンポーネント依存のリスト
+- MANAGED_REQUIRES - IDF Component Manager が、``idf_component.yml`` マニフェストの依存から追加した、公開のコンポーネント依存のリスト
+- PRIV_INCLUDE_DIRS - コンポーネントの非公開インクルードディレクトリのリスト。種類が LIBRARY のコンポーネントで、``idf_component_register`` の PRIV_INCLUDE_DIRS から設定されます
+- PRIV_REQUIRES - 非公開のコンポーネント依存のリスト。``idf_component_register`` の引数 PRIV_REQUIRES の値と、``idf_component.yml`` マニフェストの依存から設定されます
+- REQUIRED_IDF_TARGETS - コンポーネントが対応するターゲットのリスト。``idf_component_register`` の引数 REQUIRED_IDF_TARGETS から設定されます
+- REQUIRES - 公開のコンポーネント依存のリスト。``idf_component_register`` の引数 REQUIRES の値と、``idf_component.yml`` マニフェストの依存から設定されます
+- SRCS - コンポーネントのソースファイルのリスト。``idf_component_register`` の引数 SRCS、または SRC_DIRS と EXCLUDE_SRCS から設定されます
+- WHOLE_ARCHIVE - このプロパティが ``TRUE`` （または CMake で真になる値。1、``ON``、``YES``、``Y``）のとき、リンク時にコンポーネントライブラリが ``-Wl,--whole-archive`` と ``-Wl,--no-whole-archive`` で囲まれます。オブジェクトファイルがアプリケーションの残りの部分から参照を解決しなくても、すべてのオブジェクトファイルを実行ファイルへ含めるよう、リンカに強制できます。リンク時の登録に頼るプラグインやモジュールをコンポーネントが含むときに、よく使います。既定は ``FALSE`` です。コンポーネントの CMakeLists.txt から ``TRUE`` に設定できます
 
 
 .. _cmake-file-globbing:
 
-File Globbing & Incremental Builds
-==================================
+ファイルのグロブとインクリメンタルビルド
+==========================================
 
 .. highlight:: cmake
 
-The preferred way to include source files in an ESP-IDF component is to list them manually via SRCS argument to ``idf_component_register``::
+ESP-IDF のコンポーネントへソースファイルを含めるときの推奨は、``idf_component_register`` の引数 SRCS で手作業で列挙することです::
 
   idf_component_register(SRCS library/a.c library/b.c platform/platform.c
                          ...)
 
-This preference reflects the `CMake best practice <https://gist.github.com/mbinna/c61dbb39bca0e4fb7d1f73b0d66a4fd1/>`_ of manually listing source files. This could, however, be inconvenient when there are lots of source files to add to the build. The ESP-IDF build system provides an alternative way for specifying source files using ``SRC_DIRS``::
+この推奨は、ソースファイルを手作業で列挙するという `CMake の推奨されるやり方 <https://gist.github.com/mbinna/c61dbb39bca0e4fb7d1f73b0d66a4fd1/>`_ に沿っています。ただし、ビルドへ足すソースファイルが多いと不便なことがあります。ESP-IDF のビルドシステムは、``SRC_DIRS`` でソースファイルを指定する別の方法を提供します::
 
   idf_component_register(SRC_DIRS library platform
                          ...)
 
-This uses globbing behind the scenes to find source files in the specified directories. Be aware, however, that if a new source file is added and this method is used, then CMake won't know to automatically re-run and this file won't be added to the build.
+これは内部でグロブを使い、指定したディレクトリからソースファイルを探します。ただし、この方法を使っているときに新しいソースファイルを足しても、CMake は自動的に再実行すべきことを知らないので、そのファイルはビルドへ追加されません。
 
-The trade-off is acceptable when you're adding the file yourself, because you can trigger a clean build or run ``idf.py reconfigure`` to manually re-run CMake_. However, the problem gets harder when you share your project with others who may check out a new version using a source control tool like Git...
+自分でファイルを足すなら、この代償は受け入れられます。クリーンビルドを走らせるか、``idf.py reconfigure`` を実行して CMake_ を手作業で再実行できるからです。一方、Git のようなソース管理ツールで新しい版をチェックアウトするかもしれない人とプロジェクトを共有すると、問題は難しくなります。
 
-For components which are part of ESP-IDF, we use a third party Git CMake integration module (:idf_file:`/tools/cmake/third_party/GetGitRevisionDescription.cmake`) which automatically re-runs CMake any time the repository commit changes. This means if you check out a new ESP-IDF version, CMake will automatically rerun.
+ESP-IDF の一部であるコンポーネントでは、サードパーティの Git と CMake の連携モジュール（:idf_file:`/tools/cmake/third_party/GetGitRevisionDescription.cmake`）を使っています。リポジトリのコミットが変わると、CMake を自動的に再実行します。新しい ESP-IDF のバージョンをチェックアウトすると、CMake が自動的に再実行されます。
 
-For project components (not part of ESP-IDF), there are a few different options:
+プロジェクトのコンポーネント（ESP-IDF の一部ではないもの）には、いくつかの選択肢があります。
 
-- If keeping your project file in Git, ESP-IDF will automatically track the Git revision and re-run CMake if the revision changes.
-- If some components are kept in a third git repository (not the project repository or ESP-IDF repository), you can add a call to the ``git_describe`` function in a component CMakeLists file in order to automatically trigger re-runs of CMake when the Git revision changes.
-- If not using Git, remember to manually run ``idf.py reconfigure`` whenever a source file may change.
-- To avoid this problem entirely, use ``SRCS`` argument to ``idf_component_register`` to list all source files in project components.
+- プロジェクトのファイルを Git で管理しているなら、ESP-IDF は Git のリビジョンを自動的に追跡し、リビジョンが変わると CMake を再実行します。
+- 一部のコンポーネントを、プロジェクトのリポジトリでも ESP-IDF のリポジトリでもない別の git リポジトリに置いているなら、コンポーネントの CMakeLists で関数 ``git_describe`` を呼べます。Git のリビジョンが変わったときに、CMake の再実行を自動的に引き起こします。
+- Git を使わないなら、ソースファイルが変わる可能性があるたびに、``idf.py reconfigure`` を手作業で実行してください。
+- この問題を完全に避けるには、``idf_component_register`` の引数 ``SRCS`` を使い、プロジェクトのコンポーネントのソースファイルをすべて列挙します。
 
-The best option will depend on your particular project and its users.
+どの方法がよいかは、個々のプロジェクトとその利用者によります。
 
 
 .. _build_system_metadata:
 .. _ビルドシステムのメタデータ:
 
-Build System Metadata
-=====================
+ビルドシステムのメタデータ
+============================
 
-For integration into IDEs and other build systems, when CMake runs the build process generates a number of metadata files in the ``build/`` directory. To regenerate these files, run ``cmake`` or ``idf.py reconfigure`` (or any other ``idf.py`` build command).
+IDE やほかのビルドシステムへ統合するために、CMake がビルド処理を実行すると、``build/`` ディレクトリにいくつかのメタデータファイルが生成されます。これらのファイルを再生成するには、``cmake`` または ``idf.py reconfigure`` （またはほかの ``idf.py`` のビルドコマンド）を実行します。
 
-- ``compile_commands.json`` is a standard format JSON file which describes every source file which is compiled in the project. A CMake feature generates this file, and many IDEs know how to parse it.
-- ``project_description.json`` contains some general information about the ESP-IDF project, configured paths, etc.
-- ``flasher_args.json`` contains esptool arguments to flash the project's binary files. There are also ``flash_*_args`` files which can be used directly with esptool. See `Flash arguments`_.
-- ``CMakeCache.txt`` is the CMake cache file which contains other information about the CMake process, toolchain, etc.
-- ``config/sdkconfig.json`` is a JSON-formatted version of the project configuration values.
-- ``config/kconfig_menus.json`` is a JSON-formatted version of the menus shown in menuconfig, for use in external IDE UIs.
-
-
-JSON Configuration Server
--------------------------
-
-A tool called ``kconfserver`` is provided to allow IDEs to easily integrate with the configuration system logic. ``kconfserver`` is designed to run in the background and interact with a calling process by reading and writing JSON over process stdin & stdout.
-
-You can run ``kconfserver`` from a project via ``idf.py confserver`` or ``ninja kconfserver``, or a similar target triggered from a different build generator.
-
-For more information about ``kconfserver``, see the `esp-idf-kconfig documentation <https://docs.espressif.com/projects/esp-idf-kconfig/en/latest/kconfserver/index.html>`_.
+- ``compile_commands.json`` は、プロジェクトでコンパイルされるすべてのソースファイルを記述する、標準形式の JSON ファイルです。CMake の機能がこのファイルを生成し、多くの IDE が解析方法を知っています。
+- ``project_description.json`` には、ESP-IDF プロジェクトについての一般的な情報や、設定されたパスなどが入ります。
+- ``flasher_args.json`` には、プロジェクトのバイナリファイルを書き込むための esptool の引数が入ります。esptool に直接渡せる ``flash_*_args`` ファイルもあります。:ref:`書き込み引数 <flash_parameters>` を参照してください。
+- ``CMakeCache.txt`` は CMake のキャッシュファイルで、CMake の処理やツールチェーンなど、ほかの情報が入ります。
+- ``config/sdkconfig.json`` は、プロジェクトの設定値を JSON 形式にしたものです。
+- ``config/kconfig_menus.json`` は、menuconfig に表示されるメニューを JSON 形式にしたもので、外部の IDE の UI で使います。
 
 
-Build System Internals
+JSON 設定サーバー
+-----------------
+
+``kconfserver`` というツールは、IDE が設定システムのロジックと簡単に連携できるようにするために提供されています。``kconfserver`` はバックグラウンドで動き、プロセスの標準入力と標準出力を通じて JSON を読み書きし、呼び出し元のプロセスとやり取りするように設計されています。
+
+プロジェクトから ``kconfserver`` を実行するには、``idf.py confserver`` または ``ninja kconfserver``、あるいは別のビルドジェネレータから引き起こす同様のターゲットを使います。
+
+``kconfserver`` の詳細は、`esp-idf-kconfig のドキュメント <https://docs.espressif.com/projects/esp-idf-kconfig/en/latest/kconfserver/index.html>`_ を参照してください。
+
+
+ビルドシステムの内部
 ======================
 
-Build Scripts
--------------
+ビルドスクリプト
+----------------
 
-The listfiles for the ESP-IDF build system reside in :idf:`/tools/cmake`. The modules which implement core build system functionality are as follows:
+ESP-IDF ビルドシステムのリストファイルは :idf:`/tools/cmake` にあります。ビルドシステムの中核の機能を実装するモジュールは、次のとおりです。
 
-    - build.cmake - Build related commands i.e., build initialization, retrieving/setting build properties, build processing.
-    - component.cmake - Component related commands i.e., adding components, retrieving/setting component properties, registering components.
-    - kconfig.cmake - Generation of configuration files (sdkconfig, sdkconfig.h, sdkconfig.cmake, etc.) from Kconfig files.
-    - ldgen.cmake - Generation  of  final linker script from linker fragment files.
-    - target.cmake - Setting build target and toolchain file.
-    - utilities.cmake - Miscellaneous helper commands.
+    - build.cmake - ビルドに関するコマンド。ビルドの初期化、ビルドプロパティの取得と設定、ビルドの処理です。
+    - component.cmake - コンポーネントに関するコマンド。コンポーネントの追加、コンポーネントプロパティの取得と設定、コンポーネントの登録です。
+    - kconfig.cmake - Kconfig ファイルから設定ファイル（sdkconfig、sdkconfig.h、sdkconfig.cmake など）を生成します。
+    - ldgen.cmake - リンカフラグメントファイルから、最終的なリンカスクリプトを生成します。
+    - target.cmake - ビルドターゲットとツールチェーンファイルを設定します。
+    - utilities.cmake - その他のヘルパーコマンドです。
 
- Aside from these files, there are two other important CMake scripts in :idf:`/tools/cmake`:
+ これらのファイルのほかに、:idf:`/tools/cmake` には重要な CMake スクリプトが 2 つあります。
 
-    - idf.cmake - Sets up the build and includes the core modules listed above. Included in CMake projects in order to access ESP-IDF build system functionality.
-    - project.cmake - Includes ``idf.cmake`` and provides a custom ``project()`` command that takes care of all the heavy lifting of building an executable. Included in the top-level CMakeLists.txt of standard ESP-IDF projects.
+    - idf.cmake - ビルドを準備し、上に挙げた中核モジュールをインクルードします。ESP-IDF のビルドシステムの機能へアクセスするために、CMake プロジェクトからインクルードします。
+    - project.cmake - ``idf.cmake`` をインクルードし、実行ファイルのビルドの手間の大部分を引き受けるカスタムの ``project()`` コマンドを提供します。標準的な ESP-IDF プロジェクトの最上位 CMakeLists.txt からインクルードします。
 
-The rest of the files in :idf:`/tools/cmake` are support or third-party scripts used in the build process.
+:idf:`/tools/cmake` の残りのファイルは、ビルド処理で使う補助スクリプト、またはサードパーティのスクリプトです。
 
 
-Build Process
--------------
+ビルドの処理
+------------
 
-This section describes the standard ESP-IDF application build process. The build process can be broken down roughly into four phases:
+この節では、標準的な ESP-IDF アプリケーションのビルド処理を説明します。ビルド処理は、おおよそ 4 つの段階に分けられます。
 
 .. blockdiag::
     :scale: 100%
-    :caption: ESP-IDF Build System Process
+    :caption: ESP-IDF ビルドシステムの処理
     :align: center
 
     blockdiag idf-build-system-process {
@@ -1780,129 +1780,129 @@ This section describes the standard ESP-IDF application build process. The build
     }
 
 
-Initialization
-^^^^^^^^^^^^^^
+初期化
+^^^^^^
 
-This phase sets up necessary parameters for the build.
+この段階では、ビルドに必要なパラメータを準備します。
 
-    - Upon inclusion of ``idf.cmake`` in ``project.cmake``, the following steps are performed:
-        - Set ``IDF_PATH`` from environment variable or inferred from path to ``project.cmake`` included in the top-level CMakeLists.txt.
-        - Add :idf:`/tools/cmake` to ``CMAKE_MODULE_PATH`` and include core modules plus the various helper/third-party scripts.
-        - Set build tools/executables such as default Python interpreter.
-        - Get ESP-IDF git revision and store as ``IDF_VER``.
-        - Set global build specifications i.e., compile options, compile definitions, include directories for all components in the build.
-        - Add components in :idf:`components` to the build.
-    - The initial part of the custom ``project()`` command performs the following steps:
-        - Set ``IDF_TARGET`` from environment variable or CMake cache and the corresponding ``CMAKE_TOOLCHAIN_FILE`` to be used.
-        - Add components in ``EXTRA_COMPONENT_DIRS`` to the build.
-        - Prepare arguments for calling command ``idf_build_process()`` from variables such as ``COMPONENTS``/``EXCLUDE_COMPONENTS``, ``SDKCONFIG``, ``SDKCONFIG_DEFAULTS``.
+    - ``project.cmake`` が ``idf.cmake`` をインクルードすると、次の手順が実行されます。
+        - 環境変数から ``IDF_PATH`` を設定するか、最上位の CMakeLists.txt がインクルードした ``project.cmake`` のパスから推定します。
+        - :idf:`/tools/cmake` を ``CMAKE_MODULE_PATH`` へ追加し、中核モジュールと、各種のヘルパーやサードパーティのスクリプトをインクルードします。
+        - 既定の Python インタープリタなど、ビルドツールと実行ファイルを設定します。
+        - ESP-IDF の git リビジョンを取得し、``IDF_VER`` として保存します。
+        - グローバルなビルド指定、つまりビルド内のすべてのコンポーネント向けのコンパイルオプション、コンパイル定義、インクルードディレクトリを設定します。
+        - :idf:`components` のコンポーネントをビルドへ追加します。
+    - カスタムの ``project()`` コマンドの最初の部分では、次の手順を実行します。
+        - 環境変数または CMake キャッシュから ``IDF_TARGET`` を設定し、使う ``CMAKE_TOOLCHAIN_FILE`` を対応させます。
+        - ``EXTRA_COMPONENT_DIRS`` のコンポーネントをビルドへ追加します。
+        - ``COMPONENTS`` / ``EXCLUDE_COMPONENTS``、``SDKCONFIG``、``SDKCONFIG_DEFAULTS`` などの変数から、コマンド ``idf_build_process()`` を呼ぶ引数を準備します。
 
-  The call to ``idf_build_process()`` command marks the end of this phase.
-
-
-Enumeration
-^^^^^^^^^^^
-  This phase builds a final list of components to be processed in the build, and is performed in the first half of ``idf_build_process()``.
-
-    - Retrieve each component's public and private requirements. A child process is created which executes each component's CMakeLists.txt in script mode. The values of ``idf_component_register`` REQUIRES and PRIV_REQUIRES argument is returned to the parent build process. This is called early expansion. The variable ``CMAKE_BUILD_EARLY_EXPANSION`` is defined during this step.
-    - Recursively include components based on public and private requirements.
-    - Unless IDF Component Manager is disabled, it is called to resolve the dependencies of the components:
-      - Looks for manifests and dependencies contained in the project.
-      - Starts the version solving process to resolve the dependencies of the components.
-      - When the version solving process succeeds, the IDF Component Manager downloads dependencies, integrates them into the build, and creates a ``dependencies.lock`` file that contains a list of the exact versions of the dependencies installed by the IDF Component Manager.
+  ``idf_build_process()`` コマンドの呼び出しが、この段階の終わりです。
 
 
-Processing
-^^^^^^^^^^
+列挙
+^^^^
+  この段階では、ビルドで処理するコンポーネントの最終的なリストを作ります。``idf_build_process()`` の前半で行われます。
 
-  This phase processes the components in the build, and is the second half of ``idf_build_process()``.
+    - 各コンポーネントの公開要件と非公開要件を取得します。子プロセスが作られ、各コンポーネントの CMakeLists.txt をスクリプトモードで実行します。``idf_component_register`` の引数 REQUIRES と PRIV_REQUIRES の値が、親のビルド処理へ返されます。これを早期展開と呼びます。この手順の間、変数 ``CMAKE_BUILD_EARLY_EXPANSION`` が定義されます。
+    - 公開要件と非公開要件に基づき、コンポーネントを再帰的に含めます。
+    - IDF Component Manager が無効でなければ、コンポーネントの依存を解決するために呼び出されます。
+      - プロジェクトに含まれるマニフェストと依存を探します。
+      - コンポーネントの依存を解決するために、バージョン解決の処理を始めます。
+      - バージョン解決が成功すると、IDF Component Manager は依存をダウンロードしてビルドへ統合し、IDF Component Manager がインストールした依存の正確なバージョンの一覧を含む ``dependencies.lock`` を作ります。
 
-  - Load project configuration from sdkconfig file and generate an sdkconfig.cmake and sdkconfig.h header. These define configuration variables/macros that are accessible from the build scripts and C/C++ source/header files, respectively.
-  - Include each component's ``project_include.cmake``.
-  - Add each component as a subdirectory, processing its CMakeLists.txt. The component CMakeLists.txt calls the registration command, ``idf_component_register`` which adds source files, include directories, creates component library, links dependencies, etc.
+
+処理
+^^^^
+
+  この段階では、ビルド内のコンポーネントを処理します。``idf_build_process()`` の後半です。
+
+  - sdkconfig ファイルからプロジェクト設定を読み込み、sdkconfig.cmake とヘッダ sdkconfig.h を生成します。これらは、ビルドスクリプトから使える設定変数と、C/C++ のソースやヘッダから使えるマクロを、それぞれ定義します。
+  - 各コンポーネントの ``project_include.cmake`` をインクルードします。
+  - 各コンポーネントをサブディレクトリとして追加し、その CMakeLists.txt を処理します。コンポーネントの CMakeLists.txt は登録コマンド ``idf_component_register`` を呼び、ソースファイルやインクルードディレクトリの追加、コンポーネントライブラリの作成、依存のリンクなどを行います。
 
 
-Finalization
-^^^^^^^^^^^^
-  This phase is everything after ``idf_build_process()``.
+仕上げ
+^^^^^^
+  この段階は、``idf_build_process()`` のあとのすべてです。
 
-  - Create executable and link the component libraries to it.
-  - Generate project metadata files such as project_description.json and display relevant information about the project built.
+  - 実行ファイルを作り、コンポーネントライブラリをリンクします。
+  - project_description.json などのプロジェクトのメタデータファイルを生成し、ビルドしたプロジェクトについての関連情報を表示します。
 
-Browse :idf_file:`/tools/cmake/project.cmake` for more details.
+詳細は :idf_file:`/tools/cmake/project.cmake` を参照してください。
 
 
 .. _migrating_from_make:
 
-Migrating from ESP-IDF GNU Make System
-======================================
+ESP-IDF の GNU Make システムから移行する
+==========================================
 
-Some aspects of the CMake-based ESP-IDF build system are very similar to the older GNU Make-based system. The developer needs to provide values the include directories, source files etc. There is a syntactical difference, however, as the developer needs to pass these as arguments to the registration command, ``idf_component_register``.
-
-
-Automatic Conversion Tool
--------------------------
-
-An automatic project conversion tool is available in `tools/cmake/convert_to_cmake.py` in ESP-IDF v4.x releases. The script was removed in v5.0 because of its `make` build system dependency.
+CMake ベースの ESP-IDF ビルドシステムには、古い GNU Make ベースのシステムとよく似た点があります。開発者は、インクルードディレクトリやソースファイルなどの値を渡す必要があります。ただし書き方は異なり、登録コマンド ``idf_component_register`` の引数として渡します。
 
 
-No Longer Available in CMake
+自動変換ツール
+--------------
+
+ESP-IDF v4.x のリリースには、`tools/cmake/convert_to_cmake.py` というプロジェクトの自動変換ツールがありました。`make` ビルドシステムへの依存があるため、このスクリプトは v5.0 で削除されました。
+
+
+CMake では使えなくなったもの
 ----------------------------
 
-Some features are significantly different or removed in the CMake-based system. The following variables no longer exist in the CMake-based build system:
+CMake ベースのシステムでは、大きく変わった機能や、なくなった機能があります。次の変数は、CMake ベースのビルドシステムにはもうありません。
 
-- ``COMPONENT_BUILD_DIR``: Use ``CMAKE_CURRENT_BINARY_DIR`` instead.
-- ``COMPONENT_LIBRARY``: Defaulted to ``$(COMPONENT_NAME).a``, but the library name could be overridden by the component. The name of the component library can no longer be overridden by the component.
-- ``CC``, ``LD``, ``AR``, ``OBJCOPY``: Full paths to each tool from the gcc xtensa cross-toolchain. Use ``CMAKE_C_COMPILER``, ``CMAKE_C_LINK_EXECUTABLE``, ``CMAKE_OBJCOPY``, etc instead. `Full list here <cmake language variables_>`_.
-- ``HOSTCC``, ``HOSTLD``, ``HOSTAR``: Full names of each tool from the host native toolchain. These are no longer provided, external projects should detect any required host toolchain manually.
-- ``COMPONENT_ADD_LDFLAGS``: Used to override linker flags. Use the CMake `target_link_libraries`_ command instead.
-- ``COMPONENT_ADD_LINKER_DEPS``: List of files that linking should depend on. `target_link_libraries`_ will usually infer these dependencies automatically. For linker scripts, use the provided custom CMake function ``target_linker_scripts``.
-- ``COMPONENT_SUBMODULES``: No longer used, the build system will automatically enumerate all submodules in the ESP-IDF repository.
-- ``COMPONENT_EXTRA_INCLUDES``: Used to be an alternative to ``COMPONENT_PRIV_INCLUDEDIRS`` for absolute paths. Use ``PRIV_INCLUDE_DIRS`` argument to ``idf_component_register`` for all cases now (can be relative or absolute).
-- ``COMPONENT_OBJS``: Previously, component sources could be specified as a list of object files. Now they can be specified as a list of source files via ``SRCS`` argument to `idf_component_register`.
-- ``COMPONENT_OBJEXCLUDE``: Has been replaced with ``EXCLUDE_SRCS`` argument to ``idf_component_register``. Specify source files (as absolute paths or relative to component directory), instead.
-- ``COMPONENT_EXTRA_CLEAN``: Set property ``ADDITIONAL_CLEAN_FILES`` instead but note :ref:`CMake has some restrictions around this functionality <ADDITIONAL_CLEAN_FILES_note>`.
-- ``COMPONENT_OWNBUILDTARGET`` & ``COMPONENT_OWNCLEANTARGET``: Use CMake `ExternalProject`_ instead. See :ref:`component-build-full-override` for full details.
-- ``COMPONENT_CONFIG_ONLY``: Call ``idf_component_register`` without any arguments instead. See `Configuration-Only Components`_.
-- ``CFLAGS``, ``CPPFLAGS``, ``CXXFLAGS``: Use equivalent CMake commands instead. `コンポーネントのコンパイルを制御する`_ を参照してください。
+- ``COMPONENT_BUILD_DIR``: 代わりに ``CMAKE_CURRENT_BINARY_DIR`` を使います。
+- ``COMPONENT_LIBRARY``: 既定は ``$(COMPONENT_NAME).a`` でしたが、ライブラリ名はコンポーネントから上書きできました。コンポーネントライブラリの名前は、コンポーネントから上書きできなくなりました。
+- ``CC``、``LD``、``AR``、``OBJCOPY``: gcc の xtensa クロスツールチェーンの各ツールへのフルパスです。代わりに ``CMAKE_C_COMPILER``、``CMAKE_C_LINK_EXECUTABLE``、``CMAKE_OBJCOPY`` などを使います。`一覧はこちら <cmake language variables_>`_ を参照してください。
+- ``HOSTCC``、``HOSTLD``、``HOSTAR``: ホストのネイティブツールチェーンの各ツールの完全な名前です。これらは提供されなくなったので、外部プロジェクトは必要なホストのツールチェーンを自分で検出してください。
+- ``COMPONENT_ADD_LDFLAGS``: リンカフラグの上書きに使っていました。代わりに CMake の `target_link_libraries`_ コマンドを使います。
+- ``COMPONENT_ADD_LINKER_DEPS``: リンクが依存すべきファイルのリストです。`target_link_libraries`_ は、通常これらの依存を自動的に推定します。リンカスクリプトには、用意されているカスタムの CMake 関数 ``target_linker_scripts`` を使います。
+- ``COMPONENT_SUBMODULES``: 使われなくなりました。ビルドシステムは、ESP-IDF リポジトリ内のすべてのサブモジュールを自動的に列挙します。
+- ``COMPONENT_EXTRA_INCLUDES``: 絶対パスについて、``COMPONENT_PRIV_INCLUDEDIRS`` の代わりに使っていました。今はすべての場合に、``idf_component_register`` の引数 ``PRIV_INCLUDE_DIRS`` を使います（相対パスでも絶対パスでも構いません）。
+- ``COMPONENT_OBJS``: 以前は、コンポーネントのソースをオブジェクトファイルのリストとして指定できました。今は、``idf_component_register`` の引数 ``SRCS`` で、ソースファイルのリストとして指定します。
+- ``COMPONENT_OBJEXCLUDE``: ``idf_component_register`` の引数 ``EXCLUDE_SRCS`` に置き換わりました。代わりに、ソースファイルを指定します（絶対パスか、コンポーネントディレクトリからの相対パス）。
+- ``COMPONENT_EXTRA_CLEAN``: 代わりにプロパティ ``ADDITIONAL_CLEAN_FILES`` を設定します。ただし、:ref:`この機能には CMake の制限がある <ADDITIONAL_CLEAN_FILES_note>` 点に注意してください。
+- ``COMPONENT_OWNBUILDTARGET`` と ``COMPONENT_OWNCLEANTARGET``: 代わりに CMake の `ExternalProject`_ を使います。詳細は :ref:`コンポーネントのビルド処理を完全に上書きする <component-build-full-override>` を参照してください。
+- ``COMPONENT_CONFIG_ONLY``: 代わりに、引数なしで ``idf_component_register`` を呼びます。:ref:`設定だけのコンポーネント <config_only_component>` を参照してください。
+- ``CFLAGS``、``CPPFLAGS``、``CXXFLAGS``: 代わりに、同等の CMake コマンドを使います。`コンポーネントのコンパイルを制御する`_ を参照してください。
 
 
-No Default Values
+既定値がないもの
+----------------
+
+古い Make ベースのビルドシステムとは違い、次のものには既定値がありません。
+
+- ソースディレクトリ（Make では変数 ``COMPONENT_SRCDIRS``、CMake では ``idf_component_register`` の引数 ``SRC_DIRS``）
+- インクルードディレクトリ（Make では変数 ``COMPONENT_ADD_INCLUDEDIRS``、CMake では ``idf_component_register`` の引数 ``INCLUDE_DIRS``）
+
+
+不要になったもの
+----------------
+
+- 古い Make ベースのビルドシステムでは、``COMPONENT_SRCS`` を設定するなら ``COMPONENT_SRCDIRS`` も設定する必要がありました。CMake では、対応する指定は不要です。つまり、``SRCS`` も指定しているときに ``idf_component_register`` へ ``SRC_DIRS`` を指定する必要はありません（実際、``SRC_DIRS`` を指定すると ``SRCS`` は無視されます）。
+
+
+Make から書き込む
 -----------------
 
-Unlike in the legacy Make-based build system, the following have no default values:
+``make flash`` や同様のターゲットは、ビルドと書き込みに今でも使えます。ただし、プロジェクトの ``sdkconfig`` はシリアルポートとボーレートを指定しなくなりました。これらを上書きするには、環境変数を使えます。詳細は :ref:`Ninja または Make で書き込む <flash-with-ninja-or-make>` を参照してください。
 
-- Source directories (``COMPONENT_SRCDIRS`` variable in Make, ``SRC_DIRS`` argument to ``idf_component_register`` in CMake)
-- Include directories (``COMPONENT_ADD_INCLUDEDIRS`` variable in Make, ``INCLUDE_DIRS`` argument to ``idf_component_register`` in CMake)
-
-
-No Longer Necessary
--------------------
-
-- In the legacy Make-based build system, it is required to also set ``COMPONENT_SRCDIRS`` if ``COMPONENT_SRCS`` is set. In CMake, the equivalent is not necessary i.e., specifying ``SRC_DIRS`` to ``idf_component_register`` if ``SRCS`` is also specified (in fact, ``SRCS`` is ignored if ``SRC_DIRS`` is specified).
-
-
-Flashing from Make
-------------------
-
-``make flash`` and similar targets still work to build and flash. However, project ``sdkconfig`` no longer specifies serial port and baud rate. Environment variables can be used to override these. See :ref:`flash-with-ninja-or-make` for more details.
-
-Application Examples
+アプリケーションの例
 --------------------
 
-- :example:`build_system/wrappers` demonstrates how to use a linker feature to redefine or override any public function in both ESP-IDF and the bootloader, allowing modification or extension of a function's default behavior.
+- :example:`build_system/wrappers` は、リンカの機能を使って ESP-IDF とブートローダーの両方で公開関数を再定義または上書きし、関数の既定の振る舞いを変更したり広げたりする方法を示します。
 
-- :example:`custom_bootloader/bootloader_override` demonstrates how to override the second stage bootloader from a regular project, providing a custom bootloader that prints an extra message on startup, with the ability to conditionally override the bootloader based on certain conditions like target-dependency or Kconfig options.
+- :example:`custom_bootloader/bootloader_override` は、通常のプロジェクトから第 2 ステージのブートローダーを上書きする方法を示します。起動時に追加のメッセージを表示するカスタムブートローダーを用意し、ターゲット依存や Kconfig のオプションなどの条件に応じて、ブートローダーを条件付きで上書きできます。
 
-- :example:`build_system/cmake/import_lib` demonstrates how to import and use third-party libraries using ExternalProject CMake module.
+- :example:`build_system/cmake/import_lib` は、ExternalProject という CMake モジュールを使って、サードパーティのライブラリを取り込んで使う方法を示します。
 
-- :example:`build_system/cmake/import_prebuilt` demonstrates how to import a prebuilt static library into the ESP-IDF build system, build a component with dependencies, and link it to the main component, ultimately outputting the current running partition.
+- :example:`build_system/cmake/import_prebuilt` は、ビルド済みのスタティックライブラリを ESP-IDF のビルドシステムへ取り込み、依存のあるコンポーネントをビルドして main コンポーネントへリンクし、最終的に現在動作しているパーティションを出力する方法を示します。
 
-- :example:`build_system/cmake/idf_as_lib` demonstrates the creation of an application equivalent to :example:`hello world application <get-started/hello_world>` using a custom CMake project.
+- :example:`build_system/cmake/idf_as_lib` は、カスタムの CMake プロジェクトで、:example:`Hello World アプリケーション <get-started/hello_world>` と同等のアプリケーションを作る方法を示します。
 
-- :example:`build_system/cmake/multi_config` demonstrates how to build multiple configurations of a single application from a single codebase, it is useful for creating binaries for multiple similar products.
+- :example:`build_system/cmake/multi_config` は、1 つのコードベースから 1 つのアプリケーションの複数の設定をビルドする方法を示します。よく似た複数の製品向けのバイナリを作るときに役立ちます。
 
-- :example:`build_system/cmake/plugins` demonstrates features of the ESP-IDF build system related to link time registration of plugins, allowing you to add multiple implementations of a certain feature without the need to make the application aware of all these implementations.
+- :example:`build_system/cmake/plugins` は、プラグインのリンク時登録に関する ESP-IDF ビルドシステムの機能を示します。ある機能の実装を複数追加でき、アプリケーションがそれらの実装をすべて知っている必要はありません。
 
 .. _esp-idf-template: https://github.com/espressif/esp-idf-template
 .. _cmake: https://cmake.org
