@@ -1,6 +1,6 @@
 # Build the Japanese documentation subset and publish it with GitHub Pages.
-# The site is the ESP32 HTML for docs/ja (home page and Get Started).
-# API reference and API guides stay on the English docs site.
+# The site is the ESP32-S3 HTML for docs/ja.
+# API reference stays on the English docs site.
 name: Japanese docs
 
 on:
@@ -61,7 +61,7 @@ jobs:
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: docs/_build/ja/esp32/html
+          path: docs/_build/ja/esp32s3/html
 
   deploy:
     # Publish only from the default branch. Pull requests build the HTML and stop there.

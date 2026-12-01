@@ -43,7 +43,7 @@ try:
 except ImportError:
     pass
 
-# This tree is only the translated front door (home page and Get Started).
+# This tree is the translated front door, Get Started, and the ESP32-S3 pages.
 # Skip extensions that configure a dummy IDF project or run Doxygen. The
 # GitHub Pages workflow documents the matching sphinx-build invocation.
 _PARTIAL_BUILD_SKIP = (
@@ -141,14 +141,14 @@ def _write_version_includes(app: Any, config: Any) -> None:
 def _add_partial_target_tags(app: Any) -> None:
     """SOC tags that the full docs build learns from the toolchain headers.
 
-    The Pages build does not compile a dummy project. For ESP32, USB peripheral
-    tags stay unset (the chip has no USB OTG or USB Serial/JTAG) and the
-    crystal list in Get Started keeps 26 MHz and 40 MHz.
+    The Pages build does not compile a dummy project. ESP32-S3 has USB OTG,
+    USB Serial/JTAG, a 40 MHz crystal, and two CPU cores.
     """
-    if app.config.idf_target == 'esp32':
-        app.tags.add('SOC_XTAL_SUPPORT_26M')
+    if app.config.idf_target == 'esp32s3':
+        app.tags.add('SOC_USB_OTG_SUPPORTED')
+        app.tags.add('SOC_USB_SERIAL_JTAG_SUPPORTED')
         app.tags.add('SOC_XTAL_SUPPORT_40M')
-        # Normally filled from soc_caps.h by the docs build. ESP32 has two cores.
+        # Normally filled from soc_caps.h by the docs build. ESP32-S3 has two cores.
         from esp_docs.esp_extensions.format_esp_target import sub
 
         sub.add_pair('{IDF_TARGET_SOC_CPU_CORES_NUM}', '2')
