@@ -190,6 +190,12 @@ def _add_partial_target_tags(app: Any) -> None:
             'SOC_BOD_SUPPORTED',
             'SOC_CPU_HAS_FPU',
             'SOC_SIMD_INSTRUCTION_SUPPORTED',
+            'SOC_PCNT_SUPPORTED',
+            'SOC_TEMP_SENSOR_SUPPORTED',
+            'SOC_TEMPERATURE_SENSOR_SUPPORT_FAST_RC',
+            'SOC_WIFI_FTM_SUPPORT',
+            'SOC_WIFI_TXOP_SUPPORT',
+            'SOC_WIFI_MESH_SUPPORT',
         ):
             app.tags.add(tag)
         # Normally filled from soc_caps.h by the docs build. ESP32-S3 has two cores.
