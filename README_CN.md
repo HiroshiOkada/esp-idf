@@ -1,5 +1,11 @@
 # Espressif 物联网开发框架
 
+> **This fork exists only to write and publish Japanese documentation.**
+> It is not an official Espressif tree, and it is not for firmware features, bugfixes, or releases.
+>
+> **このフォークは、日本語ドキュメントを書き、公開するためだけにあります。**
+> Espressif の公式ツリーではなく、ファームウェアの機能追加、不具合修正、リリースのためのものではありません。
+
 * [English Version](./README.md)
 
 ESP-IDF 是乐鑫官方推出的物联网开发框架，支持 Windows、Linux 和 macOS 操作系统。
