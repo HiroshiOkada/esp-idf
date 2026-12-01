@@ -4,11 +4,13 @@
 
 :link_to_translation:`en:[English]`
 
-ESP32-S3 を使うときは、下の ESP32-S3 の行（データシート、ハードウェア設計ガイドライン、SoC エラッタ）を開いてください。ほかのチップの項目は索引だけです。本文の長いチップ別ページは、このツリーにはありません。リンク先の PDF と設計資料は英語です。
+ESP32-S3 の開発ボードは、ESP32-S3-DevKitC-1（ESP32-S3-WROOM-1/1U/2）と ESP32-S3-DevKitM-1（ESP32-S3-MINI-1/1U）です。チップとモジュールの仕様は、各ボードの関連文書と、下のデータシート（PDF）にあります。PDF と設計資料は英語です。ほかのチップの項目は索引だけです。
 
 .. toctree::
     :maxdepth: 1
 
+    ESP32-S3-DevKitC-1 <esp32s3/user-guide-devkitc-1>
+    ESP32-S3-DevKitM-1 <esp32s3/user-guide-devkitm-1>
     技術リファレンスマニュアル (PDF) <{IDF_TARGET_TRM_EN_URL}>
     :esp32:   チップデータシート (PDF) <https://espressif.com/sites/default/files/documentation/esp32_datasheet_en.pdf>
     :esp32s2: チップデータシート (PDF) <https://espressif.com/sites/default/files/documentation/esp32-s2_datasheet_en.pdf>

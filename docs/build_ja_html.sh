@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Build the Japanese documentation subset (home page + Get Started) for ESP32.
+# Build the Japanese documentation subset for ESP32-S3.
 #
 # The full ``build-docs -l ja`` entry point cannot be used yet: the installed
 # esp-docs CLI only accepts ``en`` and ``zh_CN``, and a full build also runs
@@ -8,7 +8,7 @@
 # front end that ``build-docs`` uses, with ``docs/ja/conf.py`` (which imports
 # ``docs/conf_common.py`` and drops the API-generation extensions).
 #
-# Output: docs/_build/ja/esp32/html  (gitignored, do not commit)
+# Output: docs/_build/ja/esp32s3/html  (gitignored, do not commit)
 #
 #   pip install -r tools/requirements/requirements.docs.txt
 #   # Japanese blockdiag labels need a CJK font, for example:
@@ -24,7 +24,7 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 export IDF_PATH="${IDF_PATH:-$ROOT}"
 export LC_ALL="${LC_ALL:-C.UTF-8}"
 export LANG="${LANG:-C.UTF-8}"
-export BUILDDIR="${BUILDDIR:-$ROOT/docs/_build/ja/esp32}"
+export BUILDDIR="${BUILDDIR:-$ROOT/docs/_build/ja/esp32s3}"
 mkdir -p "$BUILDDIR"
 
 CONFIG_DIR="$(python3 -c 'import esp_docs, os; print(os.path.dirname(esp_docs.__file__))')"
@@ -33,8 +33,8 @@ cd "$BUILDDIR"
 python3 -u -m sphinx.cmd.build \
     -b html \
     -d "$BUILDDIR/doctrees" \
-    -t esp32 \
-    -D "idf_target=esp32" \
+    -t esp32s3 \
+    -D "idf_target=esp32s3" \
     -D "config_dir=${CONFIG_DIR}" \
     -D "doxyfile_dir=${ROOT}/docs" \
     -D "project_path=${ROOT}" \

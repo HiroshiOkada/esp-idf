@@ -16,7 +16,7 @@
 .. only:: SOC_USB_OTG_SUPPORTED or SOC_USB_SERIAL_JTAG_SUPPORTED
 
     対応する USB 周辺機能
-    --------------------
+    ---------------------
 
     {IDF_TARGET_NAME} は USB 周辺機能に対応しています。この場合、USB-UART ブリッジは不要で、デバイスへ直接書き込めます。
 
@@ -139,7 +139,7 @@ USB-UART ブリッジが外付けのこともあります。小型の開発ボ�
 .. only:: SOC_USB_OTG_SUPPORTED or SOC_USB_SERIAL_JTAG_SUPPORTED
 
     USB で書き込む
-    -------------
+    --------------
 
     {IDF_TARGET_NAME} では USB 周辺機能が使えるため、外付けの USB-UART ブリッジなしでバイナリを書き込めます。
 
