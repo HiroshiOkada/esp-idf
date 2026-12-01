@@ -506,7 +506,7 @@ project_slug = 'esp-idf'
 versions_url = 'https://dl.espressif.com/dl/esp-idf/idf_versions.js'
 
 idf_targets = ['esp32', 'esp32s2', 'esp32s3', 'esp32s31', 'esp32c3', 'esp32c2', 'esp32c5', 'esp32c6', 'esp32p4']
-languages = ['en', 'zh_CN']
+languages = ['en', 'zh_CN', 'ja']
 
 google_analytics_id = os.environ.get('CI_GOOGLE_ANALYTICS_ID', None)
 
@@ -535,8 +535,10 @@ linkcheck_ignore = [
     'https://www.cadence.com/content/dam/cadence-www/global/en_US/documents/tools/ip/tensilica-ip/isa-summary.pdf',
 ]
 
-# Custom added feature to allow redirecting old URLs
-with open('../page_redirects.txt') as f:
+# Custom added feature to allow redirecting old URLs.
+# Resolve next to this file so the build does not depend on the process cwd
+# (build-docs changes directory into the build folder before Sphinx starts).
+with open(os.path.join(os.path.dirname(__file__), 'page_redirects.txt'), encoding='utf-8') as f:
     lines = [
         re.sub(' +', ' ', line.strip()) for line in f.readlines() if line.strip() != '' and not line.startswith('#')
     ]
@@ -600,7 +602,16 @@ def conf_setup(app, config):
         config.html_redirect_pages, config.idf_target, config.language
     )
 
-    config.html_baseurl = f'https://docs.espressif.com/projects/esp-idf/{config.language}/stable/{config.idf_target}'
+    # ESP_DOCS_HTML_BASEURL overrides the canonical URL. GitHub Pages sets it to
+    # https://<owner>.github.io/<repo>/ so the published site is not pinned to
+    # docs.espressif.com. Page-to-page links stay relative either way.
+    pages_baseurl = os.environ.get('ESP_DOCS_HTML_BASEURL')
+    if pages_baseurl:
+        config.html_baseurl = pages_baseurl.rstrip('/')
+    else:
+        config.html_baseurl = (
+            f'https://docs.espressif.com/projects/esp-idf/{config.language}/stable/{config.idf_target}'
+        )
 
 
 user_setup_callback = conf_setup

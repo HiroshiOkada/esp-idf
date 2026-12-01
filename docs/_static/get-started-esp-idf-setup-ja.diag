@@ -1,0 +1,28 @@
+blockdiag {
+  orientation = portrait;
+  edge_layout = flowchart;
+  shadow_style = none;
+  node_width = 170;
+  node_height = 80;
+  span_width = 50;
+  span_height = 50;
+  default_fontsize = 20;
+
+  start [label = "", shape = beginpoint, width = 40, height = 40];
+  ide_first [label = "IDE から始める?", shape = diamond, width = 280, height = 140];
+  install_ide [label = "IDE とプラグインを\nインストール", width = 220, height = 100, shape =  roundedbox];
+  skip_ide [label = "次の手順へ", width = 180, height = 90, shape =  roundedbox];
+  prereq [label = "前提パッケージを\nインストール", width = 200, height = 100, shape =  roundedbox];
+  eim [label = "EIM を\nインストール", width = 180, height = 90, shape =  roundedbox];
+  install_espidf [label = "EIM で ESP-IDF を\nインストール", width = 220, height = 100, shape =  roundedbox];
+  build_method [label = "IDE と CLI の\nどちらでビルド?", shape = diamond, width = 300, height = 160, style = dashed];
+
+  start -> ide_first;
+  ide_first -> install_ide [label = "はい"];
+  install_ide -> prereq;
+  ide_first -> skip_ide [label = "いいえ"];
+  skip_ide -> prereq;
+  prereq -> eim;
+  eim -> install_espidf;
+  install_espidf -> build_method;
+}
