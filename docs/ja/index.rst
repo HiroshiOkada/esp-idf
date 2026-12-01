@@ -33,7 +33,7 @@ ESP-IDF プログラミングガイド
 
         {IDF_TARGET_NAME} シリーズには現在 ESP8684 のみが含まれます。本文中の {IDF_TARGET_NAME} は ESP8684 を指します。
 
-日本語版にあるのは、このホームページ、「はじめに」、ハードウェアリファレンス、そして ESP32-S3 で最初に使う API ガイド（ビルドシステム、Wi-Fi ドライバーの概要、USB コンソール）です。API リファレンス、残りの API ガイド、セキュリティ、移行ガイド、ライブラリは英語版を参照してください。
+日本語版にあるのは、このホームページ、「はじめに」、ハードウェアリファレンス、ESP32-S3 で使う API ガイド（ビルドシステム、パーティション、ブートローダー、パニックハンドラー、外部 RAM、JTAG、低消費電力、Wi-Fi、USB コンソール）、そして日常的に開く API リファレンス（GPIO、カメラ、Wi-Fi、FreeRTOS、ヒープ、ログ、スリープ）です。セキュリティ、移行ガイド、Bluetooth、それ以外の API は英語版を参照してください。
 
 .. image:: ../_static/get-started.png
    :alt: はじめに
@@ -43,9 +43,9 @@ ESP-IDF プログラミングガイド
 
 .. image:: ../_static/api-reference.png
    :alt: API リファレンス
-   :target: https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/index.html
+   :target: api-reference/index.html
 
-`API リファレンス <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/index.html>`__
+`API リファレンス <api-reference/index.html>`_
 
 .. image:: ../_static/api-guides.png
    :alt: API ガイド
@@ -60,6 +60,7 @@ ESP-IDF プログラミングガイド
    get-started/index
    hw-reference/index
    api-guides/index
+   api-reference/index
    versions
    resources
    about

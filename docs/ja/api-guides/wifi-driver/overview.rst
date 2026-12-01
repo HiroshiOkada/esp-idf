@@ -679,23 +679,23 @@ Wi-Fi プロトコルモード
         - Call ``esp_wifi_set_protocol(ifx, WIFI_PROTOCOL_11B|WIFI_PROTOCOL_11G|WIFI_PROTOCOL_11N)`` and ``esp_wifi_config_11b_rate(ifx, true)`` to set the station/AP to 802.11gn mode.
 
 
-Wi-Fi Bandwidth Mode
-++++++++++++++++++++++
+Wi-Fi 帯域幅モード
+++++++++++++++++++
 
 .. only:: esp32 or esp32s2 or esp32c3 or esp32s3
 
-    {IDF_TARGET_NAME} currently supports 20 MHz and 40 MHz bandwidth modes, which are used in combination with protocol modes. Common combinations include:
+    {IDF_TARGET_NAME} は現在、20 MHz と 40 MHz の帯域幅モードに対応しています。これらはプロトコルモードと組み合わせて使います。よくある組み合わせは次のとおりです。
 
-    - **HT20**: 802.11n with 20 MHz bandwidth
-    - **HT40**: 802.11n with 40 MHz bandwidth
+    - **HT20**: 帯域幅 20 MHz の 802.11n
+    - **HT40**: 帯域幅 40 MHz の 802.11n
 
     .. note::
 
-        - The 40 MHz bandwidth mode is only supported in 802.11n mode.
+        - 40 MHz の帯域幅モードは、802.11n モードでのみ対応しています。
 
-    Applications can use the :cpp:func:`esp_wifi_set_bandwidth()` API to set the bandwidth mode of the current interface.
+    アプリケーションは :cpp:func:`esp_wifi_set_bandwidth()` API で、現在のインターフェースの帯域幅モードを設定できます。
 
-    Example:
+    例:
 
     .. code-block:: c
 
@@ -708,19 +708,19 @@ Wi-Fi Bandwidth Mode
 
 .. only:: esp32c6
 
-    {IDF_TARGET_NAME} currently supports 20 MHz and 40 MHz bandwidth modes, which are used in combination with protocol modes. Common combinations include:
+    {IDF_TARGET_NAME} は現在、20 MHz と 40 MHz の帯域幅モードに対応しています。これらはプロトコルモードと組み合わせて使います。よくある組み合わせは次のとおりです。
 
-    - **HT20**: 802.11n with 20 MHz bandwidth
-    - **HT40**: 802.11n with 40 MHz bandwidth
-    - **HE20**: 802.11ax with 20 MHz bandwidth
+    - **HT20**: 帯域幅 20 MHz の 802.11n
+    - **HT40**: 帯域幅 40 MHz の 802.11n
+    - **HE20**: 帯域幅 20 MHz の 802.11ax
 
     .. note::
 
-        - The 40 MHz bandwidth mode is only supported in 802.11n mode.
+        - 40 MHz の帯域幅モードは、802.11n モードでのみ対応しています。
 
-    Applications can use the :cpp:func:`esp_wifi_set_bandwidth()` API to set the bandwidth mode of the current interface.
+    アプリケーションは :cpp:func:`esp_wifi_set_bandwidth()` API で、現在のインターフェースの帯域幅モードを設定できます。
 
-    Example:
+    例:
 
     .. code-block:: c
 
@@ -733,19 +733,19 @@ Wi-Fi Bandwidth Mode
 
 .. only:: esp32c5
 
-    {IDF_TARGET_NAME} currently supports two bandwidth modes, 20 MHz and 40 MHz, which are used in combination with protocol modes. Common combinations include:
+    {IDF_TARGET_NAME} は現在、20 MHz と 40 MHz の 2 つの帯域幅モードに対応しています。これらはプロトコルモードと組み合わせて使います。よくある組み合わせは次のとおりです。
 
-    - **HT20**: 802.11n/11an, 20 MHz bandwidth
-    - **HT40**: 802.11n/11an, 40 MHz bandwidth
-    - **HE20**: 802.11ax, 20 MHz bandwidth
+    - **HT20**: 802.11n/11an、帯域幅 20 MHz
+    - **HT40**: 802.11n/11an、帯域幅 40 MHz
+    - **HE20**: 802.11ax、帯域幅 20 MHz
 
     .. note::
 
-        - The 40 MHz bandwidth mode is only supported under 802.11n (2.4 GHz) or 802.11an (5 GHz) modes.
+        - 40 MHz の帯域幅モードは、802.11n（2.4 GHz）または 802.11an（5 GHz）のモードでのみ対応しています。
 
-    Applications can use the :cpp:func:`esp_wifi_set_bandwidths()` API to set independent bandwidths for 2.4 GHz and 5 GHz bands.
+    アプリケーションは :cpp:func:`esp_wifi_set_bandwidths()` API で、2.4 GHz 帯と 5 GHz 帯の帯域幅を別々に設定できます。
 
-    Example:
+    例:
 
     .. code-block:: c
 
@@ -765,12 +765,12 @@ Wi-Fi Bandwidth Mode
 
     .. note::
 
-        - When `.ghz_2g` is set to 0, only the 5 GHz bandwidth is updated, and the 2.4 GHz bandwidth remains unchanged.
-        - When `.ghz_5g` is set to 0, only the 2.4 GHz bandwidth is updated, and the 5 GHz bandwidth remains unchanged.
+        - `.ghz_2g` を 0 にすると、5 GHz の帯域幅だけが更新され、2.4 GHz の帯域幅は変わりません。
+        - `.ghz_5g` を 0 にすると、2.4 GHz の帯域幅だけが更新され、5 GHz の帯域幅は変わりません。
 
-    **Legacy Usage**
+    **従来の使い方**
 
-    Use the legacy API :cpp:func:`esp_wifi_set_bandwidth()` to configure the bandwidth of the 2.4 GHz or 5 GHz band:
+    従来の API :cpp:func:`esp_wifi_set_bandwidth()` で、2.4 GHz 帯または 5 GHz 帯の帯域幅を設定します。
 
     .. code-block:: c
 
@@ -786,30 +786,30 @@ Wi-Fi Bandwidth Mode
 
     .. note::
 
-        - The new API :cpp:func:`esp_wifi_set_bandwidths()` can configure both 2.4 GHz and 5 GHz bandwidths simultaneously, and is recommended for use on {IDF_TARGET_NAME}.
-        - ``esp_wifi_set_bandwidth()`` is suitable for single-band scenarios, such as ``WIFI_BAND_MODE_2G_ONLY`` or ``WIFI_BAND_MODE_5G_ONLY`` modes. It only affects the currently connected band. For example, if the interface is on the 5 GHz band, any 2.4 GHz bandwidth settings will be ignored.
-        - If the configured bandwidth is not supported on the current band, the function will return an error.
+        - 新しい API :cpp:func:`esp_wifi_set_bandwidths()` は、2.4 GHz と 5 GHz の帯域幅を同時に設定できます。{IDF_TARGET_NAME} では、この API の使用を推奨します。
+        - ``esp_wifi_set_bandwidth()`` は、``WIFI_BAND_MODE_2G_ONLY`` や ``WIFI_BAND_MODE_5G_ONLY`` のような単一帯域の場面に向いています。現在接続している帯域にだけ作用します。たとえば、インターフェースが 5 GHz 帯にあるとき、2.4 GHz の帯域幅設定は無視されます。
+        - 設定した帯域幅が現在の帯域で対応していない場合、関数はエラーを返します。
 
 .. only:: esp32c2
 
-    {IDF_TARGET_NAME} currently supports only 20 MHz bandwidth mode.
+    {IDF_TARGET_NAME} は現在、20 MHz の帯域幅モードだけに対応しています。
 
 .. only:: esp32 or esp32s2 or esp32c3 or esp32s3 or esp32c5 or esp32c6
 
-    Long Range (LR)
-    +++++++++++++++++++++++++
+    ロングレンジ（LR）
+    ++++++++++++++++++
 
-    Long Range (LR) mode is an Espressif-patented Wi-Fi mode which can achieve a one-kilometer line of sight range. Compared to the traditional 802.11b mode, it has better reception sensitivity, stronger anti-interference ability, and longer transmission distance.
+    ロングレンジ（LR）モードは Espressif の特許モードで、見通しで 1 km の距離を達成できます。従来の 802.11b モードと比べ、受信感度が高く、耐干渉性が強く、伝送距離が長くなります。
 
-    LR Compatibility
-    *************************
+    LR の互換性
+    ***********
 
-    Since LR is an Espressif-unique Wi-Fi mode operating on the 2.4 GHz band, only ESP32-series chips (excluding the ESP32-C2) support LR data transmission and reception. To ensure compatibility, the ESP32 devices should NOT use LR data rates when connected to non-LR-capable devices. This can be enforced by configuring the appropriate Wi-Fi mode:
+    LR は 2.4 GHz 帯で動作する Espressif 独自の Wi-Fi モードです。LR でのデータ送受信に対応しているのは、ESP32 シリーズのチップ（ESP32-C2 を除く）だけです。互換性を保つため、LR に対応していないデバイスへ接続しているときは、ESP32 デバイスは LR のデータレートを使ってはいけません。適切な Wi-Fi モードを設定することで、これを実現できます。
 
-    - If the negotiated mode supports LR, ESP32 devices may transmit data at LR rates.
-    - Otherwise, they must default to traditional Wi-Fi data rates.
+    - ネゴシエートされたモードが LR に対応している場合、ESP32 デバイスは LR レートでデータを送信できます。
+    - それ以外の場合は、従来の Wi-Fi データレートを使う必要があります。
 
-    The following table depicts the Wi-Fi mode negotiation on 2.4 GHz band:
+    次の表は、2.4 GHz 帯での Wi-Fi モードのネゴシエーションを示します。
 
     .. only:: esp32 or esp32s2 or esp32c3 or esp32s3
 
@@ -855,77 +855,77 @@ Wi-Fi Bandwidth Mode
         | LR      | -     | -   | -  | - | LR      | LR    | LR   | LR  | LR |
         +---------+-------+-----+----+---+---------+-------+------+-----+----+
 
-    In the above table, the row is the Wi-Fi mode of AP and the column is the Wi-Fi mode of station. The "-" indicates Wi-Fi mode of the AP and station are not compatible.
+    上の表では、行が AP の Wi-Fi モード、列がステーションの Wi-Fi モードです。「-」は、AP とステーションの Wi-Fi モードに互換性がないことを示します。
 
-    According to the table, the following conclusions can be drawn:
+    表から、次のことが分かります。
 
-    - For LR-enabled AP of {IDF_TARGET_NAME}, it is incompatible with traditional 802.11 mode, because the beacon is sent in LR mode.
-    - For LR-enabled station of {IDF_TARGET_NAME} whose mode is NOT LR-only mode, it is compatible with traditional 802.11 mode.
-    - If both station and AP are ESP32 series chips devices (except ESP32-C2) and both of them have enabled LR mode, the negotiated mode supports LR.
+    - LR を有効にした {IDF_TARGET_NAME} の AP は、ビーコンを LR モードで送るため、従来の 802.11 モードと互換性がありません。
+    - モードが LR のみではない、LR を有効にした {IDF_TARGET_NAME} のステーションは、従来の 802.11 モードと互換性があります。
+    - ステーションと AP の両方が ESP32 シリーズのチップ（ESP32-C2 を除く）で、両方とも LR モードを有効にしている場合、ネゴシエートされたモードは LR に対応します。
 
-    If the negotiated Wi-Fi mode supports both traditional 802.11 mode and LR mode, it is the Wi-Fi driver's responsibility to automatically select the best data rate in different Wi-Fi modes and the application can ignore it.
+    ネゴシエートされた Wi-Fi モードが従来の 802.11 モードと LR モードの両方に対応している場合、Wi-Fi モードに応じて最適なデータレートを自動的に選ぶのは Wi-Fi ドライバーの役割です。アプリケーションはこれを意識しなくて構いません。
 
-    LR Impacts to Traditional Wi-Fi Device
-    ***************************************
+    従来の Wi-Fi デバイスへの LR の影響
+    ***********************************
 
-    The data transmission in LR rate has no impacts on the traditional Wi-Fi device because:
+    LR レートでのデータ送信は、次の理由により、従来の Wi-Fi デバイスに影響しません。
 
-    - The CCA and backoff process in LR mode are consistent with 802.11 specification.
-    - The traditional Wi-Fi device can detect the LR signal via CCA and do backoff.
+    - LR モードの CCA とバックオフの処理は、802.11 の仕様と一致しています。
+    - 従来の Wi-Fi デバイスは、CCA で LR 信号を検出し、バックオフできます。
 
-    In other words, the transmission impact in LR mode is similar to that in 802.11b mode.
+    言い換えると、LR モードでの送信の影響は、802.11b モードの場合と同程度です。
 
-    LR Transmission Distance
-    *************************
+    LR の伝送距離
+    *************
 
-    The reception sensitivity gain of LR is about 4 dB larger than that of the traditional 802.11b mode. Theoretically, the transmission distance is about 2 to 2.5 times the distance of 11B.
+    LR の受信感度の利得は、従来の 802.11b モードより約 4 dB 大きくなります。理論上、伝送距離は 11B の約 2 倍から 2.5 倍です。
 
-    LR Throughput
-    *************************
+    LR のスループット
+    *****************
 
-    The LR rate has very limited throughput, because the raw PHY data rate LR is 1/2 Mbps and 1/4 Mbps.
+    LR レートのスループットは非常に限られます。PHY の生データレートである LR が、1/2 Mbps と 1/4 Mbps だからです。
 
-    When to Use LR
-    *************************
+    LR を使うとき
+    *************
 
-    The general conditions for using LR are:
+    LR を使う一般的な条件は、次のとおりです。
 
-    - Both the AP and station are Espressif devices.
-    - Long distance Wi-Fi connection and data transmission is required.
-    - Data throughput requirements are very small, such as remote device control.
+    - AP とステーションの両方が Espressif デバイスです。
+    - 長距離の Wi-Fi 接続とデータ送信が必要です。
+    - 遠隔デバイスの制御のように、必要なデータスループットが非常に小さいです。
 
 
 .. only:: esp32c5
 
-    Dynamic Frequency Selection (DFS)
-    +++++++++++++++++++++++++++++++++++++++++++++++++++++++
+    動的周波数選択（DFS）
+    +++++++++++++++++++++
 
-    In the 5 GHz Wi-Fi band, certain channels (e.g., channels 52–144) share spectrum with critical systems such as weather radars. To avoid interference with these systems, Wi-Fi devices must perform specific detection and channel switching mechanisms before operating on these channels—this is known as **Dynamic Frequency Selection (DFS)**.
+    5 GHz の Wi-Fi 帯域では、一部のチャネル（たとえばチャネル 52 から 144）が、気象レーダーなどの重要なシステムとスペクトルを共有しています。これらのシステムへの干渉を避けるため、Wi-Fi デバイスはこれらのチャネルで動作する前に、特定の検出とチャネル切り替えの仕組みを実行する必要があります。これが **動的周波数選択（DFS）** です。
 
-    Enabling DFS allows devices to access more 5 GHz channels, thereby increasing network capacity and reducing interference. This is especially beneficial in high-density deployments or applications that require high bandwidth. The range of DFS channels may vary by country or region; see :component_file:`esp_wifi/regulatory/esp_wifi_regulatory.txt` for details.
+    DFS を有効にすると、デバイスはより多くの 5 GHz チャネルを使えるようになり、ネットワーク容量が増えて干渉が減ります。高密度な配置や、高い帯域幅が必要な用途で、特に有効です。DFS チャネルの範囲は国や地域によって異なることがあります。詳細は :component_file:`esp_wifi/regulatory/esp_wifi_regulatory.txt` を参照してください。
 
-    {IDF_TARGET_NAME} supports DFS channels in the 5 GHz band, but only supports **passive radar detection**.
+    {IDF_TARGET_NAME} は 5 GHz 帯の DFS チャネルに対応していますが、対応しているのは **パッシブレーダー検出** だけです。
 
     .. list-table::
       :header-rows: 1
       :widths: 20 60
 
-      * - Type
-        - Description
-      * - Passive Radar Detection Supported
-        - During scanning, the device can listen to DFS channels, detect access points (APs) operating on DFS channels, and connect to them. If the AP detects radar signals and switches to another channel using Channel Switch Announcement (CSA), {IDF_TARGET_NAME} will follow the AP to the new channel.
-      * - Active Radar Detection Not Supported
-        - {IDF_TARGET_NAME} **does not support** active radar detection and therefore cannot operate as a DFS AP in SoftAP mode.
+      * - 種類
+        - 説明
+      * - パッシブレーダー検出に対応
+        - スキャン中、デバイスは DFS チャネルを聴取し、DFS チャネルで動作しているアクセスポイント（AP）を検出して、それらに接続できます。AP がレーダー信号を検出し、チャネル切り替えアナウンス（CSA）で別のチャネルへ切り替えると、{IDF_TARGET_NAME} は AP に従って新しいチャネルへ移ります。
+      * - アクティブレーダー検出には未対応
+        - {IDF_TARGET_NAME} はアクティブレーダー検出に **対応していません**。そのため、SoftAP モードで DFS AP として動作できません。
 
     .. note::
 
-        - In STA mode, {IDF_TARGET_NAME} can connect to APs operating on DFS channels, provided those channels are detected during scanning.
-        - In SoftAP mode, {IDF_TARGET_NAME} is not allowed to operate on DFS channels to comply with regulatory requirements.
-        - In STA+SoftAP coexistence mode:
+        - STA モードでは、スキャン中にそのチャネルが検出されていれば、{IDF_TARGET_NAME} は DFS チャネルで動作している AP に接続できます。
+        - SoftAP モードでは、規制要件に従うため、{IDF_TARGET_NAME} が DFS チャネルで動作することは認められていません。
+        - STA と SoftAP の共存モードでは、次のとおりです。
 
-          1. If the STA connects to an AP on a DFS channel, the SoftAP is allowed to switch to the same DFS channel using CSA (Channel Switch Announcement).
-          2. When the STA disconnects, the SoftAP will switch back to a non-DFS channel via CSA to remain compliant with regulations.
-          3. To completely prevent the SoftAP from operating on DFS channels, call :cpp:func:`esp_wifi_set_country()` to set ``policy`` to ``WIFI_COUNTRY_POLICY_MANUAL`` and restrict ``wifi_5g_channel_mask`` to the non-DFS channels of the current country/region. ``wifi_5g_channel_mask`` takes effect only when policy is ``WIFI_COUNTRY_POLICY_MANUAL``. Note: in this case, if the target AP operates on a DFS channel, the STA cannot connect to that AP. See :component_file:`esp_wifi/regulatory/esp_wifi_regulatory.txt` for the DFS channel range of each country/region.
+          1. STA が DFS チャネル上の AP に接続した場合、SoftAP は CSA（チャネル切り替えアナウンス）を使って、同じ DFS チャネルへ切り替えることができます。
+          2. STA が切断すると、SoftAP は規制への適合を保つため、CSA で DFS 以外のチャネルへ戻ります。
+          3. SoftAP が DFS チャネルで動作することを完全に防ぐには、:cpp:func:`esp_wifi_set_country()` を呼び、``policy`` を ``WIFI_COUNTRY_POLICY_MANUAL`` に設定し、``wifi_5g_channel_mask`` を現在の国や地域の DFS 以外のチャネルに制限します。``wifi_5g_channel_mask`` が有効になるのは、policy が ``WIFI_COUNTRY_POLICY_MANUAL`` のときだけです。注意: この場合、目的の AP が DFS チャネルで動作していると、STA はその AP に接続できません。各国や地域の DFS チャネルの範囲は、:component_file:`esp_wifi/regulatory/esp_wifi_regulatory.txt` を参照してください。
 
 ..
 
@@ -937,32 +937,32 @@ Wi-Fi の国コード
 
 .. only:: esp32 or esp32c2 or esp32s2 or esp32c3 or esp32s3 or esp32c6
 
-    Call :cpp:func:`esp_wifi_set_country()` to set the country info. The table below describes the fields in detail. Please consult local 2.4 GHz RF operating regulations before configuring these fields.
+    :cpp:func:`esp_wifi_set_country()` を呼んで、国情報を設定します。次の表は、各フィールドを詳しく説明します。これらのフィールドを設定する前に、現地の 2.4 GHz の RF 運用規制を確認してください。
 
     .. list-table::
       :header-rows: 1
       :widths: 15 55
 
-      * - Field
-        - Description
+      * - フィールド
+        - 説明
       * - cc[3]
-        - Country code string. This attribute identifies the country or noncountry entity in which the station/AP is operating. If it is a country, the first two octets of this string is the two-character country info as described in the document ISO/IEC3166-1. The third octet is one of the following:
+        - 国コード文字列です。この属性は、ステーションまたは AP が動作している国、あるいは国ではない主体を識別します。国の場合、この文字列の先頭 2 オクテットは、文書 ISO/IEC3166-1 で説明されている 2 文字の国情報です。3 番目のオクテットは、次のいずれかです。
 
-          - an ASCII space character, which means the regulations under which the station/AP is operating encompass all environments for the current frequency band in the country.
-          - an ASCII ‘O’ character, which means the regulations under which the station/AP is operating are for an outdoor environment only.
-          - an ASCII ‘I’ character, which means the regulations under which the station/AP is operating are for an indoor environment only.
-          - an ASCII ‘X’ character, which means the station/AP is operating under a noncountry entity. The first two octets of the noncountry entity is two ASCII ‘XX’ characters.
-          - the binary representation of the Operating Class table number currently in use. Refer to Annex E of IEEE Std 802.11-2020.
+          - ASCII の空白文字。ステーションまたは AP が従う規制が、その国の現在の周波数帯におけるすべての環境を含むことを意味します。
+          - ASCII 文字「O」。ステーションまたは AP が従う規制が、屋外環境のみであることを意味します。
+          - ASCII 文字「I」。ステーションまたは AP が従う規制が、屋内環境のみであることを意味します。
+          - ASCII 文字「X」。ステーションまたは AP が、国ではない主体の下で動作していることを意味します。国ではない主体の先頭 2 オクテットは、2 つの ASCII 文字「XX」です。
+          - 現在使用している Operating Class テーブル番号のバイナリ表現です。IEEE Std 802.11-2020 の Annex E を参照してください。
 
       * - schan
-        - Start channel. It is the minimum channel number of the regulations under which the station/AP can operate.
+        - 開始チャネルです。ステーションまたは AP が動作できる規制における、最小のチャネル番号です。
       * - nchan
-        - Total number of channels as per the regulations. For example, if the schan=1, nchan=13, then the station/AP can send data from channel 1 to 13.
+        - 規制で定められたチャネルの総数です。たとえば schan が 1、nchan が 13 なら、ステーションまたは AP はチャネル 1 から 13 でデータを送信できます。
       * - policy
-        - Country policy. This field controls which country info will be used if the configured country info is in conflict with the connected AP’s. For more details on related policies, see the following section.
+        - 国ポリシーです。設定した国情報が、接続先 AP の国情報と食い違うとき、どの国情報を使うかをこのフィールドが制御します。関連するポリシーの詳細は、次の説明を参照してください。
 
 
-    The default country info is::
+    既定の国情報は次のとおりです::
 
         wifi_country_t config = {
             .cc = "01",
@@ -971,7 +971,7 @@ Wi-Fi の国コード
           .policy = WIFI_COUNTRY_POLICY_AUTO,
         };
 
-    If the Wi-Fi Mode is station/AP coexist mode, they share the same configured country info. Sometimes, the country info of AP, to which the station is connected, is different from the country info of configured. For example, the configured station has country info::
+    Wi-Fi モードがステーションと AP の共存モードのとき、両者は設定された同じ国情報を共有します。ステーションが接続した AP の国情報が、設定した国情報と異なることがあります。たとえば、設定したステーションの国情報は次のとおりです::
 
         wifi_country_t config = {
             .cc = "JP",
@@ -980,7 +980,7 @@ Wi-Fi の国コード
             .policy = WIFI_COUNTRY_POLICY_AUTO,
         };
 
-    but the connected AP has country info::
+    一方、接続した AP の国情報は次のとおりです::
 
         wifi_country_t config = {
             .cc = "CN",
@@ -988,82 +988,80 @@ Wi-Fi の国コード
             .nchan = 13,
         ;
 
-    then country info of connected AP's is used.
+    この場合、接続した AP の国情報が使われます。
 
-    The following table depicts which country info is used in different Wi-Fi modes and different country policies, and it also describes the impact on active scan.
+    次の表は、Wi-Fi モードと国ポリシーの組み合わせごとに、どの国情報が使われるかを示します。アクティブスキャンへの影響も説明します。
 
     .. list-table::
       :header-rows: 1
       :widths: 15 15 35
 
-      * - Wi-Fi Mode
-        - Policy
-        - Description
-      * - Station
+      * - Wi-Fi モード
+        - ポリシー
+        - 説明
+      * - ステーション
         - WIFI_COUNTRY_POLICY_AUTO
-        - If the connected AP has country IE in its beacon, the country info equals to the country info in beacon. Otherwise, use the default country info.
+        - 接続した AP のビーコンに国 IE がある場合、国情報はビーコン内の国情報と同じになります。それ以外では、既定の国情報を使います。
 
-          For scan:
+          スキャンでは、次のとおりです。
 
-            Use active scan from 1 to 11 and use passive scan from 12 to 14.
+            チャネル 1 から 11 はアクティブスキャン、チャネル 12 から 14 はパッシブスキャンを使います。
 
-          Always keep in mind that if an AP with hidden SSID and station is set to a passive scan channel, the passive scan will not find it. In other words, if the application hopes to find the AP with hidden SSID in every channel, the policy of country info should be configured to WIFI_COUNTRY_POLICY_MANUAL.
+          次の点に常に注意してください。非表示 SSID の AP があり、ステーションがパッシブスキャンのチャネルに設定されていると、パッシブスキャンではその AP を見つけられません。言い換えると、すべてのチャネルで非表示 SSID の AP を見つけたい場合は、国情報のポリシーを WIFI_COUNTRY_POLICY_MANUAL に設定してください。
 
-      * - Station
+      * - ステーション
         - WIFI_COUNTRY_POLICY_MANUAL
-        - Always use the configured country info.
+        - 常に、設定した国情報を使います。
 
-          For scan:
+          スキャンでは、次のとおりです。
 
-            Use active scan from schan to schan+nchan-1.
+            schan から schan+nchan-1 まで、アクティブスキャンを使います。
 
       * - AP
         - WIFI_COUNTRY_POLICY_AUTO
-        - Always use the configured country info.
+        - 常に、設定した国情報を使います。
 
       * - AP
         - WIFI_COUNTRY_POLICY_MANUAL
-        - Always use the configured country info.
+        - 常に、設定した国情報を使います。
 
-      * - Station/AP-coexistence
+      * - ステーション/AP 共存
         - WIFI_COUNTRY_POLICY_AUTO
-        - Station: Same as station mode with policy WIFI_COUNTRY_POLICY_AUTO.
-          AP: If the station does not connect to any external AP, the AP uses the configured country info. If the station connects to an external AP, the AP has the same country info as the station.
+        - ステーション: ポリシー WIFI_COUNTRY_POLICY_AUTO のステーションモードと同じです。AP: ステーションが外部 AP に接続していない場合、AP は設定した国情報を使います。ステーションが外部 AP に接続している場合、AP の国情報はステーションと同じになります。
 
-      * - Station/AP-coexistence
+      * - ステーション/AP 共存
         - WIFI_COUNTRY_POLICY_MANUAL
-        - Station: Same as station mode with policy WIFI_COUNTRY_POLICY_MANUAL.
-          AP: Same as AP mode with policy WIFI_COUNTRY_POLICY_MANUAL.
+        - ステーション: ポリシー WIFI_COUNTRY_POLICY_MANUAL のステーションモードと同じです。AP: ポリシー WIFI_COUNTRY_POLICY_MANUAL の AP モードと同じです。
 
 .. only:: esp32c5
 
-    The :cpp:func:`esp_wifi_set_country()` function is used to set the country/region information. The table below details the meaning of each field. Before configuring these fields, please refer to local 2.4 GHz and 5 GHz RF regulations.
+    :cpp:func:`esp_wifi_set_country()` は、国や地域の情報を設定する関数です。次の表は、各フィールドの意味を示します。これらのフィールドを設定する前に、現地の 2.4 GHz と 5 GHz の RF 規制を参照してください。
 
     .. list-table::
       :header-rows: 1
       :widths: 15 55
 
-      * - Field
-        - Description
+      * - フィールド
+        - 説明
       * - cc[3]
-        - Country/region code string identifying the country or region of the station/AP, or a non-country entity. If it is a country/region, the first two bytes comply with the ISO/IEC 3166-1 two-letter country code standard. The third byte has the following meanings:
+        - ステーションまたは AP の国や地域、あるいは国ではない主体を識別する、国や地域のコード文字列です。国や地域の場合、先頭 2 バイトは ISO/IEC 3166-1 の 2 文字の国コード規格に従います。3 番目のバイトの意味は、次のとおりです。
 
-          - Space character (ASCII): The country/region allows usage of the respective frequency band in all environments.
-          - Character `'O'`: Usage allowed only in outdoor environments.
-          - Character `'I'`: Usage allowed only in indoor environments.
-          - Character `'X'`: Non-country entity, in which case the first two characters should be `'XX'`.
-          - Binary operational class number, referring to IEEE Std 802.11-2020 Appendix E.
+          - 空白文字（ASCII）: その国や地域では、対応する周波数帯をすべての環境で使用できます。
+          - 文字 `'O'`: 屋外環境でのみ使用できます。
+          - 文字 `'I'`: 屋内環境でのみ使用できます。
+          - 文字 `'X'`: 国ではない主体です。この場合、先頭 2 文字は `'XX'` にしてください。
+          - バイナリの運用クラス番号です。IEEE Std 802.11-2020 の Appendix E を参照しています。
 
       * - schan
-        - Start channel number, indicating the minimum channel allowed in the 2.4 GHz band for the configured country/region.
+        - 開始チャネル番号です。設定した国や地域で、2.4 GHz 帯に許可される最小チャネルを示します。
       * - nchan
-        - Number of channels. Defines the total number of allowed channels in the 2.4 GHz band. For example, if `schan = 1` and `nchan = 13`, then channels 1 through 13 are allowed.
+        - チャネル数です。2.4 GHz 帯で許可されるチャネルの総数を定義します。たとえば `schan = 1` かつ `nchan = 13` なら、チャネル 1 から 13 が許可されます。
       * - policy
-        - Country/region policy. When the configured country/region conflicts with that of the connected AP, this field determines which information to use. Details are explained below.
+        - 国や地域のポリシーです。設定した国や地域が接続先 AP のものと食い違うとき、どの情報を使うかをこのフィールドが決めます。詳細は後述します。
       * - wifi_5g_channel_mask
-        - Bitmask indicating allowed 5 GHz channels for the station/AP. The mapping between channel numbers and bits can be found in :cpp:enum:`wifi_5g_channel_bit_t`. A mask of 0 means 5 GHz channels are allowed according to local regulatory rules. The configured mask takes effect only when ``policy`` is ``WIFI_COUNTRY_POLICY_MANUAL``. To disable DFS channels, restrict the mask to the non-DFS channels of the current country/region; the STA will then be unable to connect to an AP operating on a DFS channel.
+        - ステーションまたは AP に許可する 5 GHz チャネルを示すビットマスクです。チャネル番号とビットの対応は :cpp:enum:`wifi_5g_channel_bit_t` を参照してください。マスクが 0 のとき、5 GHz チャネルは現地の規制に従って許可されます。設定したマスクが有効になるのは、``policy`` が ``WIFI_COUNTRY_POLICY_MANUAL`` のときだけです。DFS チャネルを無効にするには、マスクを現在の国や地域の DFS 以外のチャネルに制限します。その場合、STA は DFS チャネルで動作している AP に接続できなくなります。
 
-    A default configuration example::
+    既定の設定例は次のとおりです::
 
         wifi_country_t config = {
             .cc = "01",
@@ -1073,9 +1071,9 @@ Wi-Fi の国コード
             .policy = WIFI_COUNTRY_POLICY_AUTO,
         };
 
-    When Wi-Fi is in station/AP coexistence mode, both use the same country/region information. Sometimes, the connected AP's country/region information may differ from the station's preset. For example:
+    Wi-Fi がステーションと AP の共存モードのとき、両方は同じ国や地域の情報を使います。接続した AP の国や地域の情報が、ステーションにあらかじめ設定した情報と異なることがあります。たとえば、次のとおりです。
 
-    Station configuration::
+    ステーションの設定::
 
         wifi_country_t config = {
             .cc = "JP",
@@ -1085,7 +1083,7 @@ Wi-Fi の国コード
             .policy = WIFI_COUNTRY_POLICY_AUTO,
         };
 
-    Connected AP configuration::
+    接続した AP の設定::
 
         wifi_country_t config = {
             .cc = "CN",
@@ -1093,75 +1091,75 @@ Wi-Fi の国コード
             .nchan = 13,
         };
 
-    In this case, the connected AP's country/region information will be used.
+    この場合、接続した AP の国や地域の情報が使われます。
 
-    The following table explains which country/region information is used under different Wi-Fi modes and policies, as well as differences in scanning behavior:
+    次の表は、Wi-Fi モードとポリシーの組み合わせごとに、どの国や地域の情報が使われるかと、スキャンの振る舞いの違いを説明します。
 
     .. list-table::
       :header-rows: 1
       :widths: 15 15 35
 
-      * - Wi-Fi Mode
-        - Policy
-        - Description
-      * - Station mode
+      * - Wi-Fi モード
+        - ポリシー
+        - 説明
+      * - ステーションモード
         - WIFI_COUNTRY_POLICY_AUTO
-        - If the connected AP's beacon contains country/region information IE, that information is used; otherwise, the default configuration is used.
+        - 接続した AP のビーコンに国や地域の情報 IE がある場合、その情報を使います。それ以外では、既定の設定を使います。
 
-          Scanning behavior:
+          スキャンの振る舞いは、次のとおりです。
 
-            - 2.4 GHz band: active scanning on channels 1–11, passive scanning on channels 12–14;
-            - 5 GHz band: active scanning on non-DFS channels, passive scanning on DFS channels.
+            - 2.4 GHz 帯: チャネル 1 から 11 はアクティブスキャン、チャネル 12 から 14 はパッシブスキャン
+            - 5 GHz 帯: DFS 以外のチャネルはアクティブスキャン、DFS チャネルはパッシブスキャン
 
-          Note: If an AP with a hidden SSID is on a passive scan channel, scanning may not discover that AP. To discover hidden SSIDs on all channels, use `WIFI_COUNTRY_POLICY_MANUAL`.
+          注意: 非表示 SSID の AP がパッシブスキャンのチャネルにあると、スキャンでその AP を見つけられないことがあります。すべてのチャネルで非表示 SSID を見つけるには、`WIFI_COUNTRY_POLICY_MANUAL` を使ってください。
 
-      * - Station mode
+      * - ステーションモード
         - WIFI_COUNTRY_POLICY_MANUAL
-        - Always use the configured country/region information.
+        - 常に、設定した国や地域の情報を使います。
 
-          Scanning behavior:
+          スキャンの振る舞いは、次のとおりです。
 
-            - 2.4 GHz band: scan channels from `schan` to `schan + nchan - 1`;
-            - 5 GHz band: scan channels supported as indicated by `wifi_5g_channel_mask`.
+            - 2.4 GHz 帯: `schan` から `schan + nchan - 1` までのチャネルをスキャンします。
+            - 5 GHz 帯: `wifi_5g_channel_mask` が示す、対応しているチャネルをスキャンします。
 
-      * - AP mode
+      * - AP モード
         - WIFI_COUNTRY_POLICY_AUTO
-        - Always use the configured country/region information.
-      * - AP mode
+        - 常に、設定した国や地域の情報を使います。
+      * - AP モード
         - WIFI_COUNTRY_POLICY_MANUAL
-        - Always use the configured country/region information.
-      * - Station/AP coexistence mode
+        - 常に、設定した国や地域の情報を使います。
+      * - ステーション/AP 共存モード
         - WIFI_COUNTRY_POLICY_AUTO
-        - Same behavior as station mode with `WIFI_COUNTRY_POLICY_AUTO`.
+        - `WIFI_COUNTRY_POLICY_AUTO` のステーションモードと同じ振る舞いです。
 
-          If the station is not connected to any AP, the AP uses the configured country/region information;
-          if the station is connected to an external AP, the AP uses the country/region information obtained by the station.
+          ステーションがどの AP にも接続していない場合、AP は設定した国や地域の情報を使います。
+          ステーションが外部 AP に接続している場合、AP はステーションが取得した国や地域の情報を使います。
 
-      * - Station/AP coexistence mode
+      * - ステーション/AP 共存モード
         - WIFI_COUNTRY_POLICY_MANUAL
-        - Same behavior as station mode with `WIFI_COUNTRY_POLICY_MANUAL`. The AP always uses the configured country/region information.
+        - `WIFI_COUNTRY_POLICY_MANUAL` のステーションモードと同じ振る舞いです。AP は常に、設定した国や地域の情報を使います。
 
 
-Home Channel
-*************************
+ホームチャネル
+**************
 
-In AP mode, the home channel is defined as the AP channel. In station mode, home channel is defined as the channel of AP which the station is connected to. In station/AP-coexistence mode, the home channel of AP and station must be the same, and if they are different, the station's home channel is always in priority. For example, assume that the AP is on channel 6, and the station connects to an AP whose channel is 9. Since the station's home channel has higher priority, the AP needs to switch its channel from 6 to 9 to make sure that it has the same home channel as the station. While switching channel, the {IDF_TARGET_NAME} in AP mode will notify the connected stations about the channel migration using a Channel Switch Announcement (CSA). Station that supports channel switching will transit without disconnecting and reconnecting to the AP.
+AP モードでは、ホームチャネルは AP のチャネルです。ステーションモードでは、ホームチャネルはステーションが接続している AP のチャネルです。ステーションと AP の共存モードでは、AP とステーションのホームチャネルは同じである必要があり、異なる場合は常にステーションのホームチャネルが優先されます。たとえば、AP がチャネル 6 にあり、ステーションがチャネル 9 の AP に接続したとします。ステーションのホームチャネルの方が優先度が高いため、AP はステーションと同じホームチャネルになるよう、チャネルを 6 から 9 へ切り替える必要があります。チャネルの切り替え中、AP モードの {IDF_TARGET_NAME} は、チャネル切り替えアナウンス（CSA）で、接続中のステーションにチャネルの移行を通知します。チャネル切り替えに対応しているステーションは、AP から切断して再接続することなく移行します。
 
 
 .. _wifi-menuconfig:
 
-Wi-Fi Menuconfig
------------------
+Wi-Fi の menuconfig
+-------------------
 
 .. _wifi-buffer-configure:
 
-Wi-Fi Buffer Configure
-+++++++++++++++++++++++
+Wi-Fi バッファの設定
+++++++++++++++++++++
 
-If you are going to modify the default number or type of buffer, it would be helpful to also have an overview of how the buffer is allocated/freed in the data path. The following diagram shows this process in the TX direction:
+既定のバッファ数や種類を変更するときは、データパスでバッファがどう割り当てられ、解放されるかの概要も役立ちます。次の図は、TX 方向のこの処理を示します。
 
 .. blockdiag::
-    :caption: TX Buffer Allocation
+    :caption: TX バッファの割り当て
     :align: center
 
     blockdiag buffer_allocation_tx {
@@ -1189,16 +1187,16 @@ If you are going to modify the default number or type of buffer, it would be hel
     }
 
 
-Description:
+説明:
 
- - The application allocates the data which needs to be sent out.
- - The application calls TCPIP-/Socket-related APIs to send the user data. These APIs will allocate a PBUF used in LwIP, and make a copy of the user data.
- - When LwIP calls a Wi-Fi API to send the PBUF, the Wi-Fi API will allocate a "Dynamic Tx Buffer" or "Static Tx Buffer", make a copy of the LwIP PBUF, and finally send the data.
+ - アプリケーションは、送り出すデータを割り当てます。
+ - アプリケーションは、TCP/IP やソケット関連の API を呼んでユーザーデータを送ります。これらの API は、LwIP で使う PBUF を割り当て、ユーザーデータをコピーします。
+ - LwIP が Wi-Fi API を呼んで PBUF を送るとき、Wi-Fi API は「動的 TX バッファ」または「静的 TX バッファ」を割り当て、LwIP の PBUF をコピーして、最後にデータを送ります。
 
-The following diagram shows how buffer is allocated/freed in the RX direction:
+次の図は、RX 方向でバッファがどう割り当てられ、解放されるかを示します。
 
 .. blockdiag::
-    :caption: RX Buffer Allocation
+    :caption: RX バッファの割り当て
     :align: center
 
     blockdiag buffer_allocation_rx {
@@ -1227,67 +1225,67 @@ The following diagram shows how buffer is allocated/freed in the RX direction:
         APPL_DESC <- LwIP_DESC <- WIFI_DESC <- INTR_DESC [style=none]
     }
 
-Description:
+説明:
 
- - The Wi-Fi hardware receives a packet over the air and puts the packet content to the "Static Rx Buffer", which is also called "RX DMA Buffer".
- - The Wi-Fi driver allocates a "Dynamic Rx Buffer", makes a copy of the "Static Rx Buffer", and returns the "Static Rx Buffer" to hardware.
- - The Wi-Fi driver delivers the packet to the upper-layer (LwIP), and allocates a PBUF for holding the "Dynamic Rx Buffer".
- - The application receives data from LwIP.
+ - Wi-Fi ハードウェアは無線でパケットを受信し、パケットの内容を「静的 RX バッファ」へ置きます。これは「RX DMA バッファ」とも呼ばれます。
+ - Wi-Fi ドライバーは「動的 RX バッファ」を割り当て、「静的 RX バッファ」をコピーし、「静的 RX バッファ」をハードウェアへ返します。
+ - Wi-Fi ドライバーはパケットを上位層（LwIP）へ渡し、「動的 RX バッファ」を保持する PBUF を割り当てます。
+ - アプリケーションは LwIP からデータを受け取ります。
 
-The diagram shows the configuration of the Wi-Fi internal buffer.
+次の表は、Wi-Fi 内部バッファの設定を示します。
 
 .. list-table::
    :header-rows: 1
    :widths: 10 10 10 10 25
 
-   * - Buffer Type
-     - Alloc Type
-     - Default
-     - Configurable
-     - Description
-   * - Static RX Buffer (Hardware RX Buffer)
-     - Static
+   * - バッファの種類
+     - 割り当ての種類
+     - 既定
+     - 設定可能
+     - 説明
+   * - 静的 RX バッファ（ハードウェア RX バッファ）
+     - 静的
      - 10 * 1600 Bytes
-     - Yes
-     - This is a kind of DMA memory. It is initialized in :cpp:func:`esp_wifi_init()` and freed in :cpp:func:`esp_wifi_deinit()`. The ‘Static Rx Buffer’ forms the hardware receiving list. Upon receiving a frame over the air, hardware writes the frame into the buffer and raises an interrupt to the CPU. Then, the Wi-Fi driver reads the content from the buffer and returns the buffer back to the list.
+     - はい
+     - DMA メモリの一種です。:cpp:func:`esp_wifi_init()` で初期化され、:cpp:func:`esp_wifi_deinit()` で解放されます。「静的 RX バッファ」は、ハードウェアの受信リストを構成します。無線でフレームを受信すると、ハードウェアはフレームをバッファへ書き込み、CPU に割り込みを発生させます。そのあと、Wi-Fi ドライバーはバッファの内容を読み、バッファをリストへ戻します。
 
-       If needs be, the application can reduce the memory statically allocated by Wi-Fi. It can reduce this value from 10 to 6 to save 6400 Bytes of memory. It is not recommended to reduce the configuration to a value less than 6 unless the AMPDU feature is disabled.
-   * - Dynamic RX Buffer
-     - Dynamic
+       必要なら、アプリケーションは Wi-Fi が静的に割り当てるメモリを減らせます。この値を 10 から 6 にすると、6400 バイト節約できます。AMPDU 機能を無効にしない限り、6 未満への変更は推奨しません。
+   * - 動的 RX バッファ
+     - 動的
      - 32
-     - Yes
-     - The buffer length is variable and it depends on the received frames’ length. When the Wi-Fi driver receives a frame from the ‘Hardware Rx Buffer’, the ‘Dynamic Rx Buffer’ needs to be allocated from the heap. The number of the Dynamic Rx Buffer, configured in the menuconfig, is used to limit the total un-freed Dynamic Rx Buffer number.
-   * - Dynamic TX Buffer
-     - Dynamic
+     - はい
+     - バッファ長は可変で、受信したフレームの長さによります。Wi-Fi ドライバーが「ハードウェア RX バッファ」からフレームを受け取ると、「動的 RX バッファ」をヒープから割り当てる必要があります。menuconfig で設定する動的 RX バッファの数は、まだ解放されていない動的 RX バッファの総数を制限します。
+   * - 動的 TX バッファ
+     - 動的
      - 32
-     - Yes
-     - This is a kind of DMA memory. It is allocated to the heap. When the upper-layer (LwIP) sends packets to the Wi-Fi driver, it firstly allocates a ‘Dynamic TX Buffer’ and makes a copy of the upper-layer buffer.
+     - はい
+     - DMA メモリの一種です。ヒープに割り当てられます。上位層（LwIP）が Wi-Fi ドライバーへパケットを送るとき、まず「動的 TX バッファ」を割り当て、上位層のバッファをコピーします。
 
-       The Dynamic and Static TX Buffers are mutually exclusive.
-   * - Static TX Buffer
-     - Static
+       動的 TX バッファと静的 TX バッファは、同時には使えません。
+   * - 静的 TX バッファ
+     - 静的
      - 16 * 1600Bytes
-     - Yes
-     - This is a kind of DMA memory. It is initialized in :cpp:func:`esp_wifi_init()` and freed in :cpp:func:`esp_wifi_deinit()`. When the upper-layer (LwIP) sends packets to the Wi-Fi driver, it firstly allocates a ‘Static TX Buffer’ and makes a copy of the upper-layer buffer.
+     - はい
+     - DMA メモリの一種です。:cpp:func:`esp_wifi_init()` で初期化され、:cpp:func:`esp_wifi_deinit()` で解放されます。上位層（LwIP）が Wi-Fi ドライバーへパケットを送るとき、まず「静的 TX バッファ」を割り当て、上位層のバッファをコピーします。
 
-       The Dynamic and Static TX Buffer are mutually exclusive.
+       動的 TX バッファと静的 TX バッファは、同時には使えません。
 
-       The TX buffer must be a DMA buffer. For this reason, if PSRAM is enabled, the TX buffer must be static.
-   * - Management Short Buffer
-     - Dynamic
+       TX バッファは DMA バッファである必要があります。そのため、PSRAM を有効にした場合、TX バッファは静的である必要があります。
+   * - 管理用ショートバッファ
+     - 動的
      - 8
-     - NO
-     - Wi-Fi driver’s internal buffer.
-   * - Management Long Buffer
-     - Dynamic
+     - いいえ
+     - Wi-Fi ドライバーの内部バッファです。
+   * - 管理用ロングバッファ
+     - 動的
      - 32
-     - NO
-     - Wi-Fi driver’s internal buffer.
-   * - Management Long Long Buffer
-     - Dynamic
+     - いいえ
+     - Wi-Fi ドライバーの内部バッファです。
+   * - 管理用ロングロングバッファ
+     - 動的
      - 32
-     - NO
-     - Wi-Fi driver’s internal buffer.
+     - いいえ
+     - Wi-Fi ドライバーの内部バッファです。
 
 .. _wifi-nvs-flash:
 
