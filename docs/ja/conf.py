@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Espressif Systems (Shanghai) CO LTD
+# SPDX-License-Identifier: Apache-2.0
 # type: ignore
 #
 # Japanese language RTD & Sphinx config file
@@ -7,15 +9,18 @@
 # parts to this conf module
 try:
     from conf_common import *  # noqa: F403,F401
+    from conf_common import setup as _esp_docs_setup
 except ImportError:
     import os
     import sys
 
     sys.path.insert(0, os.path.abspath('..'))
     from conf_common import *  # noqa: F403,F401
+    from conf_common import setup as _esp_docs_setup
 
 import datetime
 import os
+from typing import Any
 
 import esp_docs.conf_docs as _esp_conf_docs
 
@@ -30,7 +35,7 @@ try:
 
     if not hasattr(ImageFont.FreeTypeFont, 'getsize'):
 
-        def _fretype_getsize(self, text, *args, **kwargs):  # noqa: ARG001
+        def _fretype_getsize(self: Any, text: str, *args: Any, **kwargs: Any) -> Any:  # noqa: ARG001
             left, top, right, bottom = self.getbbox(text)
             return right - left, bottom - top
 
@@ -58,7 +63,7 @@ extensions = [ext for ext in extensions if ext not in _PARTIAL_BUILD_SKIP]  # no
 _orig_setup_diag_font = _esp_conf_docs.setup_diag_font
 
 
-def _setup_diag_font(app, config):
+def _setup_diag_font(app: Any, config: Any) -> None:
     """Use a CJK font so Japanese blockdiag labels render.
 
     esp-docs only ships DejaVu and Noto Sans SC. DejaVu has no kana, and
@@ -116,16 +121,14 @@ language = 'ja'
 html_zip = f'esp-idf-{language}-{release}'  # noqa: F405
 
 
-def _write_version_includes(app, config):
+def _write_version_includes(app: Any, config: Any) -> None:
     """Write the version note included by Get Started, without running CMake."""
     if config.language != 'ja':
         return
-    from gen_version_specific_includes import (  # noqa: WPS433
-        TEMPLATES,
-        get_version,
-        write_git_clone_inc_files,
-        write_version_note,
-    )
+    from gen_version_specific_includes import TEMPLATES  # noqa: WPS433
+    from gen_version_specific_includes import get_version  # noqa: WPS433
+    from gen_version_specific_includes import write_git_clone_inc_files  # noqa: WPS433
+    from gen_version_specific_includes import write_version_note  # noqa: WPS433
 
     out_dir = os.path.join(config.build_dir, 'inc')
     os.makedirs(out_dir, exist_ok=True)
@@ -135,7 +138,7 @@ def _write_version_includes(app, config):
     write_version_note(template['version-note'], out_dir, version, ver_type, is_stable)
 
 
-def _add_partial_target_tags(app):
+def _add_partial_target_tags(app: Any) -> None:
     """SOC tags that the full docs build learns from the toolchain headers.
 
     The Pages build does not compile a dummy project. For ESP32, USB peripheral
@@ -151,10 +154,7 @@ def _add_partial_target_tags(app):
         sub.add_pair('{IDF_TARGET_SOC_CPU_CORES_NUM}', '2')
 
 
-_esp_docs_setup = setup  # noqa: F405
-
-
-def setup(app):
+def setup(app: Any) -> None:  # noqa: F811
     _esp_docs_setup(app)
     # :menuitem: is normally registered by the Kconfig reference extension.
     from esp_docs.idf_extensions import menupath_role
