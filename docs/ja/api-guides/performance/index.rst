@@ -18,11 +18,9 @@ ESP-IDF の既定の設定は、性能、リソースの使用量、使える機
 ガイド
 ------
 
-速度、サイズ、RAM 使用量の詳しい手順は英語版を参照してください。
-
 .. toctree::
    :maxdepth: 1
 
-   速度（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/performance/speed.html>
-   サイズ（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/performance/size.html>
-   RAM 使用量（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/performance/ram-usage.html>
+   速度 <speed>
+   サイズ <size>
+   RAM 使用量 <ram-usage>
