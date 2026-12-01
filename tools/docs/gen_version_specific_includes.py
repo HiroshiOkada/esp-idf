@@ -72,6 +72,34 @@ TEMPLATES = {
 """,
         },  # version-note
     },  # zh_CN
+    'ja': {
+        'git-clone-bash': """
+.. code-block:: bash
+
+    mkdir -p ~/esp
+    cd ~/esp
+    git clone %(clone_args)s--single-branch --recursive https://github.com/espressif/esp-idf.git
+        """,
+        'version-note': {
+            'master': """
+.. note::
+
+     これは ESP-IDF master ブランチ（最新版）のドキュメントです。
+     この版は継続的に開発されています。`安定版`_ のドキュメントのほか、
+     :doc:`/versions` も参照できます。
+""",
+            'stable': """
+.. note::
+
+     これは ESP-IDF 安定版 %s のドキュメントです。ほかの :doc:`/versions` も参照できます。
+""",
+            'branch': """
+.. note::
+
+     これは ESP-IDF の %s ``%s`` 向けドキュメントです。ほかの :doc:`/versions` も参照できます。
+""",
+        },  # version-note
+    },  # ja
 }
 
 

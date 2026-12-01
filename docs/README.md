@@ -13,6 +13,15 @@ Use the actual documentation, which is generated within about 20 minutes of each
 * English: https://docs.espressif.com/projects/esp-idf/en/latest/
 * Chinese: https://docs.espressif.com/projects/esp-idf/zh_CN/latest/
 
+The Japanese sources under `docs/ja` cover the documentation home page and the Get Started guide. API reference, API guides, and migration guides stay in English. Build that subset (ESP32 HTML) with:
+
+```
+pip install -r ../tools/requirements/requirements.docs.txt
+./build_ja_html.sh
+```
+
+Run the commands from this `docs` directory, or call `docs/build_ja_html.sh` from the repository root. The HTML is written to `docs/_build/ja/esp32/html` and is not committed. GitHub Actions publishes the same output with `docs/build_ja_html.sh`.
+
 After clicking any link to [ESP-IDF Programming Guide](https://docs.espressif.com/projects/esp-idf/en/latest/index.html), go to the top of the sidebar, then make sure you have the correct Espressif chip (target) and ESP-IDF version selected in the dropdown menus. You can also find a link at the bottom right to download the HTML version as a zip for offline reading.
 
 # Building Documentation

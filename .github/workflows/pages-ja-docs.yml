@@ -1,0 +1,77 @@
+# Build the Japanese documentation subset and publish it with GitHub Pages.
+# The site is the ESP32 HTML for docs/ja (home page and Get Started).
+# API reference and API guides stay on the English docs site.
+name: Japanese docs
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - 'docs/ja/**'
+      - 'docs/conf_common.py'
+      - 'docs/build_ja_html.sh'
+      - 'docs/_static/get-started-esp-idf-*-ja.diag'
+      - 'tools/docs/gen_version_specific_includes.py'
+      - '.github/workflows/pages-ja-docs.yml'
+  pull_request:
+    paths:
+      - 'docs/ja/**'
+      - 'docs/conf_common.py'
+      - 'docs/build_ja_html.sh'
+      - 'docs/_static/get-started-esp-idf-*-ja.diag'
+      - 'tools/docs/gen_version_specific_includes.py'
+      - '.github/workflows/pages-ja-docs.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-ja-docs
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install system packages
+        run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk libcairo2
+
+      - name: Install documentation Python packages
+        run: pip install -r tools/requirements/requirements.docs.txt
+
+      - name: Build Japanese HTML
+        env:
+          # Canonical URL for https://<owner>.github.io/<repo>/.
+          # Navigation links in the HTML are relative to the site root.
+          ESP_DOCS_HTML_BASEURL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: ./docs/build_ja_html.sh
+
+      - name: Upload GitHub Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs/_build/ja/esp32/html
+
+  deploy:
+    # Publish only from the default branch. Pull requests build the HTML and stop there.
+    if: github.event_name != 'pull_request'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

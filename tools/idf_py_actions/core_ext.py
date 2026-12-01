@@ -434,7 +434,13 @@ def action_extensions(base_actions: dict, project_path: str) -> Any:
 
     def get_default_language() -> str:
         try:
-            language = 'zh_CN' if locale.getdefaultlocale()[0] == 'zh_CN' else 'en'
+            locale_name = locale.getdefaultlocale()[0] or ''
+            if locale_name == 'zh_CN':
+                language = 'zh_CN'
+            elif locale_name.startswith('ja'):
+                language = 'ja'
+            else:
+                language = 'en'
         except ValueError:
             language = 'en'
         return language
@@ -718,8 +724,8 @@ def action_extensions(base_actions: dict, project_path: str) -> Any:
                     {
                         'names': ['--language', '-l'],
                         'default': get_default_language(),
-                        'type': click.Choice(['en', 'zh_CN', 'cn']),
-                        'help': 'Documentation language. Your system language by default (en or cn)',
+                        'type': click.Choice(['en', 'zh_CN', 'ja', 'cn']),
+                        'help': 'Documentation language. Your system language by default (en, ja, or cn)',
                     },
                     {
                         'names': ['--starting-page', '-sp'],

@@ -1,0 +1,30 @@
+blockdiag {
+  orientation = portrait;
+  edge_layout = flowchart;
+  shadow_style = none;
+  node_width = 170;
+  node_height = 80;
+  span_width = 50;
+  span_height = 50;
+  default_fontsize = 20;
+
+  build_method [label = "IDE と CLI の\nどちらでビルド?", shape = diamond, width = 300, height = 170];
+  open_ide [label = "IDE を開く", width = 180, height = 80, shape =  roundedbox];
+  activate_cli [label = "CLI 環境を有効化", width = 200, height = 80, shape =  roundedbox];
+  start_project [label = "プロジェクトを作成", width = 220, height = 80, shape =  roundedbox];
+  connect [label = "デバイスを接続", width = 180, height = 80, shape =  roundedbox];
+  configure [label = "プロジェクトを設定", width = 200, height = 80, shape =  roundedbox];
+  build [label = "ビルド", width = 170, height = 70, shape =  roundedbox];
+  flash [label = "書き込み", width = 170, height = 70, shape =  roundedbox];
+  monitor [label = "出力をモニター", width = 180, height = 80, shape =  roundedbox];
+
+  build_method -> open_ide [label = "IDE"];
+  build_method -> activate_cli [label = "CLI"];
+  activate_cli -> start_project;
+  open_ide -> start_project;
+  start_project -> connect;
+  connect -> configure;
+  configure -> build;
+  build -> flash;
+  flash -> monitor;
+}
