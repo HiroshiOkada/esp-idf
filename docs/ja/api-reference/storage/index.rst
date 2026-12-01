@@ -10,7 +10,7 @@
 - :doc:`不揮発性ストレージライブラリ（NVS） <nvs_flash>` は、SPI NOR フラッシュ上に、障害に強くウェアレベリングされたキーバリューストレージを実装します。
 - `仮想ファイルシステム（VFS） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/vfs.html>`__ ライブラリは、ファイルシステムドライバーを登録するためのインターフェースを提供します。SPIFFS、FAT、およびその他のファイルシステムライブラリは、VFS を基盤にしています。
 - `ブロックデバイス層 <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/blockdev.html>`__ は、共通のブロックデバイス抽象を定義します。ストレージドライバー、ミドルウェア、ファイルシステムは、専用のアダプタなしで連携できます。
-- `SPIFFS <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/spiffs.html>`__ は、SPI NOR フラッシュ向けに最適化された、ウェアレベリング対応のファイルシステムです。小さなパーティションと低いスループットに向いています。
+- :doc:`SPIFFS <spiffs>` は、SPI NOR フラッシュ向けに最適化された、ウェアレベリング対応のファイルシステムです。小さなパーティションと低いスループットに向いています。
 - :doc:`FAT <fatfs>` は、SPI フラッシュや SD/MMC カードで使える標準のファイルシステムです。
 - :doc:`ウェアレベリング <wear-levelling>` ライブラリは、SPI NOR フラッシュに適したフラッシュ変換層（FTL）を実装します。フラッシュ上の FAT パーティションのコンテナとして使います。
 
@@ -28,6 +28,7 @@
     不揮発性ストレージ（NVS） <nvs_flash>
     FAT ファイルシステム <fatfs>
     ウェアレベリング <wear-levelling>
+    SPIFFS <spiffs>
     その他のストレージ API（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/index.html>
 
 例
