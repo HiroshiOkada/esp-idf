@@ -1,6 +1,14 @@
 ESP-IDF プログラミングガイド
 =============================
 
+.. attention::
+
+    **This fork exists only to write and publish Japanese documentation.**
+    It is not an official Espressif tree, and it is not for firmware features, bugfixes, or releases.
+
+    **このフォークは、日本語ドキュメントを書き、公開するためだけにあります。**
+    Espressif の公式ツリーではなく、ファームウェアの機能追加、不具合修正、リリースのためのものではありません。
+
 :link_to_translation:`en:[English]`
 
 .. only:: fast_build
