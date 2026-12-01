@@ -154,6 +154,22 @@ def _add_partial_target_tags(app: Any) -> None:
             'SOC_SPIRAM_SUPPORTED',
             'SOC_SPIRAM_XIP_SUPPORTED',
             'SOC_LCDCAM_CAM_SUPPORTED',
+            'SOC_LCD_I80_SUPPORTED',
+            'SOC_LCD_RGB_SUPPORTED',
+            'SOC_ADC_DMA_SUPPORTED',
+            'SOC_UART_SUPPORTED',
+            'SOC_GPSPI_SUPPORTED',
+            'SOC_I2C_SUPPORTED',
+            'SOC_I2S_SUPPORTED',
+            'SOC_LEDC_SUPPORTED',
+            'SOC_RMT_SUPPORTED',
+            'SOC_SDMMC_HOST_SUPPORTED',
+            'SOC_TOUCH_SENSOR_SUPPORTED',
+            'SOC_TOUCH_SUPPORT_BENCHMARK',
+            'SOC_TOUCH_SUPPORT_DENOISE_CHAN',
+            'SOC_TOUCH_SUPPORT_PROX_SENSING',
+            'SOC_TOUCH_SUPPORT_SLEEP_WAKEUP',
+            'SOC_TOUCH_SUPPORT_WATERPROOF',
             'SOC_RTCIO_INPUT_OUTPUT_SUPPORTED',
             'SOC_RTCIO_WAKE_SUPPORTED',
             'SOC_RTCIO_HOLD_SUPPORTED',
@@ -180,6 +196,11 @@ def _add_partial_target_tags(app: Any) -> None:
         from esp_docs.esp_extensions.format_esp_target import sub
 
         sub.add_pair('{IDF_TARGET_SOC_CPU_CORES_NUM}', '2')
+        sub.add_pair('{IDF_TARGET_SOC_UART_HP_NUM}', '3')
+        sub.add_pair('{IDF_TARGET_SOC_HP_I2C_NUM}', '2')
+        sub.add_pair('{IDF_TARGET_SOC_LEDC_CHANNEL_NUM}', '8')
+        sub.add_pair('{IDF_TARGET_SOC_ADC_PERIPH_NUM}', '2')
+        sub.add_pair('{IDF_TARGET_SOC_RMT_MEM_WORDS_PER_CHANNEL}', '48')
         # Filled from sdkconfig in a full docs build. ESP32-S3 ROM offset is 0x0.
         sub.add_pair('{IDF_TARGET_CONFIG_BOOTLOADER_OFFSET_IN_FLASH}', '0x0')
         sub.add_pair('{IDF_TARGET_CONFIG_PARTITION_TABLE_OFFSET}', '0x8000')
