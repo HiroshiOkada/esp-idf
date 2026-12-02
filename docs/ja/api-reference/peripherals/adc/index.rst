@@ -34,7 +34,7 @@ ADC 変換
 
     設計上、``Vref`` は 1100 mV です。ただし製造ばらつきにより、実際の値はチップによって 1000 mV から 1200 mV の範囲になります。
 
-    校正済みの正確な電圧を得るには、`キャリブレーション（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/adc/adc_calibration.html>`_ を参照してください。実際の ``Vref`` に基づいて生の結果を補正する、ADC キャリブレーションドライバーの使い方を説明しています。
+    校正済みの正確な電圧を得るには、:doc:`キャリブレーション <adc_calibration>` を参照してください。実際の ``Vref`` に基づいて生の結果を補正する、ADC キャリブレーションドライバーの使い方を説明しています。
 
 .. only:: esp32s31
 
@@ -92,7 +92,7 @@ ADC の減衰
     :maxdepth: 2
 
     adc_oneshot
-    連続モード（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/adc/adc_continuous.html>
+    連続モード <adc_continuous>
 
 
 ADC キャリブレーション
@@ -105,7 +105,7 @@ ADC キャリブレーションドライバーは、ソフトウェアで偏差�
 .. toctree::
     :maxdepth: 2
 
-    キャリブレーション（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/adc/adc_calibration.html>
+    キャリブレーション <adc_calibration>
 
 API リファレンス
 ----------------

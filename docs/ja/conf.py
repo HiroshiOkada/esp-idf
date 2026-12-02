@@ -196,6 +196,13 @@ def _add_partial_target_tags(app: Any) -> None:
             'SOC_WIFI_FTM_SUPPORT',
             'SOC_WIFI_TXOP_SUPPORT',
             'SOC_WIFI_MESH_SUPPORT',
+            'SOC_GPTIMER_SUPPORTED',
+            'SOC_MCPWM_SUPPORTED',
+            'SOC_DEDICATED_GPIO_SUPPORTED',
+            'SOC_GDMA_SUPPORTED',
+            'SOC_UHCI_SUPPORTED',
+            'SOC_SDM_SUPPORTED',
+            'SOC_CLK_TREE_SUPPORTED',
         ):
             app.tags.add(tag)
         # Normally filled from soc_caps.h by the docs build. ESP32-S3 has two cores.
@@ -206,6 +213,7 @@ def _add_partial_target_tags(app: Any) -> None:
         sub.add_pair('{IDF_TARGET_SOC_HP_I2C_NUM}', '2')
         sub.add_pair('{IDF_TARGET_SOC_LEDC_CHANNEL_NUM}', '8')
         sub.add_pair('{IDF_TARGET_SOC_ADC_PERIPH_NUM}', '2')
+        sub.add_pair('{IDF_TARGET_SOC_ADC_DIGI_MONITOR_NUM}', '2')
         sub.add_pair('{IDF_TARGET_SOC_RMT_MEM_WORDS_PER_CHANNEL}', '48')
         # Filled from sdkconfig in a full docs build. ESP32-S3 ROM offset is 0x0.
         sub.add_pair('{IDF_TARGET_CONFIG_BOOTLOADER_OFFSET_IN_FLASH}', '0x0')
