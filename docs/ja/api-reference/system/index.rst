@@ -4,7 +4,7 @@
 
 :link_to_translation:`en:[English]`
 
-FreeRTOS、ヒープ、ログ、スリープ、OTA、チップ情報、コンソール、POSIX スレッド、イベントループのように、アプリケーションからよく呼ぶシステム API を日本語にしています。それ以外のシステム API は英語版を参照してください。
+FreeRTOS、ヒープ、ログ、スリープ、電力管理、タイマ、ウォッチドッグ、割り込み、乱数、時刻、ULP、OTA、チップ情報、コンソール、POSIX スレッド、イベントループのように、アプリケーションからよく呼ぶシステム API を日本語にしています。それ以外のシステム API は英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
@@ -12,8 +12,29 @@ FreeRTOS、ヒープ、ログ、スリープ、OTA、チップ情報、コンソ
    FreeRTOS の概要 <freertos>
    ESP-IDF FreeRTOS <freertos_idf>
    ヒープメモリ <mem_alloc>
+   ヒープのデバッグ <heap_debug>
+   メモリ管理 <mm>
+   メモリ同期 <mm_sync>
    ログ <log>
    スリープモード <sleep_modes>
+   電力管理 <power_management>
+   タイマ <esp_timer>
+   ウォッチドッグ <wdts>
+   割り込み割り当て <intr_alloc>
+   乱数 <random>
+   システム時刻 <system_time>
+   エラー <esp_err>
+   チップリビジョン <chip_revision>
+   SoC 機能マクロ <soc_caps>
+   ULP コプロセッサ <ulp>
+   ULP FSM <ulp-fsm>
+   ULP RISC-V <ulp-risc-v>
+   ULP マクロ <ulp_macros>
+   FreeRTOS 追加 API <freertos_additions>
+   プロセッサ間呼び出し <ipc>
+   共有スタック <esp_function_with_shared_stack>
+   アプリケーションイメージ <app_image_format>
+   ブートローダーイメージ <bootloader_image_format>
    OTA <ota>
    HTTPS OTA <esp_https_ota>
    その他のシステム API <misc_system_api>

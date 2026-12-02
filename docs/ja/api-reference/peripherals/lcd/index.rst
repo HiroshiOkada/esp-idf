@@ -28,7 +28,7 @@ LCD によっては、この 2 つのプレーンが 1 つにまとまってい�
     :maxdepth: 1
 
     spi_lcd
-    I2C LCD（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/lcd/i2c_lcd.html>
+    i2c_lcd
     i80_lcd
     rgb_lcd
     MIPI DSI LCD（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/lcd/dsi_lcd.html>
