@@ -4,7 +4,7 @@
 
 :link_to_translation:`en:[English]`
 
-UART、SPI、I2C、I2S、LEDC、ADC、RMT、SDMMC、SD SPI、LCD、タッチセンサー、パルスカウンタ、温度センサー、汎用タイマ、MCPWM、専用 GPIO、GPIO、および ESP32-S3 の LCD_CAM を使うカメラコントローラーを日本語にしています。USB Serial/JTAG と USB OTG のコンソールは API ガイド側にあります。USB デバイススタックと USB ホストの説明は esp-usb のドキュメントです。TWAI と、ここにない周辺機能は英語版を参照してください。
+UART、SPI、I2C、I2S、LEDC、ADC、RMT、SDMMC、SD SPI、SPI フラッシュ、LCD、タッチセンサー、パルスカウンタ、温度センサー、汎用タイマ、MCPWM、専用 GPIO、TWAI、GPIO、および ESP32-S3 の LCD_CAM を使うカメラコントローラーを日本語にしています。USB Serial/JTAG と USB OTG のコンソールは API ガイド側にあります。USB デバイススタックと USB ホストの説明は esp-usb のドキュメントです。ここにない周辺機能は英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
@@ -15,6 +15,8 @@ UART、SPI、I2C、I2S、LEDC、ADC、RMT、SDMMC、SD SPI、LCD、タッチセ�
    SPI スレーブ <spi_slave>
    SPI スレーブ半二重 <spi_slave_hd>
    SPI の機能 <spi_features>
+   SPI フラッシュ <spi_flash/index>
+   TWAI <twai>
    I2C <i2c>
    I2S <i2s>
    LEDC <ledc>
