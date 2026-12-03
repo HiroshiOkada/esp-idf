@@ -140,7 +140,7 @@ JTAG 速度の最適化
 特定ターゲット向け OpenOCD の設定
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-OpenOCD の設定ファイル（``*.cfg``）にはいくつか種類があります。すべて OpenOCD 配布物の ``share/openocd/scripts``（またはソースリポジトリの ``tcl/scripts``）のサブディレクトリにあります。本ガイドでは ``board``、``interface``、``target`` が重要です。
+OpenOCD の設定ファイル（``*.cfg``）にはいくつか種類があります。すべて OpenOCD 配布物の ``share/openocd/scripts`` （またはソースリポジトリの ``tcl/scripts``）のサブディレクトリにあります。本ガイドでは ``board``、``interface``、``target`` が重要です。
 
 * ``interface`` 設定ファイルは JTAG アダプタを記述します。例は ESP-Prog や J-Link です。
 * ``target`` 設定ファイルは特定チップ、場合によってはモジュールを記述します。

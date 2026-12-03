@@ -33,7 +33,7 @@ PMF はユニキャストマネジメントフレームの暗号化とブロー�
  - PMF 無効
 
 API と使い方
-+++++++++++
+++++++++++++
 
 {IDF_TARGET_NAME} はステーションと SoftAP の両モードで PMF をサポートします。どちらも既定は PMF オプションです。さらに高いセキュリティには、:cpp:func:`esp_wifi_set_config` API 使用時に ``pmf_cfg`` の ``required`` フラグを設定して PMF 必須を有効にできます。PMF 対応デバイスにのみ接続し、それ以外は拒否します。PMF オプションは :cpp:func:`esp_wifi_disable_pmf_config` API で無効化できます。WPA3 または WPA2/WPA3 混合モードで SoftAP を起動している場合、PMF を無効化しようとするとエラーになります。
 
@@ -68,7 +68,7 @@ WPA2-Enterprise と WPA3-Enterprise
 
 **WPA3-Enterprise** は PMF 必須と、すべての WPA3 接続でのサーバー証明書検証必須により WPA2-Enterprise を強化します。
 
-WPA3-Enterprise には **192 ビット最小強度のセキュリティプロトコル**（「Suite B」）を使う追加のセキュアモードもあります。暗号強度の一貫したベースラインを保証します。
+WPA3-Enterprise には **192 ビット最小強度のセキュリティプロトコル** （「Suite B」）を使う追加のセキュアモードもあります。暗号強度の一貫したベースラインを保証します。
 
 - WPA3-Enterprise 192 ビットモードは :c:macro:`SOC_WIFI_GCMP_SUPPORT` を持つモジュールでのみサポートされます。
 - WPA3-Enterprise 192 ビットモードを有効にするには、Suite B 192 ビット対応（``CONFIG_ESP_WIFI_SUITE_B_192``）を設定してください。
@@ -216,7 +216,7 @@ MAC アドレス取得には :cpp:func:`esp_wifi_get_mac` を使用してくだ�
     概要
     ++++++++++++
 
-    Wi-Fi Aware\ :sup:`TM`（NAN、Neighbor Awareness Networking）は AP なしでデバイスがサービスを発見し NAN Data Path（NDP）を確立できます。既定では NDP はオープン Wi-Fi と同様に平文でデータを運びます。NAN Security は NDP ハンドシェイク中に Publisher と Subscriber 間でペアワイズ鍵（ND-PMK）を導出し、以降のユニキャストデータフレームを暗号化して NDP を保護します。
+    Wi-Fi Aware\ :sup:`TM` （NAN、Neighbor Awareness Networking）は AP なしでデバイスがサービスを発見し NAN Data Path（NDP）を確立できます。既定では NDP はオープン Wi-Fi と同様に平文でデータを運びます。NAN Security は NDP ハンドシェイク中に Publisher と Subscriber 間でペアワイズ鍵（ND-PMK）を導出し、以降のユニキャストデータフレームを暗号化して NDP を保護します。
 
     {IDF_TARGET_NAME} は 2 つの NAN Security 機構をサポートします。どちらも暗号化 NDP を生成しますが、鍵材料の供給方法が異なります。
 
@@ -232,7 +232,7 @@ MAC アドレス取得には :cpp:func:`esp_wifi_get_mac` を使用してくだ�
 
     - サービスをセキュアとするには ``security_reqd = 1`` を設定します。
     - ``security_cfg`` を、1 つ以上の :cpp:type:`wifi_nan_credential_t` エントリ（パスフレーズまたは PMK、各 ``csid`` で暗号スイート ID にバインド）を持つ :cpp:type:`wifi_nan_discovery_security_params_t` へ向けます。
-    - 任意で ``group_data_prot``（ND-GTK グループデータ保護）を有効にします。
+    - 任意で ``group_data_prot`` （ND-GTK グループデータ保護）を有効にします。
 
     1 サービスに最大 :c:macro:`ESP_WIFI_NAN_MAX_CREDS_PER_SVC` 資格情報を付けられるため、異なるパスフレーズ／PMK で複数ピアとサービスを共有できます。両ピアが対応サービスに少なくとも 1 つ一致する資格情報を設定しないと NDP 交渉は失敗します。
 
@@ -249,7 +249,7 @@ MAC アドレス取得には :cpp:func:`esp_wifi_get_mac` を使用してくだ�
 
     NAN Pairing は事前共有秘密なしで 2 デバイス間に長期信頼関係（NPK/NIK）を確立し、PIN コードなどのブートストラップ方式を使えます。交渉した NPK/NIK はキャッシュ（NVS 永続化可）でき、以降の NDP はペアリングハンドシェイクを繰り返さずに保護されます。
 
-    ペアリングは :cpp:type:`wifi_nan_publish_cfg_t`/ :cpp:type:`wifi_nan_subscribe_cfg_t` の ``pairing`` フィールドで設定し、:cpp:type:`wifi_nan_pairing_cfg_t`（ペアリング set-up/verification の有効化、NPK/NIK キャッシュ、ブートストラップ方式ビットマップ、カムバック遅延）を指します。
+    ペアリングは :cpp:type:`wifi_nan_publish_cfg_t`/ :cpp:type:`wifi_nan_subscribe_cfg_t` の ``pairing`` フィールドで設定し、:cpp:type:`wifi_nan_pairing_cfg_t` （ペアリング set-up/verification の有効化、NPK/NIK キャッシュ、ブートストラップ方式ビットマップ、カムバック遅延）を指します。
 
     .. note::
 

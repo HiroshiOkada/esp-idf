@@ -112,7 +112,7 @@ DFU イメージの書き込み
 Udev ルール（Linux のみ）
 -------------------------
 
-Udev は Linux カーネル用のデバイスマネージャです。チップへアクセスするために ``sudo`` なしで ``dfu-util``（および ``idf.py dfu-flash``）を実行できます。
+Udev は Linux カーネル用のデバイスマネージャです。チップへアクセスするために ``sudo`` なしで ``dfu-util`` （および ``idf.py dfu-flash``）を実行できます。
 
 次の内容でファイル ``/etc/udev/rules.d/40-dfuse.rules`` を作成します。::
 

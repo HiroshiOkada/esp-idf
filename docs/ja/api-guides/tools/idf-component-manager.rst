@@ -1,6 +1,6 @@
-****************************
+******************************
 IDF コンポーネントマネージャー
-****************************
+******************************
 
 :link_to_translation:`en:[English]`
 
@@ -87,6 +87,6 @@ Git リポジトリからの依存は、リポジトリ内のコンポーネン�
 マニフェストファイル形式の詳細は `Manifest File Format Documentation <https://docs.espressif.com/projects/idf-component-manager/en/latest/reference/manifest_file.html>`__ を参照してください。
 
 コンポーネントマネージャーの無効化
-===============================
+==================================
 
 コンポーネントマネージャーは、環境変数 ``IDF_COMPONENT_MANAGER`` を ``0`` に設定することで明示的に無効化できます。

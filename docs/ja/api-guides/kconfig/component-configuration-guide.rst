@@ -1,7 +1,7 @@
 .. _component-configuration-guide:
 
 コンポーネント構成ガイド
-======================
+========================
 
 :link_to_translation:`en:[English]`
 

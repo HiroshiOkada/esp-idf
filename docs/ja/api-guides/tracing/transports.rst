@@ -93,7 +93,7 @@ JTAG インターフェース経由で動作するときに使うトレーシン
 
 2. ``esp_apptrace_get_user_params()`` による実行時構成
 
-   - Kconfig で ``All (runtime selection)``（``APPTRACE_DEST_ALL``）を選ぶと、コールバックは実行時に JTAG と UART を切り替え、パラメータを調整できます。
+   - Kconfig で ``All (runtime selection)`` （``APPTRACE_DEST_ALL``）を選ぶと、コールバックは実行時に JTAG と UART を切り替え、パラメータを調整できます。
    - Kconfig で単一の送信先（JTAG または UART）を選ぶと、コールバックは実行時にその送信先のパラメータを上書きできますが、送信先タイプは切り替えられません。
 
 .. note::
@@ -238,7 +238,7 @@ JTAG インターフェース経由で動作するときに使うトレーシン
 
 6. 専用 OpenOCD コマンドでトレースデータ収集を開始します。トレースデータを転送し、指定ファイルまたはソケットへリダイレクトします。対応コマンドの説明は `OpenOCD Application Level Tracing Commands`_ を参照してください。
 
-7. 最後に受信データを処理します。データ形式はユーザーが定義するため、処理段階は本ドキュメントの範囲外です。データプロセッサの出発点として ``$IDF_PATH/tools/esp_app_trace`` の Python スクリプト ``sysviewtrace_proc.py``（機能テスト用）と ``logtrace_proc.py``（詳細は `Logging to Host`_ セクション参照）が有用です。
+7. 最後に受信データを処理します。データ形式はユーザーが定義するため、処理段階は本ドキュメントの範囲外です。データプロセッサの出発点として ``$IDF_PATH/tools/esp_app_trace`` の Python スクリプト ``sysviewtrace_proc.py`` （機能テスト用）と ``logtrace_proc.py`` （詳細は `Logging to Host`_ セクション参照）が有用です。
 
 
 .. _OpenOCD Application Level Tracing Commands:

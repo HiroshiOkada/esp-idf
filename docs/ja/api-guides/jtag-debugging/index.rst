@@ -7,7 +7,7 @@ JTAG デバッグ
 
 .. note::
 
-    JTAG や OpenOCD を用意しなくても、``idf.py monitor`` で {IDF_TARGET_NAME} をデバッグできます。詳細は `IDF Monitor <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/tools/idf-monitor.html>`_ と ``CONFIG_ESP_SYSTEM_GDBSTUB_RUNTIME`` を参照してください。
+    JTAG や OpenOCD を用意しなくても、``idf.py monitor`` で {IDF_TARGET_NAME} をデバッグできます。詳細は :doc:`IDF Monitor <../tools/idf-monitor>` と ``CONFIG_ESP_SYSTEM_GDBSTUB_RUNTIME`` を参照してください。
 
 .. highlight:: none
 
@@ -24,9 +24,9 @@ JTAG デバッグ
 :ref:`jtag-debugging-configuring-target`
     OpenOCD の設定と JTAG アダプタのハードウェア設定です。この 2 つでデバッグ対象が構成されます。
 :ref:`jtag-debugging-launching-debugger`
-    GDB のデバッグセッションを、`Eclipse でデバッガーを使う（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/using-debugger.html#jtag-debugging-using-debugger-eclipse>`_ と `コマンドラインでデバッガーを使う（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/using-debugger.html#jtag-debugging-using-debugger-command-line>`_ から始める手順です。
+    GDB のデバッグセッションを、:ref:`Eclipse でデバッガーを使う <jtag-debugging-using-debugger-eclipse>` と :ref:`コマンドラインでデバッガーを使う <jtag-debugging-using-debugger-command-line>` から始める手順です。
 :ref:`jtag-debugging-examples`
-    GDB に慣れていない場合は、この節を確認してください。`Eclipse のデバッグ例（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-eclipse>`_ と `コマンドラインのデバッグ例（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-command-line>`_ の例があります。
+    GDB に慣れていない場合は、この節を確認してください。:ref:`Eclipse のデバッグ例 <jtag-debugging-examples-eclipse>` と :ref:`コマンドラインのデバッグ例 <jtag-debugging-examples-command-line>` の例があります。
 :ref:`jtag-debugging-building-openocd`
     ソースからビルドする場合の、OpenOCD のビルド手順への参照です。
 :ref:`jtag-debugging-semihosting`
@@ -165,10 +165,10 @@ JTAG インターフェースの設定と接続
 .. toctree::
     :maxdepth: 1
 
-    :esp32: FT2232H による JTAG（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/configure-ft2232h-jtag.html>
-    :esp32s2: FT2232H による JTAG（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/configure-ft2232h-jtag.html>
+    :esp32: configure-ft2232h-jtag
+    :esp32s2: configure-ft2232h-jtag
     :SOC_USB_SERIAL_JTAG_SUPPORTED: configure-builtin-jtag
-    その他の JTAG アダプタ（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/configure-other-jtag.html>
+    configure-other-jtag
 
 
 .. _jtag-debugging-run-openocd:
@@ -190,7 +190,7 @@ OpenOCD の実行
 
 .. note::
 
-    上で ``-f`` のあとに指定しているファイルは、|run-openocd-device-name| 向けのものです。使うハードウェアによっては、別のファイルを指定する必要があります。案内は `特定のターゲット向けの OpenOCD 設定（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/tips-and-quirks.html#jtag-debugging-tip-openocd-configure-target>`_ を参照してください。
+    上で ``-f`` のあとに指定しているファイルは、|run-openocd-device-name| 向けのものです。使うハードウェアによっては、別のファイルを指定する必要があります。案内は :ref:`特定のターゲット向けの OpenOCD 設定 <jtag-debugging-tip-openocd-configure-target>` を参照してください。
 
     .. only:: SOC_USB_SERIAL_JTAG_SUPPORTED
 
@@ -276,11 +276,11 @@ OpenOCD の書き込みコマンド ``program_esp_bins`` の形式は次のと�
 
 デバッガーの使い方は、次のリンクで説明しています。
 
-* `Eclipse でデバッガーを使う（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/using-debugger.html#jtag-debugging-using-debugger-eclipse>`_
-* `コマンドラインでデバッガーを使う（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/using-debugger.html#jtag-debugging-using-debugger-command-line>`_
+* :ref:`Eclipse でデバッガーを使う <jtag-debugging-using-debugger-eclipse>`
+* :ref:`コマンドラインでデバッガーを使う <jtag-debugging-using-debugger-command-line>`
 * `Configuration for Visual Studio Code Debug <https://docs.espressif.com/projects/vscode-esp-idf-extension/en/latest/debugproject.html>`__
 
-まず `コマンドラインでデバッガーを使う（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/using-debugger.html#jtag-debugging-using-debugger-command-line>`_ でデバッガーが動作することを確認し、そのあと `Eclipse でデバッガーを使う（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/using-debugger.html#jtag-debugging-using-debugger-eclipse>`_ へ進むことをおすすめします。
+まず :ref:`コマンドラインでデバッガーを使う <jtag-debugging-using-debugger-command-line>` でデバッガーが動作することを確認し、そのあと :ref:`Eclipse でデバッガーを使う <jtag-debugging-using-debugger-eclipse>` へ進むことをおすすめします。
 
 
 .. _jtag-debugging-examples:
@@ -288,21 +288,21 @@ OpenOCD の書き込みコマンド ``program_esp_bins`` の形式は次のと�
 デバッグの例
 ------------
 
-この節は、GDB に慣れていない人向けです。:example:`get-started/blink` にある簡単なアプリケーションを使い、`Eclipse のデバッグ例（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-eclipse>`_ のデバッグセッションを示します。次の操作を扱います。
+この節は、GDB に慣れていない人向けです。:example:`get-started/blink` にある簡単なアプリケーションを使い、:ref:`Eclipse のデバッグ例 <jtag-debugging-examples-eclipse>` のデバッグセッションを示します。次の操作を扱います。
 
-1. `コード、コールスタック、スレッドを移動する（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-eclipse-01>`_
-2. `ブレークポイントを設定し、解除する（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-eclipse-02>`_
-3. `ターゲットを手動で停止する（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-eclipse-03>`_
-4. `コードをステップ実行する（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-eclipse-04>`_
-5. `メモリを確認し、設定する（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-eclipse-05>`_
-6. `プログラムの変数を監視し、設定する（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-eclipse-06>`_
-7. `条件付きブレークポイントを設定する（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-eclipse-07>`_
+1. :ref:`コード、コールスタック、スレッドを移動する <jtag-debugging-examples-eclipse-01>`
+2. :ref:`ブレークポイントを設定し、解除する <jtag-debugging-examples-eclipse-02>`
+3. :ref:`ターゲットを手動で停止する <jtag-debugging-examples-eclipse-03>`
+4. :ref:`コードをステップ実行する <jtag-debugging-examples-eclipse-04>`
+5. :ref:`メモリを確認し、設定する <jtag-debugging-examples-eclipse-05>`
+6. :ref:`プログラムの変数を監視し、設定する <jtag-debugging-examples-eclipse-06>`
+7. :ref:`条件付きブレークポイントを設定する <jtag-debugging-examples-eclipse-07>`
 
-同じような操作を、`コマンドラインのデバッグ例（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-command-line>`_ から GDB で行う例もあります。
+同じような操作を、:ref:`コマンドラインのデバッグ例 <jtag-debugging-examples-command-line>` から GDB で行う例もあります。
 
 .. note::
 
-    現在、`FreeRTOS オブジェクトのデバッグ（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html#jtag-debugging-examples-command-line-08>`_ は、コマンドラインのデバッグだけで使えます。
+    現在、:ref:`FreeRTOS オブジェクトのデバッグ <jtag-debugging-examples-command-line-08>` は、コマンドラインのデバッグだけで使えます。
 
 
 例へ進む前に、{IDF_TARGET_NAME} ターゲットをセットアップし、:example:`get-started/blink` を書き込んでください。
@@ -327,7 +327,7 @@ OpenOCD の書き込みコマンド ``program_esp_bins`` の形式は次のと�
 .. toctree::
     :maxdepth: 1
 
-    セミホスティング（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/semihosting.html>
+    semihosting
 
 .. _jtag-debugging-tips-and-quirks:
 
@@ -339,7 +339,7 @@ OpenOCD の書き込みコマンド ``program_esp_bins`` の形式は次のと�
 .. toctree::
     :maxdepth: 2
 
-    ヒントと注意点（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/tips-and-quirks.html>
+    tips-and-quirks
 
 関連ドキュメント
 ----------------
@@ -349,14 +349,15 @@ OpenOCD の書き込みコマンド ``program_esp_bins`` の形式は次のと�
 
     :maxdepth: 1
 
-    デバッガーの使い方（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/using-debugger.html>
-    デバッグの例（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html>
-    セミホスティング（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/semihosting.html>
-    ヒントと注意点（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/tips-and-quirks.html>
+    using-debugger
+    debugging-examples
+    semihosting
+    tips-and-quirks
+    configure-ft2232h-jtag
 
-- `デバッガーの使い方（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/using-debugger.html>`_
-- `デバッグの例（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/debugging-examples.html>`_
-- `セミホスティング（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/semihosting.html>`_
-- `ヒントと注意点（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/jtag-debugging/tips-and-quirks.html>`_
-- `トレース（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/tracing/index.html>`_
+- :doc:`デバッガーの使い方 <using-debugger>`
+- :doc:`デバッグの例 <debugging-examples>`
+- :doc:`セミホスティング <semihosting>`
+- :doc:`ヒントと注意点 <tips-and-quirks>`
+- :doc:`トレース <../tracing/index>`
 - `ESP-Prog ボードの紹介 <https://docs.espressif.com/projects/espressif-esp-iot-solution/en/latest/hw-reference/ESP-Prog_guide.html>`__

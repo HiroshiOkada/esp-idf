@@ -228,9 +228,9 @@ F8 でプログラムを再開します。停止のたびに ``i`` の値が増�
 .. _jtag-debugging-examples-command-line:
 
 コマンドライン
-------------
+--------------
 
-ターゲットの準備ができ、:example:`get-started/blink` 例が書き込まれていることを確認してください。:ref:`jtag-debugging-using-debugger-command-line` の手順に従ってデバッガーを設定・起動します。デバッガーが ``app_main()`` のブレークポイントで停止した状態から続けます。:
+ターゲットの準備ができ、:example:`get-started/blink` 例が書き込まれていることを確認してください。:ref:`jtag-debugging-using-debugger-command-line` の手順に従ってデバッガーを設定・起動します。デバッガーが ``app_main()`` のブレークポイントで停止した状態から続けます::
 
     Temporary breakpoint 1, app_main () at /home/user-name/esp/blink/main/./blink.c:43
     43      xTaskCreate(&blink_task, "blink_task", configMINIMAL_STACK_SIZE, NULL, 5, NULL);
@@ -272,7 +272,7 @@ F8 でプログラムを再開します。停止のたびに ``i`` の値が増�
 
 コード一覧の動作は、例えば ``l 30, 40`` で特定の行範囲を表示して確認できます。
 
-``bt`` または ``backtrace`` で、このコードに至る関数呼び出しを確認できます。:
+``bt`` または ``backtrace`` で、このコードに至る関数呼び出しを確認できます::
 
     (gdb) bt
     #0  app_main () at /home/user-name/esp/blink/main/./blink.c:43
@@ -281,14 +281,14 @@ F8 でプログラムを再開します。停止のたびに ``i`` の値が増�
 
 出力の #0 行は、アプリケーション停止前の最後の呼び出し、つまり先に一覧した ``app_main ()`` です。``app_main ()`` は ``cpu_start.c`` 339 行の ``main_task`` から呼ばれました。
 
-``cpu_start.c`` の ``main_task`` のコンテキストへは ``frame N``（N = 1、``main_task`` は #1 に表示）を入力します。:
+``cpu_start.c`` の ``main_task`` のコンテキストへは ``frame N`` （N = 1、``main_task`` は #1 に表示）を入力します::
 
     (gdb) frame 1
     #1  0x400d057e in main_task (args=0x0) at /home/user-name/esp/esp-idf/components/{IDF_TARGET_PATH_NAME}/./cpu_start.c:339
     339     app_main();
     (gdb)
 
-``l`` を入力すると ``app_main()`` を呼んだコード（339 行）が表示されます。:
+``l`` を入力すると ``app_main()`` を呼んだコード（339 行）が表示されます::
 
     (gdb) l
     334         ;
@@ -302,7 +302,7 @@ F8 でプログラムを再開します。停止のたびに ``i`` の値が増�
     342
     (gdb)
 
-前の行も一覧すれば、探していた ``main_task`` 関数が見えます。:
+前の行も一覧すれば、探していた ``main_task`` 関数が見えます::
 
     (gdb) l 326, 341
     326 static void main_task(void* args)
@@ -323,7 +323,7 @@ F8 でプログラムを再開します。停止のたびに ``i`` の値が増�
     341 }
     (gdb)
 
-ほかのコードを見るには ``i threads`` を入力し、ターゲット上のスレッド一覧を表示します。:
+ほかのコードを見るには ``i threads`` を入力し、ターゲット上のスレッド一覧を表示します::
 
     (gdb) i threads
       Id   Target Id         Frame
@@ -345,14 +345,14 @@ F8 でプログラムを再開します。停止のたびに ``i`` の値が増�
 
 スレッド一覧には各スレッドの直近の関数呼び出しと、利用可能なら C ソースファイル名が表示されます。
 
-``thread N``（``N`` はスレッド ID）で特定スレッドへ移動できます。動作確認のためスレッド 5 へ移動します。:
+``thread N`` （``N`` はスレッド ID）で特定スレッドへ移動できます。動作確認のためスレッド 5 へ移動します::
 
     (gdb) thread 5
     [Switching to thread 5 (Thread 1073410208)]
     #0  0x4000bfea in ?? ()
     (gdb)
 
-続けてバックトレースを確認します。:
+続けてバックトレースを確認します::
 
     (gdb) bt
     #0  0x4000bfea in ?? ()
@@ -378,14 +378,14 @@ F8 でプログラムを再開します。停止のたびに ``i`` の値が増�
 
 デバッグでは、重要なコード行でアプリケーションを止め、変数、メモリ、レジスタ／ペリフェラルの状態を調べたいことがあります。そのためにブレークポイントを使います。特定の行へ素早く到達して停止する便利な方法です。
 
-LED の状態が変わるタイミングで 2 つのブレークポイントを設定します。上の一覧では 33 行と 36 行です。``break M``（M は行番号）で設定できます。:
+LED の状態が変わるタイミングで 2 つのブレークポイントを設定します。上の一覧では 33 行と 36 行です。``break M`` （M は行番号）で設定できます::
 
     (gdb) break 33
     Breakpoint 2 at 0x400db6f6: file /home/user-name/esp/blink/main/./blink.c, line 33.
     (gdb) break 36
     Breakpoint 3 at 0x400db704: file /home/user-name/esp/blink/main/./blink.c, line 36.
 
-``c`` を入力するとプロセッサが動き、ブレークポイントで停止します。もう一度 ``c`` で再開し、2 つ目で停止する、を繰り返します。:
+``c`` を入力するとプロセッサが動き、ブレークポイントで停止します。もう一度 ``c`` で再開し、2 つ目で停止する、を繰り返します::
 
     (gdb) c
     Continuing.
@@ -404,7 +404,7 @@ LED の状態が変わるタイミングで 2 つのブレークポイントを�
 
 ``c`` で再開したときだけ LED の状態変化も確認できます。
 
-設定済みブレークポイントの数と位置は ``info break`` で確認します。:
+設定済みブレークポイントの数と位置は ``info break`` で確認します::
 
     (gdb) info break
     Num     Type           Disp Enb Address    What
@@ -416,7 +416,7 @@ LED の状態が変わるタイミングで 2 つのブレークポイントを�
 
 ブレークポイント番号（``Num``）は ``2`` から始まることに注意してください。デバッガー起動時の ``thb app_main`` で ``app_main()`` に最初のブレークポイントが設定されていたためです。一時ブレークポイントだったため自動削除され、一覧には残りません。
 
-ブレークポイント削除は ``delete N``（短縮 ``d N``）、``N`` は番号です。:
+ブレークポイント削除は ``delete N`` （短縮 ``d N``）、``N`` は番号です::
 
     (gdb) delete 1
     No breakpoint number 1.
@@ -433,7 +433,7 @@ Read more about breakpoints under :ref:`jtag-debugging-tip-breakpoints` and :ref
 
 ブレークポイントなしでイベント待ちや無限ループに入った場合、Ctrl+C で手動中断しデバッグモードに戻れます。
 
-確認するにはブレークポイントをすべて削除し ``c`` で再開、その後 Ctrl+C を入力します。任意の位置で停止し LED も止まり、デバッガーは次を出力します。:
+確認するにはブレークポイントをすべて削除し ``c`` で再開、その後 Ctrl+C を入力します。任意の位置で停止し LED も止まり、デバッガーは次を出力します::
 
     (gdb) c
     Continuing.
@@ -454,9 +454,9 @@ Read more about breakpoints under :ref:`jtag-debugging-tip-breakpoints` and :ref
 コードのステップ実行
 ^^^^^^^^^^^^^^^^^^^^^
 
-``step`` と ``next``（短縮 ``s``、``n``）でもステップ実行できます。``step`` はサブルーチンの中に入り、``next`` は 1 行として呼び出しを飛ばします。
+``step`` と ``next`` （短縮 ``s``、``n``）でもステップ実行できます。``step`` はサブルーチンの中に入り、``next`` は 1 行として呼び出しを飛ばします。
 
-前節の ``break`` と ``delete`` を使い、``blink.c`` の ``36`` 行にブレークポイントが 1 つだけあることを確認してください。:
+前節の ``break`` と ``delete`` を使い、``blink.c`` の ``36`` 行にブレークポイントが 1 つだけあることを確認してください::
 
     (gdb) info break
     Num     Type           Disp Enb Address    What
@@ -464,7 +464,7 @@ Read more about breakpoints under :ref:`jtag-debugging-tip-breakpoints` and :ref
         breakpoint already hit 1 time
     (gdb)
 
-``c`` でプログラムを再開し、停止させます。:
+``c`` でプログラムを再開し、停止させます::
 
     (gdb) c
     Continuing.
@@ -474,7 +474,7 @@ Read more about breakpoints under :ref:`jtag-debugging-tip-breakpoints` and :ref
     36          gpio_set_level(BLINK_GPIO, 1);
     (gdb)
 
-``n`` を数回入力し、1 行ずつ進む様子を確認します。:
+``n`` を数回入力し、1 行ずつ進む様子を確認します::
 
     (gdb) n
     Target halted. PRO_CPU: PC=0x400DB756 (active)    APP_CPU: PC=0x400D1128
@@ -490,7 +490,7 @@ Read more about breakpoints under :ref:`jtag-debugging-tip-breakpoints` and :ref
     33          gpio_set_level(BLINK_GPIO, 0);
     (gdb)
 
-代わりに ``s`` を入力すると、サブルーチン呼び出しの中に入ります。:
+代わりに ``s`` を入力すると、サブルーチン呼び出しの中に入ります::
 
     (gdb) s
     Target halted. PRO_CPU: PC=0x400DB748 (active)    APP_CPU: PC=0x400D1128
@@ -513,11 +513,11 @@ See :ref:`jtag-debugging-tip-why-next-works-as-step` for potential limitation of
 
 メモリ内容の表示は ``x`` コマンドです。パラメーターで形式と表示個数を変えられます。詳細は ``help x`` を実行してください。書き込みは ``set`` です。
 
-``GPIO_OUT_REG``（``0x3FF44004``）の読み書きで ``x`` と ``set`` の動作を示します。
+``GPIO_OUT_REG`` （``0x3FF44004``）の読み書きで ``x`` と ``set`` の動作を示します。
 
 詳細は *{IDF_TARGET_NAME} Technical Reference Manual* > *IO MUX and GPIO Matrix (GPIO, IO_MUX)* [`PDF <{IDF_TARGET_TRM_EN_URL}#iomuxgpio>`__] を参照してください。
 
-同じ ``blink.c`` で ``gpio_set_level`` 直後に 2 つのブレークポイントを設定します。``c`` を 2 回入力してブレークポイントへ進み、``x /1wx 0x3FF44004`` で ``GPIO_OUT_REG`` を表示します。:
+同じ ``blink.c`` で ``gpio_set_level`` 直後に 2 つのブレークポイントを設定します。``c`` を 2 回入力してブレークポイントへ進み、``x /1wx 0x3FF44004`` で ``GPIO_OUT_REG`` を表示します::
 
     (gdb) c
     Continuing.
@@ -539,13 +539,13 @@ See :ref:`jtag-debugging-tip-why-next-works-as-step` for potential limitation of
     0x3ff44004: 0x00000010
     (gdb)
 
-GPIO4 に接続した LED を点滅している場合、LED の状態が変わるたびに 4 ビット目が反転するのが見えるはずです。:
+GPIO4 に接続した LED を点滅している場合、LED の状態が変わるたびに 4 ビット目が反転するのが見えるはずです::
 
     0x3ff44004: 0x00000000
     ...
     0x3ff44004: 0x00000010
 
-LED が消灯（``0x3ff44004: 0x00000000`` 表示）のとき、``set`` で同じ位置に ``0x00000010`` を書き込みビットを立ててみます。:
+LED が消灯（``0x3ff44004: 0x00000000`` 表示）のとき、``set`` で同じ位置に ``0x00000010`` を書き込みビットを立ててみます::
 
     (gdb) x /1wx 0x3FF44004
     0x3ff44004: 0x00000000
@@ -563,13 +563,13 @@ LED が消灯（``0x3ff44004: 0x00000000`` 表示）のとき、``set`` で同�
 
 新しいコードで混乱しないようデバッガーを終了し、ESP へビルド・書き込みしてデバッガーを再起動します。OpenOCD の再起動は不要です。
 
-アプリケーションが停止したら ``watch i`` を入力します。:
+アプリケーションが停止したら ``watch i`` を入力します::
 
     (gdb) watch i
     Hardware watchpoint 2: i
     (gdb)
 
-``i`` が変更される各所にウォッチポイントが入ります。``continue``（``c``）で再開し、停止するのを観察します。:
+``i`` が変更される各所にウォッチポイントが入ります。``continue`` （``c``）で再開し、停止するのを観察します::
 
     (gdb) c
     Continuing.
@@ -582,13 +582,13 @@ LED が消灯（``0x3ff44004: 0x00000000`` 表示）のとき、``set`` で同�
     33          i++;
     (gdb)
 
-あと数回再開して ``i`` を増やします。``print i``（``p i``）で現在値を確認できます。:
+あと数回再開して ``i`` を増やします。``print i`` （``p i``）で現在値を確認できます::
 
     (gdb) p i
     $1 = 3
     (gdb)
 
-``i`` を変更するには次の ``set`` を使います（変更確認は ``p i``）。:
+``i`` を変更するには次の ``set`` を使います（変更確認は ``p i``）::
 
     (gdb) set var i = 0
     (gdb) p i
@@ -603,7 +603,7 @@ LED が消灯（``0x3ff44004: 0x00000000`` 表示）のとき、``set`` で同�
 条件付きブレークポイントの設定
 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-条件を満たしたときだけ停止するブレークポイントを設定できます。既存ブレークポイントを削除して次を試します。:
+条件を満たしたときだけ停止するブレークポイントを設定できます。既存ブレークポイントを削除して次を試します::
 
     (gdb) break blink.c:34 if (i == 2)
     Breakpoint 3 at 0x400db753: file /home/user-name/esp/blink/main/./blink.c, line 34.
@@ -611,7 +611,7 @@ LED が消灯（``0x3ff44004: 0x00000000`` 表示）のとき、``set`` で同�
 
 上のコマンドは ``blink.c`` の ``34`` 行で ``i == 2`` のとき停止する条件付きブレークポイントを設定します。
 
-``i`` が ``2`` 未満の状態で再開すると、``i == 2`` になるまで点滅し、最後に停止します。:
+``i`` が ``2`` 未満の状態で再開すると、``i == 2`` になるまで点滅し、最後に停止します::
 
     (gdb) set var i = 0
     (gdb) c
@@ -629,11 +629,11 @@ LED が消灯（``0x3ff44004: 0x00000000`` 表示）のとき、``set`` で同�
 .. _jtag-debugging-examples-command-line-08:
 
 FreeRTOS オブジェクトのデバッグ
-^^^^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
 
 FreeRTOS タスク間の相互作用をデバッグするときに役立つ内容です。
 
-FreeRTOS タスクの相互作用を調べるには GDB の ``freertos`` コマンドを使えます。``freertos`` は GDB 標準ではなく、`freertos-gdb <https://pypi.org/project/freertos-gdb>`_ Python 拡張由来です。次のようにサブコマンドがあります。:
+FreeRTOS タスクの相互作用を調べるには GDB の ``freertos`` コマンドを使えます。``freertos`` は GDB 標準ではなく、`freertos-gdb <https://pypi.org/project/freertos-gdb>`_ Python 拡張由来です。次のようにサブコマンドがあります::
 
     (gdb) freertos
     "freertos" must be followed by the name of a subcommand.
@@ -658,7 +658,7 @@ FreeRTOS タスクの相互作用を調べるには GDB の ``freertos`` コマ�
 コマンドのヘルプ
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
-ここまでのコマンドは入門向けの基本です。ほかのコマンドはヘルプで確認してください。特定コマンドの構文と機能は ``(gdb)`` で ``help`` とコマンド名を入力します。:
+ここまでのコマンドは入門向けの基本です。ほかのコマンドはヘルプで確認してください。特定コマンドの構文と機能は ``(gdb)`` で ``help`` とコマンド名を入力します::
 
     (gdb) help next
     Step program, proceeding through subroutine calls.
@@ -672,9 +672,9 @@ FreeRTOS タスクの相互作用を調べるには GDB の ``freertos`` コマ�
 
 
 デバッグセッションの終了
-^^^^^^^^^^^^^^^^^^^^^^^
+^^^^^^^^^^^^^^^^^^^^^^^^
 
-デバッガーを終了するには ``q`` を入力します。:
+デバッガーを終了するには ``q`` を入力します::
 
     (gdb) q
     A debugging session is active.

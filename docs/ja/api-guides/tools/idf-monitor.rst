@@ -480,6 +480,7 @@ stdin が TTY でない場合、``idf.py monitor`` へのパイプも動作し�
 
 
 .. _configuration-file:
+.. _Configuration File:
 
 設定ファイル
 ============
@@ -526,7 +527,7 @@ eFuse トークンデコード用に、ファームウェアログから次の�
 
 .. important::
 
-    トークンペイロードは機密データとして扱ってください（特に ``EFSW`` / ``EFSRW``）。ステージング中で未焼成・未読保護のとき、平文で鍵値が露出することがあります。トークン形式と生成 API は :doc:`eFuse Manager <../../api-reference/system/efuse>` を参照してください。
+    トークンペイロードは機密データとして扱ってください（特に ``EFSW`` / ``EFSRW``）。ステージング中で未焼成・未読保護のとき、平文で鍵値が露出することがあります。トークン形式と生成 API は `eFuse マネージャー（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/system/efuse.html>`_ を参照してください。
 
 
 IDF モニターの既知の問題

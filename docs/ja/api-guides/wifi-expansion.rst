@@ -30,7 +30,7 @@ Wi-Fi 拡張の動作原理は、Wi-Fi 対応の別の ESP32 シリーズター�
 
   {IDF_TARGET_NAME} で Wi-Fi 拡張機能を試すには、次のことができます。
 
-  - 組み込みの MQTT over TLS サンプル ``examples/protocols/mqtt``（または MQTT 5.0 版 ``examples/protocols/mqtt5``）から始め、プロジェクト設定メニューで Wi-Fi 接続を選択する。
+  - 組み込みの MQTT over TLS サンプル ``examples/protocols/mqtt`` （または MQTT 5.0 版 ``examples/protocols/mqtt5``）から始め、プロジェクト設定メニューで Wi-Fi 接続を選択する。
 
 .. only:: SOC_WIRELESS_HOST_SUPPORTED
 

@@ -4,7 +4,7 @@ API ガイド
 
 :link_to_translation:`en:[English]`
 
-ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エラー処理、標準入出力、メモリ、コアダンプ、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、低消費電力、パフォーマンス、Wi-Fi、lwIP、USB コンソールを日本語にしています。ここにないガイドは英語版を参照してください。
+ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エラー処理、標準入出力、メモリ、コアダンプ、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、lwIP、USB コンソールを日本語にしています。ここにないガイドは英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
@@ -29,10 +29,23 @@ ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エ�
    外部 RAM <external-ram>
    フラッシュと PSRAM の設定 <flash_psram_config>
    JTAG デバッグ <jtag-debugging/index>
+   プロジェクト構成 <kconfig/index>
+   トレーシング <tracing/index>
+   コード品質 <code-quality/index>
+   再現可能なビルド <reproducible-builds>
+   ホストアプリ <host-apps>
    低消費電力モード <low-power-mode/index>
    パフォーマンス <performance/index>
    ツール <tools/index>
    Wi-Fi ドライバー <wifi-driver/index>
+   Wi-Fi セキュリティ <wifi-security>
+   Wi-Fi の拡張 <wifi-expansion>
+   共存 <coexist>
+   PHY <phy>
+   RF キャリブレーション <RF_calibration>
+   Wireshark <wireshark-user-guide>
+   DFU <dfu>
+   消費電流の測定 <current-consumption-measurement-modules>
    lwIP <lwip>
    USB OTG コンソール <usb-otg-console>
    USB Serial/JTAG コンソール <usb-serial-jtag-console>

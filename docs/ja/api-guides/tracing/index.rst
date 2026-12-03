@@ -17,7 +17,7 @@ ESP-IDF はプログラムの動作分析とデバッグのためのトレーシ
 
   .. list::
 
-      - JTAG または UART 経由の :doc:`apptrace トランスポート <transports>`（``app_trace`` コンポーネント）
+      - JTAG または UART 経由の :doc:`apptrace トランスポート <transports>` （``app_trace`` コンポーネント）
       :SOC_USB_SERIAL_JTAG_SUPPORTED: - USB Serial JTAG トランスポート
 
 パスの選び方

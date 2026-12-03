@@ -1,7 +1,7 @@
 .. _configuration-overview:
 
 プロジェクト構成
-==============
+================
 
 :link_to_translation:`en:[English]`
 
@@ -9,7 +9,7 @@
 
 ESP-IDF プロジェクトでは、プロジェクト、ビルドシステム、ESP-IDF フレームワーク本体、外部コンポーネントの設定方法を統一しています。この設定ツールは Kconfig と呼ばれます。
 
-Kconfig ツールは、同名の設定ファイルの分散構造（``Kconfig`` と ``Kconfig.projbuild``。これら 2 つの違いについては :ref:`kconfig-files` を参照）を使用します。これらのファイルには、設定オプションの**定義**（名前、型など）が含まれ、**既定値**を含む場合もあります。各プロジェクトは独自の ``Kconfig`` または ``Kconfig.projbuild`` ファイルを持てます。``Kconfig`` および ``Kconfig.projbuild`` ファイルの探索は設定ツールが自動で行います。コンポーネント向けに設定ファイルを記述する方法の詳細は :ref:`component-configuration-guide` を参照してください。
+Kconfig ツールは、同名の設定ファイルの分散構造（``Kconfig`` と ``Kconfig.projbuild``。これら 2 つの違いについては :ref:`kconfig-files` を参照）を使用します。これらのファイルには、設定オプションの**定義** （名前、型など）が含まれ、**既定値** を含む場合もあります。各プロジェクトは独自の ``Kconfig`` または ``Kconfig.projbuild`` ファイルを持てます。``Kconfig`` および ``Kconfig.projbuild`` ファイルの探索は設定ツールが自動で行います。コンポーネント向けに設定ファイルを記述する方法の詳細は :ref:`component-configuration-guide` を参照してください。
 
 設定オプションに**現在割り当てられている値**は、プロジェクトのルートフォルダにある 1 つの :ref:`sdkconfig ファイル <sdkconfig-file>` に保存されます。このファイルは特定のプロジェクト専用であり、ユーザーがいずれかの設定オプションの値を変更するたびに更新されます。設定を編集するには、:ref:`menuconfig ツール <project-configuration-menu>` を使います。設定オプションの値は ``sdkconfig.h`` および ``sdkconfig.cmake`` ファイルを経由して CMake スクリプトと C コードにも伝播されます。
 

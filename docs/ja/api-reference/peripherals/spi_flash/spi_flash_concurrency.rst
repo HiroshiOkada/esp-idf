@@ -30,7 +30,7 @@ SPI0/1 バス上で起こりうる活動は次の 3 種類です。
 
         - mmap 系関数: :cpp:func:`spi_flash_mmap`、:cpp:func:`spi_flash_mmap_pages`、:cpp:func:`esp_mmu_map`、:cpp:func:`bootloader_mmap`、:cpp:func:`esp_partition_mmap`
         - :cpp:func:`spi_flash_mmap` に依存する関数: :cpp:func:`esp_partition_find`、:cpp:func:`esp_partition_register_external`
-        - 暗号化フラッシュ読み書き API :cpp:func:`esp_flash_read_encrypted` および :cpp:func:`esp_flash_write_encrypted`（esp32 上、またはデータ検証用）
+        - 暗号化フラッシュ読み書き API :cpp:func:`esp_flash_read_encrypted` および :cpp:func:`esp_flash_write_encrypted` （esp32 上、またはデータ検証用）
 
 .. only:: esp32
 

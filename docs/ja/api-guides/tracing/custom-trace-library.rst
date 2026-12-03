@@ -12,7 +12,7 @@
 - ``ESP_TRACE_REGISTER_ENCODER()`` で登録する **エンコーダアダプター**。トレースデータをレコーダーのプロトコルに整形します。
 - レコーダーが必要とする FreeRTOS トレースフックを定義する ``esp_trace_freertos_impl.h`` ヘッダー。
 
-エンコーダはホストリンクから独立しています。登録済みの任意の :doc:`トランスポート <transports>`（JTAG／UART 経由の apptrace、USB Serial JTAG、カスタムトランスポートなど）を使えます。
+エンコーダはホストリンクから独立しています。登録済みの任意の :doc:`トランスポート <transports>` （JTAG／UART 経由の apptrace、USB Serial JTAG、カスタムトランスポートなど）を使えます。
 
 エンコーダポート
 ----------------

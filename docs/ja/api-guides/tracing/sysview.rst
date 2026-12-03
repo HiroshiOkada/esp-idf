@@ -5,7 +5,7 @@ SEGGER SystemView によるシステム動作分析
 
 :link_to_translation:`en:[English]`
 
-SEGGER SystemView はリアルタイム記録・可視化ツールで、アプリケーションの実行時動作（タスクスケジューリング、ISR、システムイベント）を分析できます。:doc:`esp_trace <index>` モデルでは、SystemView は **エンコーダ** として提供されます。FreeRTOS とアプリケーションイベントを SystemView プロトコルに整形し、データは :doc:`トランスポート <transports>`（通常は JTAG 経由の apptrace、リアルタイム表示には UART）でホストへ運ばれます。
+SEGGER SystemView はリアルタイム記録・可視化ツールで、アプリケーションの実行時動作（タスクスケジューリング、ISR、システムイベント）を分析できます。:doc:`esp_trace <index>` モデルでは、SystemView は **エンコーダ** として提供されます。FreeRTOS とアプリケーションイベントを SystemView プロトコルに整形し、データは :doc:`トランスポート <transports>` （通常は JTAG 経由の apptrace、リアルタイム表示には UART）でホストへ運ばれます。
 
 公式ツールは `SystemView <https://www.segger.com/products/development-tools/systemview/>`_ を参照してください。
 
@@ -134,7 +134,7 @@ start コマンドの構文:
         可視化に問題がある場合（データが表示されない、ズームの挙動がおかしいなど）、現在のシグナル階層を削除して必要なファイルまたはポートをダブルクリックしてみてください。Eclipse が新しいシグナル階層の作成を求めます。
 
 アプリケーション例
-----------------
+------------------
 
 - :example:`system/tracing/sysview_tracing` は SEGGER SystemView で FreeRTOS タスクとシステムイベントをトレースする方法を示します。
 - :example:`system/tracing/sysview_tracing_heap_log` は SystemView イベントと併せたヒープ割り当てトレーシングを示します。

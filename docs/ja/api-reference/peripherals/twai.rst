@@ -105,7 +105,7 @@ TWAI メッセージには複数種類があり、ヘッダで指定されます
 
 メモリコピーによるオーバーヘッドを減らすため、TWAI ドライバはポインタでメッセージを渡します。非同期動作のため、:cpp:type:`twai_frame_t` と :cpp:member:`twai_frame_t::buffer` が指すメモリは送信が実際に完了するまで有効である必要があります。送信完了の確認方法は次のとおりです。
 
-- :cpp:func:`twai_node_transmit_wait_all_done`ですべての送信完了を待つ。
+- :cpp:func:`twai_node_transmit_wait_all_done` ですべての送信完了を待つ。
 - :cpp:member:`twai_event_callbacks_t::on_tx_done` コールバックを登録し、完了通知を受ける。
 
 典型的なデータフレーム送信のコード例です。

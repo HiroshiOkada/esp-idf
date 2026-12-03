@@ -35,6 +35,10 @@ FreeRTOS、ヒープ、ログ、スリープ、電力管理、タイマ、ウォ
    共有スタック <esp_function_with_shared_stack>
    アプリケーションイメージ <app_image_format>
    ブートローダーイメージ <bootloader_image_format>
+   アプリケーショントレース <app_trace>
+   ESP トレース <esp_trace>
+   パフォーマンスモニタ <perfmon>
+   内部 API <internal-unstable>
    OTA <ota>
    HTTPS OTA <esp_https_ota>
    その他のシステム API <misc_system_api>

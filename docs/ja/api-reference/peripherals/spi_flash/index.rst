@@ -111,7 +111,7 @@ SPI フラッシュアクセス API
 - :cpp:func:`esp_flash_erase_chip` はフラッシュ全体を消去します
 - :cpp:func:`esp_flash_get_chip_size` は menuconfig で設定されたバイト単位のフラッシュチップサイズを返します
 
-一般的に、「メイン」SPI フラッシュチップに対して生の SPI フラッシュ関数を使うのは避け、:ref:`partition-specific functions <flash-partition-apis>` を優先してください。
+一般的に、「メイン」SPI フラッシュチップに対して生の SPI フラッシュ関数を使うのは避け、`パーティション API（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/partition.html#flash-partition-apis>`_ を優先してください。
 
 SPI フラッシュサイズ
 --------------------
@@ -195,7 +195,7 @@ SPI フラッシュの内容を暗号化し、ハードウェアが透過的に�
                 :SOC_SPIRAM_XIP_SUPPORTED: - :ref:`xip_from_psram`
                 :SOC_SPI_MEM_SUPPORT_AUTO_SUSPEND: - :ref:`auto-suspend`
 
-        このフラグは SPI フラッシュドライバー内のロックで実装されています。:cpp:func:`spi_flash_mmap`（または mmap 系 API）がこのフラグ付きで呼ばれるとロックが取得され、対応する unmap まで解放されません。内部に参照カウンタがあり、フラッシュへの並行マッピングを許可します。フラグ付きの最後のフラッシュマッピングが取り消され（カウンタが 0）、初めてフラッシュ消去／書き込み API の実行が開始できます。
+        このフラグは SPI フラッシュドライバー内のロックで実装されています。:cpp:func:`spi_flash_mmap` （または mmap 系 API）がこのフラグ付きで呼ばれるとロックが取得され、対応する unmap まで解放されません。内部に参照カウンタがあり、フラッシュへの並行マッピングを許可します。フラグ付きの最後のフラッシュマッピングが取り消され（カウンタが 0）、初めてフラッシュ消去／書き込み API の実行が開始できます。
 
 SPI フラッシュ実装
 ------------------
@@ -213,7 +213,7 @@ SPI フラッシュ実装
 ホストドライバー
 ^^^^^^^^^^^^^^^^
 
-ホストドライバーは ``spi_flash_types.h``（``esp_hal_mspi/include/hal`` フォルダ内）で定義されたインターフェース（``spi_flash_host_driver_t``）に依存します。このインターフェースはチップと通信するための共通関数を提供します。
+ホストドライバーは ``spi_flash_types.h`` （``esp_hal_mspi/include/hal`` フォルダ内）で定義されたインターフェース（``spi_flash_host_driver_t``）に依存します。このインターフェースはチップと通信するための共通関数を提供します。
 
 SPI HAL の他のファイルでは、これらの関数の一部が既存の {IDF_TARGET_NAME} memory-spi 機能で実装されています。ただし {IDF_TARGET_NAME} の速度制限のため、HAL レイヤーは一部の読み取りコマンドの高速実装を提供できず（サポートが打ち切られました）。ファイル（``memspi_host_driver.h`` と ``.c``）は HAL で提供される ``common_command`` 関数でこれらのコマンドの高速版を実装し、上位層が使う ``spi_flash_host_driver_t`` としてラップします。
 
@@ -349,7 +349,7 @@ CPU A（PRO または APP）で SPI フラッシュ API が呼ばれると、``e
     ``CONFIG_SPI_FLASH_PLACE_FUNCTIONS_IN_IRAM`` が無効なときのリソース消費:
 
     .. list-table:: Resource Consumption
-       :widths: 20 10 10 10 10 10 10 10 10 10 10
+       :widths: 20 10 10 10 10 10 10 10 10 10
        :header-rows: 1
 
        * - Component Layer

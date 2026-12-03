@@ -1,6 +1,6 @@
-**********************************
+**************************************
 IDF アプリケーションでの Clangd の利用
-**********************************
+**************************************
 
 :link_to_translation:`en:[English]`
 
@@ -58,7 +58,7 @@ Clangd はコンパイルデータベース ``compile_commands.json`` からプ�
 
 
 コンパイラオプションのフィルタ
-----------------------------
+------------------------------
 
 Clangd の内部コンパイラフロントエンドは、コンパイルデータベース各エントリの ``command`` フィールドのオプションで起動されます。ビルドシステムが clangd が認識しないオプションを使う場合があります。``CompileFlags: Add[]`` と ``CompileFlags: Remove[]`` でそのようなオプションをフィルタできます。
 
@@ -114,9 +114,9 @@ clangd はコマンドライン引数、環境変数、設定ファイルで構�
 
 Clangd は開くすべてのファイルにグローバル（ユーザー）設定を適用します。ユーザー設定は次のとおりです。
 
-- ``~/.config/clangd/config.yaml``（Linux）
-- ``C:\Users\user\AppData\Local\clangd\config.yaml``（Windows）
-- ``~/Library/Preferences/clangd/config.yaml``（macOS）
+- ``~/.config/clangd/config.yaml`` （Linux）
+- ``C:\Users\user\AppData\Local\clangd\config.yaml`` （Windows）
+- ``~/Library/Preferences/clangd/config.yaml`` （macOS）
 
 共通設定をユーザー設定に置き、Fragments と Conditions でパスにマッチする設定を指定できます（詳細は `If <https://clangd.llvm.org/config.html#if>`__）。
 

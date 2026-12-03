@@ -45,7 +45,7 @@ ESP-IDF プロジェクト用 SBOM ファイルの生成
 
 既定では SBOM はビルドディレクトリに作成され、プロジェクト名と選択形式の拡張子で命名されます（既定の SPDX 2.2 タグ/値形式では ``.spdx``）。例えば ``hello_world`` サンプルでは既定で ``build/hello_world.spdx`` に配置されます。
 
-出力形式は ``--format`` で選択します。``spdx-tag-value``（SPDX 2.2 タグ/値、既定）、``spdx-json``（SPDX 2.2 JSON）、``spdx-json-ld``（SPDX 3.0 JSON-LD）、``cyclonedx-json``（CycloneDX 1.6 JSON）を受け付けます。出力場所は ``--file`` で変更できます（旧名 ``--spdx-file`` も引き続き使用可能）。その他のオプションは ``idf.py sbom-create --help`` を参照してください。
+出力形式は ``--format`` で選択します。``spdx-tag-value`` （SPDX 2.2 タグ/値、既定）、``spdx-json`` （SPDX 2.2 JSON）、``spdx-json-ld`` （SPDX 3.0 JSON-LD）、``cyclonedx-json`` （CycloneDX 1.6 JSON）を受け付けます。出力場所は ``--file`` で変更できます（旧名 ``--spdx-file`` も引き続き使用可能）。その他のオプションは ``idf.py sbom-create --help`` を参照してください。
 
 ``idf.py sbom-create`` はプロジェクトの既定 SBOM を生成します。生成方法や内容をより細かく制御する場合は `esp-idf-sbom`_ ツールのドキュメントを参照してください。SBOM 内のコンポーネントレイアウトやコンポーネント記述用マニフェストファイルについても同ドキュメントに詳述があります。
 
