@@ -19,6 +19,7 @@
       ESP-WIFI-MESH <esp-wifi-mesh>
       SmartConfig <esp_smartconfig>
       DPP <esp_dpp>
+      Wi-Fi Aware（NAN） <esp_nan>
 
    Wi-Fi API のコード例は、ESP-IDF の :example:`wifi` ディレクトリにあります。
 
@@ -34,11 +35,10 @@ ESP-NETIF
    ESP-NETIF ドライバー <esp_netif_driver>
    ESP-NETIF プログラミング <esp_netif_programming>
 
-アプリケーション層プロトコルは :doc:`../protocols/index` です。ESP32-S3 には内蔵 Ethernet MAC がないため、Ethernet のページは SPI Ethernet モジュール向けです。Thread は英語版です。
+アプリケーション層プロトコルは :doc:`../protocols/index` です。ESP32-S3 には内蔵 Ethernet MAC がないため、Ethernet のページは SPI Ethernet モジュール向けです。
 
 .. toctree::
    :maxdepth: 1
 
    Ethernet <esp_eth>
-
-- `Thread（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/network/esp_openthread.html>`_
+   Thread <esp_openthread>

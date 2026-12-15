@@ -3,7 +3,7 @@
 
 :link_to_translation:`en:[English]`
 
-この文書では、デバイスを :doc:`Wi-Fi <../network/esp_wifi>` または `Thread（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/network/esp_openthread.html>`__ のネットワークへ接続する方法を説明します。
+この文書では、デバイスを :doc:`Wi-Fi <../network/esp_wifi>` または :doc:`Thread <../network/esp_openthread>` のネットワークへ接続する方法を説明します。
 
 .. toctree::
     :maxdepth: 1
