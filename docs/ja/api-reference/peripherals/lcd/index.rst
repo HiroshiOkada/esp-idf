@@ -31,8 +31,8 @@ LCD によっては、この 2 つのプレーンが 1 つにまとまってい�
     i2c_lcd
     i80_lcd
     rgb_lcd
-    MIPI DSI LCD（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/lcd/dsi_lcd.html>
-    パラレル LCD（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/lcd/parl_lcd.html>
+    MIPI DSI LCD <dsi_lcd>
+    パラレル LCD <parl_lcd>
 
 .. note::
 

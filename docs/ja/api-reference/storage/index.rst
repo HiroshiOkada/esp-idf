@@ -37,6 +37,9 @@
     ブロックデバイス <blockdev>
     仮想ファイルシステム <vfs>
     ストレージセキュリティ <storage-security>
+    量産ユーティリティ <mass_mfg>
+    NVS パーティション生成 <nvs_partition_gen>
+    NVS パーティション解析 <nvs_partition_parse>
 
 例
 --
