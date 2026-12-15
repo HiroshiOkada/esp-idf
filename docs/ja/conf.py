@@ -212,6 +212,10 @@ def _add_partial_target_tags(app: Any) -> None:
             'SOC_FLASH_ENCRYPTION_XTS_AES',
             'SOC_SUPPORTS_SECURE_DL_MODE',
             'SOC_HMAC_SUPPORTED',
+            'SOC_DIG_SIGN_SUPPORTED',
+            'SOC_EFUSE_KEY_PURPOSE_FIELD',
+            'SOC_SUPPORT_SECURE_BOOT_REVOKE_KEY',
+            'SOC_EFUSE_BLOCK9_KEY_PURPOSE_QUIRK',
         ):
             app.tags.add(tag)
         # Normally filled from soc_caps.h by the docs build. ESP32-S3 has two cores.
