@@ -30,6 +30,7 @@ FreeRTOS、ヒープ、ログ、スリープ、電力管理、タイマ、ウォ
    ULP FSM <ulp-fsm>
    ULP RISC-V <ulp-risc-v>
    ULP マクロ <ulp_macros>
+   ULP 命令セット <ulp_instruction_set>
    FreeRTOS 追加 API <freertos_additions>
    プロセッサ間呼び出し <ipc>
    共有スタック <esp_function_with_shared_stack>

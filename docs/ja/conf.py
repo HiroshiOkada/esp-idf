@@ -211,6 +211,7 @@ def _add_partial_target_tags(app: Any) -> None:
             'SOC_SPI_MEM_SUPPORT_CACHE_32BIT_ADDR_MAP',
             'SOC_FLASH_ENCRYPTION_XTS_AES',
             'SOC_SUPPORTS_SECURE_DL_MODE',
+            'SOC_HMAC_SUPPORTED',
         ):
             app.tags.add(tag)
         # Normally filled from soc_caps.h by the docs build. ESP32-S3 has two cores.
