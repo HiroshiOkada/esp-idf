@@ -4,7 +4,7 @@
 
 :link_to_translation:`en:[English]`
 
-FreeRTOS、ヒープ、ログ、スリープ、電力管理、タイマ、ウォッチドッグ、割り込み、乱数、時刻、ULP、OTA、チップ情報、コンソール、POSIX スレッド、イベントループのように、アプリケーションからよく呼ぶシステム API を日本語にしています。それ以外のシステム API は英語版を参照してください。
+FreeRTOS、ヒープ、ログ、スリープ、電力管理、タイマ、ウォッチドッグ、割り込み、乱数、時刻、ULP、eFuse、OTA、チップ情報、コンソール、POSIX スレッド、イベントループのように、アプリケーションからよく呼ぶシステム API を日本語にしています。それ以外のシステム API は英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
@@ -25,6 +25,7 @@ FreeRTOS、ヒープ、ログ、スリープ、電力管理、タイマ、ウォ
    システム時刻 <system_time>
    エラー <esp_err>
    チップリビジョン <chip_revision>
+   eFuse マネージャー <efuse>
    SoC 機能マクロ <soc_caps>
    ULP コプロセッサ <ulp>
    ULP FSM <ulp-fsm>

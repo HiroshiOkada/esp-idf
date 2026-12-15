@@ -4,7 +4,7 @@
 
 :link_to_translation:`en:[English]`
 
-UART、SPI、I2C、I2S、LEDC、ADC、RMT、SDMMC、SD SPI、SPI フラッシュ、LCD、タッチセンサー、パルスカウンタ、温度センサー、汎用タイマ、MCPWM、専用 GPIO、TWAI、GPIO、および ESP32-S3 の LCD_CAM を使うカメラコントローラーを日本語にしています。USB Serial/JTAG と USB OTG のコンソールは API ガイド側にあります。USB デバイススタックと USB ホストの説明は esp-usb のドキュメントです。ここにない周辺機能は英語版を参照してください。
+UART、SPI、I2C、I2S、LEDC、ADC、RMT、SDMMC、SD SPI、SPI フラッシュ、LCD、タッチセンサー、パルスカウンタ、温度センサー、汎用タイマ、MCPWM、専用 GPIO、TWAI、GPIO、HMAC、RSA デジタル署名、および ESP32-S3 の LCD_CAM を使うカメラコントローラーを日本語にしています。USB Serial/JTAG と USB OTG のコンソールは API ガイド側にあります。USB デバイススタックと USB ホストの説明は esp-usb のドキュメントです。ここにない周辺機能は英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
@@ -38,6 +38,8 @@ UART、SPI、I2C、I2S、LEDC、ADC、RMT、SDMMC、SD SPI、SPI フラッシュ
    シグマデルタ変調 <sdm>
    クロックツリー <clk_tree>
    カメラコントローラー <camera_driver>
+   HMAC <hmac>
+   RSA デジタル署名 <ds>
    USB Serial/JTAG コンソール <../../api-guides/usb-serial-jtag-console>
    USB OTG コンソール <../../api-guides/usb-otg-console>
    USB デバイススタック <https://docs.espressif.com/projects/esp-usb/en/latest/{IDF_TARGET_PATH_NAME}/usb_device.html>
