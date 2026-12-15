@@ -213,6 +213,8 @@ def _add_partial_target_tags(app: Any) -> None:
             'SOC_FLASH_ENCRYPTION_XTS_AES_OPTIONS',
             'SOC_FLASH_ENCRYPTION_XTS_AES_128',
             'SOC_FLASH_ENCRYPTION_XTS_AES_256',
+            'SOC_FLASH_ENC_SUPPORTED',
+            'SOC_SHA_SUPPORTED',
             'SOC_SUPPORTS_SECURE_DL_MODE',
             'SOC_HMAC_SUPPORTED',
             'SOC_DIG_SIGN_SUPPORTED',
