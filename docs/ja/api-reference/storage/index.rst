@@ -6,30 +6,37 @@
 
 この節では、高レベルのストレージ API を説明します。これらは、SPI フラッシュや SD/MMC などの低レベルドライバーを基盤にしています。
 
-- `パーティション API <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/partition.html>`__ は、:doc:`パーティションテーブル <../../api-guides/partition-tables>` に従い、SPI フラッシュへブロック単位でアクセスできます。
+- :doc:`パーティション API <partition>` は、:doc:`パーティションテーブル <../../api-guides/partition-tables>` に従い、SPI フラッシュへブロック単位でアクセスできます。
 - :doc:`不揮発性ストレージライブラリ（NVS） <nvs_flash>` は、SPI NOR フラッシュ上に、障害に強くウェアレベリングされたキーバリューストレージを実装します。
-- `仮想ファイルシステム（VFS） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/vfs.html>`__ ライブラリは、ファイルシステムドライバーを登録するためのインターフェースを提供します。SPIFFS、FAT、およびその他のファイルシステムライブラリは、VFS を基盤にしています。
-- `ブロックデバイス層 <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/blockdev.html>`__ は、共通のブロックデバイス抽象を定義します。ストレージドライバー、ミドルウェア、ファイルシステムは、専用のアダプタなしで連携できます。
+- :doc:`仮想ファイルシステム（VFS） <vfs>` ライブラリは、ファイルシステムドライバーを登録するためのインターフェースを提供します。SPIFFS、FAT、およびその他のファイルシステムライブラリは、VFS を基盤にしています。
+- :doc:`ブロックデバイス層 <blockdev>` は、共通のブロックデバイス抽象を定義します。ストレージドライバー、ミドルウェア、ファイルシステムは、専用のアダプタなしで連携できます。
 - :doc:`SPIFFS <spiffs>` は、SPI NOR フラッシュ向けに最適化された、ウェアレベリング対応のファイルシステムです。小さなパーティションと低いスループットに向いています。
 - :doc:`FAT <fatfs>` は、SPI フラッシュや SD/MMC カードで使える標準のファイルシステムです。
 - :doc:`ウェアレベリング <wear-levelling>` ライブラリは、SPI NOR フラッシュに適したフラッシュ変換層（FTL）を実装します。フラッシュ上の FAT パーティションのコンテナとして使います。
 
-ストレージのセキュリティについては、`ストレージセキュリティ <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/storage-security.html>`__ を参照してください。
+ストレージのセキュリティについては、:doc:`ストレージセキュリティ <storage-security>` を参照してください。
 
 .. note::
 
     SPI NOR フラッシュへアクセスするときは、低レベルのドライバー API ではなく、高レベルの API（``esp_partition`` またはファイルシステム）を使うことを推奨します。
 
-    NOR フラッシュと ESP のハードウェア上の制約により、メインフラッシュへのアクセスはシステム全体の性能に影響します。制限の詳細は、`SPI フラッシュ <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/spi_flash/index.html>`__ を参照してください。
+    NOR フラッシュと ESP のハードウェア上の制約により、メインフラッシュへのアクセスはシステム全体の性能に影響します。制限の詳細は、:doc:`SPI フラッシュ <../peripherals/spi_flash/index>` を参照してください。
 
 .. toctree::
     :maxdepth: 1
 
     不揮発性ストレージ（NVS） <nvs_flash>
+    NVS 暗号化 <nvs_encryption>
+    ブートローダー NVS <nvs_bootloader>
     FAT ファイルシステム <fatfs>
+    FATFS イメージ生成 <fatfsgen>
     ウェアレベリング <wear-levelling>
     SPIFFS <spiffs>
-    その他のストレージ API（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/storage/index.html>
+    SD/MMC <sdmmc>
+    パーティション <partition>
+    ブロックデバイス <blockdev>
+    仮想ファイルシステム <vfs>
+    ストレージセキュリティ <storage-security>
 
 例
 --

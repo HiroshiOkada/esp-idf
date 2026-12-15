@@ -8,7 +8,7 @@
 .. toctree::
     :maxdepth: 1
 
-    protocomm（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/provisioning/protocomm.html>
+    protocomm
     provisioning
 
 上記の API のコード例は、`network_provisioning <https://github.com/espressif/idf-extra-components/tree/master/network_provisioning/examples>`__ コンポーネントにあります。
@@ -18,13 +18,13 @@
     .. toctree::
         :maxdepth: 1
 
-        SmartConfig（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/network/esp_smartconfig.html>
+        SmartConfig <../network/esp_smartconfig>
 
     上記の API のコード例は :example:`wifi/smart_config` にあります。
 
     .. toctree::
         :maxdepth: 1
 
-        DPP（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/network/esp_dpp.html>
+        DPP <../network/esp_dpp>
 
     上記の API のコード例は :example:`wifi/wifi_easy_connect/dpp-enrollee` にあります。

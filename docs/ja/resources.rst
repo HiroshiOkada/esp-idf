@@ -4,12 +4,15 @@
 
 :link_to_translation:`en:[English]`
 
-サードパーティツールの解説は、まだ日本語化されていません。英語版を参照してください。
+サードパーティツールの解説です。
 
-* `PlatformIO <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/third-party-tools/platformio.html>`_
-* `CLion <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/third-party-tools/clion.html>`_
-* `Wokwi <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/third-party-tools/wokwi.html>`_
-* `VisualGDB <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/third-party-tools/visualgdb.html>`_
+.. toctree::
+   :maxdepth: 1
+
+   PlatformIO <third-party-tools/platformio>
+   CLion <third-party-tools/clion>
+   Wokwi <third-party-tools/wokwi>
+   VisualGDB <third-party-tools/visualgdb>
 
 これらのツールについての問い合わせは、各ツールのサポート窓口やユーザーコミュニティを利用してください。
 

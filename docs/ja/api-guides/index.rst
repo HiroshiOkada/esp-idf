@@ -4,7 +4,7 @@ API ガイド
 
 :link_to_translation:`en:[English]`
 
-ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エラー処理、標準入出力、メモリ、コアダンプ、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、lwIP、USB コンソールを日本語にしています。ここにないガイドは英語版を参照してください。
+ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エラー処理、標準入出力、メモリ、コアダンプ、リンカースクリプト、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、ESP-WIFI-MESH、lwIP、USB コンソールを日本語にしています。ここにないガイドは英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
@@ -20,6 +20,9 @@ ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エ�
    ハードウェア抽象化 <hardware-abstraction>
    高レベル割り込み <hlinterrupts>
    コアダンプ <core_dump>
+   コアダンプの内部 <core_dump_internals>
+   リンカースクリプト生成 <linker-script-generation>
+   ESP-WIFI-MESH <esp-wifi-mesh>
    ファイルシステム <file-system-considerations>
    ディープスリープスタブ <deep-sleep-stub>
    ユニットテスト <unit-tests>

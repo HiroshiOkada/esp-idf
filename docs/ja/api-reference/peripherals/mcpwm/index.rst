@@ -9,7 +9,7 @@
 
 MCPWM はカウンタを正確なタイミングの出力エッジへ変換します。LEDC 方式の PWM では足りなくなったときに向いています。モーターブリッジは相補出力とデッドタイム、インバーターは位相同期、センサーはパルス幅計測を要します。
 
-最小の有用な MCPWM 設計は 4 オブジェクトです。:doc:`タイマー <mcpwm_timer>` が時間を供給し、`オペレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_operator.html>`_ が波形リソースを保持し、`コンパレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_cmpr.html>`_ がエッジ位置を選び、`ジェネレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_gen.html>`_ が GPIO を駆動します。ほかのモジュールは基盤を変えずに設計を拡張します。
+最小の有用な MCPWM 設計は 4 オブジェクトです。:doc:`タイマー <mcpwm_timer>` が時間を供給し、:doc:`オペレーター <mcpwm_operator>` が波形リソースを保持し、:doc:`コンパレーター <mcpwm_cmpr>` がエッジ位置を選び、:doc:`ジェネレーター <mcpwm_gen>` が GPIO を駆動します。ほかのモジュールは基盤を変えずに設計を拡張します。
 
 PWM 出力を構築する
 ==================
@@ -129,9 +129,9 @@ PWM 出力を構築する
       - 主要 API
       - 典型的な用途
     * - 1 系統の PWM 出力
-      - :doc:`タイマー <mcpwm_timer>` -> `オペレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_operator.html>`_ -> `コンパレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_cmpr.html>`_
+      - :doc:`タイマー <mcpwm_timer>` -> :doc:`オペレーター <mcpwm_operator>` -> :doc:`コンパレーター <mcpwm_cmpr>`
 
-        `ジェネレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_gen.html>`_
+        :doc:`ジェネレーター <mcpwm_gen>`
       - :cpp:func:`mcpwm_new_timer`
 
         :cpp:func:`mcpwm_new_comparator`
@@ -139,25 +139,25 @@ PWM 出力を構築する
         ``mcpwm_generator_set_action_on_*_event``
       - サーボ、調光、基本制御
     * - 相補ハーフブリッジ PWM
-      - `ジェネレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_gen.html>`_ のデッドタイム節 + `フォルト（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_fault.html>`_
+      - :doc:`ジェネレーター <mcpwm_gen>` のデッドタイム節 + :doc:`フォルト <mcpwm_fault>`
       - :cpp:func:`mcpwm_generator_set_dead_time`
 
         :cpp:func:`mcpwm_operator_set_brake_on_fault`
       - ハーフブリッジ、インバーターレグ
     * - 整列または位相ずれ出力
-      - `同期（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_sync.html>`_
+      - :doc:`同期 <mcpwm_sync>`
       - :cpp:func:`mcpwm_timer_set_phase_on_sync`
 
         :cpp:func:`mcpwm_new_timer_sync_src`
       - 多相モータ、並列コンバータ
     * - パルス幅または周期計測
-      - `キャプチャ（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_cap.html>`_
+      - :doc:`キャプチャ <mcpwm_cap>`
       - :cpp:func:`mcpwm_new_capture_timer`
 
         :cpp:func:`mcpwm_capture_channel_register_event_callbacks`
       - HC-SR04、タコメータ、RC 入力
     * - ハードウェア周辺リンク
-      - `ETM（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_etm.html>`_
+      - :doc:`ETM <mcpwm_etm>`
       - :cpp:func:`mcpwm_timer_new_etm_event`
 
         :cpp:func:`mcpwm_new_event_comparator`
@@ -169,14 +169,14 @@ PWM 出力を構築する
     :maxdepth: 1
 
     mcpwm_timer
-    オペレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_operator.html>
-    コンパレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_cmpr.html>
-    ジェネレーター（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_gen.html>
-    フォルト（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_fault.html>
-    同期（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_sync.html>
-    キャプチャ（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_cap.html>
-    ETM（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_etm.html>
-    高度なトピック（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_advanced.html>
+    mcpwm_operator
+    mcpwm_cmpr
+    mcpwm_gen
+    mcpwm_fault
+    mcpwm_sync
+    mcpwm_cap
+    mcpwm_etm
+    mcpwm_advanced
 
 リソースとライフタイムのルール
 ==============================
@@ -185,7 +185,7 @@ PWM 出力を構築する
 
 各オブジェクトは ``mcpwm_new_*()`` ファクトリで不透明ハンドルを返し、対応する ``mcpwm_del_*()`` で解放します（例: :cpp:func:`mcpwm_new_timer()` と :cpp:func:`mcpwm_del_timer()`）。親を子より先に作成し、逆順に破棄します。ジェネレーター／コンパレーター、次にオペレーター、最後にタイマーです。タイマーは削除前に無効化が必要です。キャプチャチャネルはキャプチャタイマーより先に削除します。
 
-グループクロック分周はタイマーと、一部ターゲットではキャプチャタイマーで共有されます。要求分解能の単調順（高から低、または低から高）でオブジェクトを割り当て、分周競合を避けてください。分解能の詳細ルールは `高度なトピック（英語） <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-reference/peripherals/mcpwm/mcpwm_advanced.html>`_ を参照してください。
+グループクロック分周はタイマーと、一部ターゲットではキャプチャタイマーで共有されます。要求分解能の単調順（高から低、または低から高）でオブジェクトを割り当て、分周競合を避けてください。分解能の詳細ルールは :doc:`高度なトピック <mcpwm_advanced>` を参照してください。
 
 用語集
 ======

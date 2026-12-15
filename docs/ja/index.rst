@@ -61,6 +61,7 @@ ESP-IDF プログラミングガイド
    hw-reference/index
    api-guides/index
    api-reference/index
+   libraries-and-frameworks/index
    versions
    resources
    about
