@@ -7,7 +7,7 @@
 
 .. only:: SOC_WIFI_SUPPORTED or SOC_BLE_SUPPORTED
 
-    さらに、{IDF_TARGET_NAME} の一般的な用途である Wi-Fi / Bluetooth の動作では、ESP-IDF が上のモードを細分化し、用途に合わせて最適化しています。詳細は、英語版の `Wi-Fi の低消費電力モード <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/low-power-mode/low-power-mode-wifi.html>`_ と、英語版の `Bluetooth LE の低消費電力モード <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/low-power-mode/low-power-mode-ble.html>`_ を参照してください。
+    さらに、{IDF_TARGET_NAME} の一般的な用途である Wi-Fi / Bluetooth の動作では、ESP-IDF が上のモードを細分化し、用途に合わせて最適化しています。詳細は、英語版の `Wi-Fi の低消費電力モード <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/low-power-mode/low-power-mode-wifi.html>`_ と、:doc:`Bluetooth LE の低消費電力モード <low-power-mode-ble>` を参照してください。
 
 この節では、まず具体的な用途は考えず、システム全体の観点から低消費電力モードを説明します。
 
