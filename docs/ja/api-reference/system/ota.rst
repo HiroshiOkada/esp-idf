@@ -258,7 +258,7 @@ OTA の自動確認
     - ``secure_version`` フィールドのビット数は {IDF_TARGET_SECURE_VERSION_EFUSE_BITS} ビットに限られます。つまり、アンチロールバックを実行できるのは {IDF_TARGET_SECURE_VERSION_EFUSE_BITS} 回だけです。``CONFIG_BOOTLOADER_APP_SEC_VER_SIZE_EFUSE_FIELD`` オプションで、この eFuse フィールドの長さを短くできます。
     :esp32: - アンチロールバックが機能するのは、eFuse のエンコード方式が ``NONE`` のときだけです。
     - factory パーティションと test パーティションは、アンチロールバックの仕組みに対応していません。そのため、パーティションテーブルには、SubType が ``factory`` または ``test`` のパーティションを含めないでください。
-    :TARGET_SUPPORT_ESP_TEE: - `TEE のアンチロールバック <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/security/tee/tee-ota.html#tee-anti-rollback>`__ 機能を有効にすると、``secure_version`` の eFuse フィールドの上位 3 ビットは TEE のセキュアバージョン用に予約され、アプリケーションが使えるビットは 3 つ減ります。
+    :TARGET_SUPPORT_ESP_TEE: - :ref:`TEE のアンチロールバック <tee-anti-rollback>` 機能を有効にすると、``secure_version`` の eFuse フィールドの上位 3 ビットは TEE のセキュアバージョン用に予約され、アプリケーションが使えるビットは 3 つ減ります。
 
 ``security_version``:
 

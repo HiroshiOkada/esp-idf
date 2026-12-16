@@ -129,7 +129,7 @@ ESP-IDF が定義するサブタイプの完全な一覧は、列挙型 :cpp:typ
 
 .. only:: esp32c6
 
-  * type が ``app`` のとき、SubType フィールドには ``factory`` (0x00)、``ota_0`` (0x10) から ``ota_15`` (0x1F)、または ``test`` (0x20) を指定できます。さらに、英語版の `ESP-TEE <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/security/tee/tee.html>`_ の機能を有効にすると、TEE 専用のサブタイプ ``tee_0`` (0x30) と ``tee_1`` (0x31) が使えます。
+  * type が ``app`` のとき、SubType フィールドには ``factory`` (0x00)、``ota_0`` (0x10) から ``ota_15`` (0x1F)、または ``test`` (0x20) を指定できます。さらに、:doc:`ESP-TEE <../security/tee/tee>` の機能を有効にすると、TEE 専用のサブタイプ ``tee_0`` (0x30) と ``tee_1`` (0x31) が使えます。
 
     - ``factory`` (0x00) は、既定のアプリパーティションです。ブートローダーは factory アプリを実行します。ただし、type が data/ota のパーティションがある場合は、そのパーティションを読んで、どの OTA イメージを起動するかを決めます。
 
@@ -141,7 +141,7 @@ ESP-IDF が定義するサブタイプの完全な一覧は、列挙型 :cpp:typ
 
     .. only:: esp32c6
 
-      - ``tee_0`` (0x30) と ``tee_1`` (0x31) は、TEE アプリのスロットです。英語版の `TEE OTA <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/security/tee/tee-ota.html>`_ を使うとき、TEE OTA データパーティションが、ブートローダーが起動する TEE アプリスロットを決めます。TEE OTA を使う場合、パーティションテーブルにはこの 2 つの TEE アプリスロットが必要です。詳細は英語版の `TEE OTA のドキュメント <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/security/tee/tee-ota.html>`_ を参照してください。
+      - ``tee_0`` (0x30) と ``tee_1`` (0x31) は、TEE アプリのスロットです。:doc:`TEE OTA <../security/tee/tee-ota>` を使うとき、TEE OTA データパーティションが、ブートローダーが起動する TEE アプリスロットを決めます。TEE OTA を使う場合、パーティションテーブルにはこの 2 つの TEE アプリスロットが必要です。詳細は:doc:`TEE OTA のドキュメント <../security/tee/tee-ota>` を参照してください。
 
 * type が ``bootloader`` のとき、SubType フィールドには次を指定できます。
 
@@ -184,7 +184,7 @@ ESP-IDF が定義するサブタイプの完全な一覧は、列挙型 :cpp:typ
 
     .. only:: esp32c6
 
-            - ``tee_ota`` (0x90) は、現在選択されている TEE OTA アプリスロットの情報を保存する英語版の `TEE OTA データパーティション <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/security/tee/tee-ota.html#tee-ota-data-partition>`_ です。このパーティションのサイズは 0x2000 バイトにしてください。詳細は英語版の `TEE OTA のドキュメント <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/security/tee/tee-ota.html>`_ を参照してください。
+            - ``tee_ota`` (0x90) は、現在選択されている TEE OTA アプリスロットの情報を保存する:ref:`TEE OTA データパーティション <tee-ota-data-partition>` です。このパーティションのサイズは 0x2000 バイトにしてください。詳細は:doc:`TEE OTA のドキュメント <../security/tee/tee-ota>` を参照してください。
 
     - ESP-IDF がデータ保存に対応している、定義済みの data サブタイプはほかにもあります。
 
