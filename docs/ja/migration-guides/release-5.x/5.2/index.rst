@@ -1,0 +1,16 @@
+5.1 から 5.2 への移行
+----------------------
+
+:link_to_translation:`en:[English]`
+
+.. toctree::
+    :maxdepth: 1
+
+    gcc
+    :SOC_IEEE802154_SUPPORTED: ieee802154
+    peripherals
+    protocols
+    storage
+    system
+    :SOC_WIFI_SUPPORTED: wifi
+    :SOC_BT_CLASSIC_SUPPORTED: bluetooth-classic
