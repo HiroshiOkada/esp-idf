@@ -4,7 +4,7 @@ API ガイド
 
 :link_to_translation:`en:[English]`
 
-ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エラー処理、標準入出力、メモリ、コアダンプ、リンカースクリプト、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、ESP-WIFI-MESH、lwIP、USB コンソールを日本語にしています。ここにないガイドは英語版を参照してください。
+ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エラー処理、標準入出力、メモリ、コアダンプ、リンカースクリプト、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、ESP-WIFI-MESH、lwIP、USB コンソール、OpenThread を日本語にしています。ここにないガイドは英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
@@ -50,6 +50,7 @@ ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エ�
    DFU <dfu>
    消費電流の測定 <current-consumption-measurement-modules>
    lwIP <lwip>
+   OpenThread <openthread/index>
    USB OTG コンソール <usb-otg-console>
    USB Serial/JTAG コンソール <usb-serial-jtag-console>
    英語版の API ガイド一覧 <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/api-guides/index.html>
