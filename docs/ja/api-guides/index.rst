@@ -47,6 +47,7 @@ ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エ�
    :SOC_BT_SUPPORTED: Bluetooth のアーキテクチャ <bt-architecture/index>
    :SOC_BLE_SUPPORTED: Bluetooth LE <ble/index>
    :SOC_BLE_MESH_SUPPORTED: ESP-BLE-MESH <esp-ble-mesh/ble-mesh-index>
+   :SOC_BT_CLASSIC_SUPPORTED: Bluetooth Classic <classic-bt/index>
    PHY <phy>
    RF キャリブレーション <RF_calibration>
    Wireshark <wireshark-user-guide>
