@@ -4,7 +4,7 @@ API ガイド
 
 :link_to_translation:`en:[English]`
 
-ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エラー処理、標準入出力、メモリ、コアダンプ、リンカースクリプト、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、ESP-WIFI-MESH、lwIP、USB コンソール、OpenThread を日本語にしています。ここにないガイドは英語版を参照してください。
+ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エラー処理、標準入出力、メモリ、コアダンプ、リンカースクリプト、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、ESP-WIFI-MESH、lwIP、USB コンソール、OpenThread、Bluetooth のアーキテクチャ、Bluetooth LE、ESP-BLE-MESH を日本語にしています。ここにないガイドは英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
@@ -44,6 +44,9 @@ ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エ�
    Wi-Fi セキュリティ <wifi-security>
    Wi-Fi の拡張 <wifi-expansion>
    共存 <coexist>
+   :SOC_BT_SUPPORTED: Bluetooth のアーキテクチャ <bt-architecture/index>
+   :SOC_BLE_SUPPORTED: Bluetooth LE <ble/index>
+   :SOC_BLE_MESH_SUPPORTED: ESP-BLE-MESH <esp-ble-mesh/ble-mesh-index>
    PHY <phy>
    RF キャリブレーション <RF_calibration>
    Wireshark <wireshark-user-guide>
