@@ -29,6 +29,6 @@
 
 * ESP32 について書かれた `書籍 <https://www.espressif.com/en/ecosystem/community-engagement/books>`_ は `Espressif <https://www.espressif.com/en/ecosystem/community-engagement/books>`__ のサイトに一覧があります。
 
-* ESP-IDF への貢献に興味がある場合は、英語版の `貢献ガイド <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/contribute/index.html>`_ を読んでください。
+* ESP-IDF への貢献に興味がある場合は、:doc:`貢献ガイド <contribute/index>` を読んでください。
 
 * {IDF_TARGET_NAME} の製品資料は `Espressif <https://espressif.com/en/support/download/documents>`__ の `ドキュメント <https://espressif.com/en/support/download/documents>`_ を参照してください。

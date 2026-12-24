@@ -278,7 +278,7 @@ CI/CD 設定済みの完全なプロジェクトテンプレートは、`ESP-IDF
 **関連リソース**
 
 - `pytest-embedded-wokwi Documentation <https://pypi.org/project/pytest-embedded-wokwi/>`__
-- 英語版の `ESP-IDF Tests with Pytest Guide <https://docs.espressif.com/projects/esp-idf/en/stable/esp32/contribute/esp-idf-tests-with-pytest.html>`__
+- :doc:`ESP-IDF Tests with Pytest ガイド <../contribute/esp-idf-tests-with-pytest>`
 - `pytest-embedded 2.x Documentation <https://docs.espressif.com/projects/pytest-embedded>`__
 
 高度な機能

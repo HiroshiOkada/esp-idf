@@ -175,7 +175,7 @@ esp-idf トップレベル README のセットアップ手順に従います。`
 
 .. note::
 
-    CI や連続実行には pytest ベースの `pytest-embedded <https://github.com/espressif/pytest-embedded>`_ フレームワークの利用を推奨します。詳細は `Pytest-embedded Docs <https://docs.espressif.com/projects/pytest-embedded/en/latest/>`_ と英語版の `pytest を使った ESP-IDF テスト <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/contribute/esp-idf-tests-with-pytest.html>`_ を参照してください。
+    CI や連続実行には pytest ベースの `pytest-embedded <https://github.com/espressif/pytest-embedded>`_ フレームワークの利用を推奨します。詳細は `Pytest-embedded Docs <https://docs.espressif.com/projects/pytest-embedded/en/latest/>`_ と :doc:`pytest を使った ESP-IDF テスト <../contribute/esp-idf-tests-with-pytest>` を参照してください。
 
 
 フラッシュ後 {IDF_TARGET_NAME} をリセットするとユニットテストアプリが起動します。
