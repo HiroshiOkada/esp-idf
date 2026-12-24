@@ -245,6 +245,49 @@ def _add_partial_target_tags(app: Any) -> None:
         sub.add_pair('{IDF_TARGET_CONFIG_PARTITION_TABLE_OFFSET}', '0x8000')
 
 
+_EFUSE_TARGET_NAME = {
+    'esp32': 'ESP32',
+    'esp32s2': 'ESP32-S2',
+    'esp32s3': 'ESP32-S3',
+    'esp32s31': 'ESP32-S31',
+    'esp32c2': 'ESP32-C2',
+    'esp32c3': 'ESP32-C3',
+    'esp32c5': 'ESP32-C5',
+    'esp32c6': 'ESP32-C6',
+    'esp32c61': 'ESP32-C61',
+    'esp32h2': 'ESP32-H2',
+    'esp32h21': 'ESP32-H21',
+    'esp32h4': 'ESP32-H4',
+    'esp32p4': 'ESP32-P4',
+}
+
+
+def _exclude_other_chip_includes(app: Any, config: Any) -> None:
+    """Keep chip-only includes out of the document list for other targets.
+
+    ``.. include::`` still reads the file for the active target. Files for
+    other chips would otherwise warn that they are not in any toctree.
+    """
+    target = getattr(config, 'idf_target', None)
+    keep_name = _EFUSE_TARGET_NAME.get(target)
+    if not keep_name:
+        return
+    inc = os.path.join(os.path.dirname(__file__), 'api-reference', 'system', 'inc')
+    if not os.path.isdir(inc):
+        return
+    keep = {
+        f'show-efuse-table_{keep_name}.rst',
+        f'espefuse_summary_{keep_name}.rst',
+        f'espefuse_summary_{keep_name}_dump.rst',
+        f'power_management_{target}.rst',
+    }
+    for name in os.listdir(inc):
+        if not name.endswith('.rst') or name in keep:
+            continue
+        if name.startswith(('show-efuse-table_', 'espefuse_summary_', 'power_management_')):
+            config.exclude_patterns.append('api-reference/system/inc/' + name)
+
+
 def setup(app: Any) -> None:  # noqa: F811
     _esp_docs_setup(app)
     # :menuitem: is normally registered by the Kconfig reference extension.
@@ -252,4 +295,5 @@ def setup(app: Any) -> None:  # noqa: F811
 
     menupath_role.setup(app)
     app.connect('config-inited', _write_version_includes)
+    app.connect('config-inited', _exclude_other_chip_includes)
     app.connect('builder-inited', _add_partial_target_tags)
