@@ -447,7 +447,7 @@ TEE 内に、カスタムのサービスコールに対応する関数を定義�
 ユニットテスト
 --------------
 
-ESP-TEE フレームワークは、ターゲット上で専用のユニットテストを実行するために、`pytest in ESP-IDF <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/contribute/esp-idf-tests-with-pytest.html>`_ フレームワークを使います。テストアプリケーションには、次に挙げるモジュールを対象とするテストケースが含まれ、``components`` ディレクトリの :component:`esp_tee/test_apps` にあります。
+ESP-TEE フレームワークは、ターゲット上で専用のユニットテストを実行するために、:doc:`ESP-IDF の pytest <../../contribute/esp-idf-tests-with-pytest>` フレームワークを使います。テストアプリケーションには、次に挙げるモジュールを対象とするテストケースが含まれ、``components`` ディレクトリの :component:`esp_tee/test_apps` にあります。
 
 - セキュアサービスコールのインターフェース
 - 割り込みと例外処理
@@ -457,7 +457,7 @@ ESP-TEE フレームワークは、ターゲット上で専用のユニットテ
 - セキュアストレージ
 - アテステーション
 
-テストをローカルで実行する手順は、`こちら <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/contribute/esp-idf-tests-with-pytest.html#run_the_tests_locally>`_ を参照してください。たとえば、利用可能なすべての ``sdkconfig`` ファイルを使って {IDF_TARGET_NAME} 向けの TEE テストスイートを実行する場合 （ESP-IDF のセットアップが済んでいる前提です）、次の手順を実行します。
+テストをローカルで実行する手順は、:ref:`こちら <run_the_tests_locally>` を参照してください。たとえば、利用可能なすべての ``sdkconfig`` ファイルを使って {IDF_TARGET_NAME} 向けの TEE テストスイートを実行する場合 （ESP-IDF のセットアップが済んでいる前提です）、次の手順を実行します。
 
 .. code-block:: bash
 

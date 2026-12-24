@@ -4,7 +4,7 @@ API ガイド
 
 :link_to_translation:`en:[English]`
 
-ESP32-S3 で次に開くガイドです。ビルドシステム、ビルドシステム v2、起動、エラー処理、標準入出力、メモリ、コアダンプ、リンカースクリプト、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、ESP-WIFI-MESH、lwIP、USB コンソール、OpenThread、Bluetooth のアーキテクチャ、Bluetooth LE、ESP-BLE-MESH を日本語にしています。ここにないガイドは英語版を参照してください。
+ESP32-S3 で次に開くガイドです。ビルドシステム、ビルドシステム v2、起動、エラー処理、標準入出力、メモリ、コアダンプ、リンカースクリプト、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、ESP-WIFI-MESH、lwIP、USB コンソール、OpenThread、Bluetooth のアーキテクチャ、Bluetooth LE、ESP-BLE-MESH、LE Audio を日本語にしています。LE Audio は ESP32-S3 では使えないため、このチップの目次には出ません。ここにないガイドは英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
@@ -48,6 +48,7 @@ ESP32-S3 で次に開くガイドです。ビルドシステム、ビルドシ�
    :SOC_BT_SUPPORTED: Bluetooth のアーキテクチャ <bt-architecture/index>
    :SOC_BLE_SUPPORTED: Bluetooth LE <ble/index>
    :SOC_BLE_MESH_SUPPORTED: ESP-BLE-MESH <esp-ble-mesh/ble-mesh-index>
+   :SOC_BLE_AUDIO_SUPPORTED: Bluetooth LE Audio <esp-ble-audio/ble-audio-index>
    :SOC_BT_CLASSIC_SUPPORTED: Bluetooth Classic <classic-bt/index>
    PHY <phy>
    RF キャリブレーション <RF_calibration>

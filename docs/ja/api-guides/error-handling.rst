@@ -17,7 +17,7 @@
 
 - 回復不可能（致命的）なエラー:
 
-  - 失敗したアサーション（``assert`` マクロおよび英語版の `同様の手段 <https://docs.espressif.com/projects/esp-idf/en/stable/{IDF_TARGET_PATH_NAME}/contribute/style-guide.html#assertions>`_）と ``abort()`` 呼び出し
+  - 失敗したアサーション （``assert`` マクロおよび :ref:`同様の手段 <assertions>`） と ``abort()`` 呼び出し
   - CPU 例外: 保護されたメモリ領域へのアクセス、不正命令など
   - システムレベルのチェック: ウォッチドッグタイムアウト、キャッシュアクセスエラー、スタックオーバーフロー、スタックスマッシング、ヒープ破損など
 
