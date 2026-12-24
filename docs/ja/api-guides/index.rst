@@ -4,12 +4,13 @@ API ガイド
 
 :link_to_translation:`en:[English]`
 
-ESP32-S3 で次に開くガイドです。ビルドシステム、起動、エラー処理、標準入出力、メモリ、コアダンプ、リンカースクリプト、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、ESP-WIFI-MESH、lwIP、USB コンソール、OpenThread、Bluetooth のアーキテクチャ、Bluetooth LE、ESP-BLE-MESH を日本語にしています。ここにないガイドは英語版を参照してください。
+ESP32-S3 で次に開くガイドです。ビルドシステム、ビルドシステム v2、起動、エラー処理、標準入出力、メモリ、コアダンプ、リンカースクリプト、ファイルシステム、パーティションテーブル、ブートローダー、パニックハンドラー、外部 RAM、フラッシュと PSRAM、JTAG デバッグ、Kconfig、トレース、低消費電力、パフォーマンス、ツール、Wi-Fi、ESP-WIFI-MESH、lwIP、USB コンソール、OpenThread、Bluetooth のアーキテクチャ、Bluetooth LE、ESP-BLE-MESH を日本語にしています。ここにないガイドは英語版を参照してください。
 
 .. toctree::
    :maxdepth: 1
 
    ビルドシステム <build-system>
+   ビルドシステム v2 <build-system-v2/index>
    起動 <startup>
    エラー処理 <error-handling>
    標準入出力 <stdio>

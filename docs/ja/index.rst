@@ -33,7 +33,7 @@ ESP-IDF プログラミングガイド
 
         {IDF_TARGET_NAME} シリーズには現在 ESP8684 のみが含まれます。本文中の {IDF_TARGET_NAME} は ESP8684 を指します。
 
-日本語版にあるのは、このホームページ、「はじめに」、ハードウェアリファレンス、ESP32-S3 で使う API ガイド（ビルドシステム、起動、エラー処理、メモリ、コアダンプ、パーティション、ブートローダー、パニックハンドラー、外部 RAM、JTAG、Kconfig、トレース、ツール、低消費電力、パフォーマンス、Wi-Fi、lwIP、USB コンソール）、日常的に開く API リファレンス（UART、SPI、SPI フラッシュ、I2C、I2S、ADC、LCD、GPIO、タイマ、TWAI、カメラ、パルスカウンタ、温度センサー、Wi-Fi、ESP-NETIF、ストレージ、プロトコル、プロビジョニング、FreeRTOS、ヒープ、ログ、スリープ、電力管理、ULP、eFuse、HMAC、RSA デジタル署名、OTA、コンソール）、セキュリティの概要（フラッシュ暗号化、セキュアブート、脆弱性）、OpenThread、および ESP-IDF 5.0 から 6.2 までの移行ガイドです。Bluetooth LE のガイド、Bluedroid と NimBLE の API、ESP-BLE-MESH、BluFi も含みます。Bluetooth Classic は ESP32-S3 では使えないため、目次には入れていません。他チップの eFuse 表と電源管理の表も含みます。LE Audio、contribute、ビルドシステム v2 は英語版を参照してください。ESP-TEE は ESP32-S3 では使えないため、目次には入れていません。
+日本語版にあるのは、このホームページ、「はじめに」、ハードウェアリファレンス、ESP32-S3 で使う API ガイド（ビルドシステム、起動、エラー処理、メモリ、コアダンプ、パーティション、ブートローダー、パニックハンドラー、外部 RAM、JTAG、Kconfig、トレース、ツール、低消費電力、パフォーマンス、Wi-Fi、lwIP、USB コンソール）、日常的に開く API リファレンス（UART、SPI、SPI フラッシュ、I2C、I2S、ADC、LCD、GPIO、タイマ、TWAI、カメラ、パルスカウンタ、温度センサー、Wi-Fi、ESP-NETIF、ストレージ、プロトコル、プロビジョニング、FreeRTOS、ヒープ、ログ、スリープ、電力管理、ULP、eFuse、HMAC、RSA デジタル署名、OTA、コンソール）、セキュリティの概要（フラッシュ暗号化、セキュアブート、脆弱性）、OpenThread、および ESP-IDF 5.0 から 6.2 までの移行ガイドです。Bluetooth LE のガイド、Bluedroid と NimBLE の API、ESP-BLE-MESH、BluFi も含みます。Bluetooth Classic は ESP32-S3 では使えないため、目次には入れていません。他チップの eFuse 表と電源管理の表も含みます。ビルドシステム v2 も含みます。LE Audio と contribute は英語版を参照してください。ESP-TEE は ESP32-S3 では使えないため、目次には入れていません。
 
 .. image:: ../_static/get-started.png
    :alt: はじめに
