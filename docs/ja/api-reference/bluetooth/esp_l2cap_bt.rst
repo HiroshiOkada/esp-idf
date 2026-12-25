@@ -8,12 +8,12 @@ Bluetooth® クラシック L2CAP API
 概要
 ----
 
-クラシック Bluetooth の L2CAP （論理リンク制御およびアダプテーション層プロトコル） API は、Bluetooth デバイス間でデータを伝送する機能を提供します。クライアントとサーバーの両方のロールに対応し、信頼性が高くスループットの大きい通信のための L2CAP 接続を作成できます。
+Bluetooth Classic の L2CAP （Logical Link Control and Adaptation Protocol） API は、Bluetooth デバイス間でデータを伝送する機能を提供します。クライアントとサーバーの両方のロールに対応するので、アプリケーションは信頼性が高くスループットの大きい通信のための L2CAP 接続を作成できます。
 
 アプリケーション例
 ------------------
 
-- :example:`bluetooth/bluedroid/classic_bt/bt_l2cap_server` は、論理リンク制御およびアダプテーション層プロトコル （L2CAP） の API を使って L2CAP サーバーを作成し、リモートデバイスの L2CAP クライアントから検出されて接続されるまで待つ方法を示します。
+- :example:`bluetooth/bluedroid/classic_bt/bt_l2cap_server` は、L2CAP API を使って L2CAP サーバーを作成し、リモートの L2CAP クライアントがそれを検出して接続するまで待つ方法を示します。
 
 - :example:`bluetooth/bluedroid/classic_bt/bt_l2cap_client` は、L2CAP API を使って L2CAP クライアントを作成する方法を示します。
 

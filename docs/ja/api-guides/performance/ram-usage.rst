@@ -42,6 +42,7 @@ ESP-IDF には、実行時に空きヒープを測定するための一連のヒ
    - 定数データは RAM ではなくフラッシュメモリに置けます。そのため、構造体、バッファ、その他の変数は ``const`` として宣言することを推奨します。この方法では、ファームウェアの関数が、変更可能なポインタ引数の代わりに ``const *`` 引数を受け取るよう、変更が必要になることがあります。これらの変更は、一部の関数のスタック使用量を減らすことにも役立ちます。
    :SOC_BT_SUPPORTED: - Bluedroid を使う場合、オプション ``CONFIG_BT_BLE_DYNAMIC_ENV_MEMORY`` を設定すると、Bluedroid は初期化時にメモリを割り当て、初期化の終了時に解放します。ピーク時のメモリ使用量が必ず減るわけではありませんが、静的なメモリ使用量から実行時のメモリ使用量へ変わります。
    - OpenThread を使う場合、オプション ``CONFIG_OPENTHREAD_PLATFORM_MSGPOOL_MANAGEMENT`` を有効にすると、OpenThread はメッセージプールのバッファを PSRAM から割り当て、静的メモリの使用が減ります。
+   - アプリケーションが、``exit()`` による C++ の静的オブジェクトのデストラクタ実行に依存しない場合、``CONFIG_COMPILER_CXX_STATIC_DESTRUCTORS`` を無効にすると、それらは登録されなくなり、静的 RAM を最大およそ 420 バイト節約できます。節約量が C ライブラリと ``atexit()`` のほかの呼び出し元にどう依存するかは、:ref:`cplusplus_static_destructors` を参照してください。
 
 .. _optimize-stack-sizes:
 

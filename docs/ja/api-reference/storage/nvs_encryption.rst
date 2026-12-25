@@ -160,6 +160,8 @@ NVS 暗号化サポートが必要なアプリケーション （フラッシュ
 
 - カスタム NVS パーティションの暗号化には、:cpp:func:`nvs_flash_init_partition` の代わりに :cpp:func:`nvs_flash_secure_init_partition` API 関数を使います。
 
+- 初期化済みのパーティションが暗号化されているかを調べるには、:cpp:func:`nvs_flash_partition_is_encrypted` を使います。
+
 - :cpp:func:`nvs_flash_secure_init` と :cpp:func:`nvs_flash_secure_init_partition` API 関数を使うとき、アプリケーションは暗号化有効で NVS 読み書きを行うために次の手順に従う必要があります。
 
     1. NVS セキュリティ設定構造体 :cpp:type:`nvs_sec_cfg_t` を設定する

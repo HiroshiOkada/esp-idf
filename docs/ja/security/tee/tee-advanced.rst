@@ -53,7 +53,7 @@ RISC-V: 特権レベル
 
 RISC-V アーキテクチャでは、各ハードウェアハート （hart） は特定の特権レベルで動作します。特権レベルは、1 つ以上の制御状態レジスタ （CSR） 内のモードとして定義されます。これらの特権レベルは保護の手段として働き、ソフトウェアスタック内の異なる構成要素を分離します。現在の特権モードで許可されていない操作の実行や資産へのアクセスを試みると、例外が発生します。M モードは最も高い特権を持ち、M モードで動作するコードはマシン実装への低水準のアクセスを持つため、通常は本質的に信頼されます。
 
-詳細は *RISC-V Instruction Set Manual Volume II: Privileged Architecture, Version 1.10* を参照してください。
+詳細は `RISC-V Instruction Set Manual Volume II: Privileged Architecture, Version 1.10 <https://docs.riscv.org/reference/isa/v1.10/_attachments/riscv-privileged.pdf>`_ を参照してください。
 
 物理メモリ保護（PMP）と物理メモリ属性（PMA）チェッカー
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -64,7 +64,7 @@ PMP ユニットにより、M モードのソフトウェアは必要なメモ�
 
 PMAC ユニットは、設定可能なメモリタイプや、必要なメモリ領域向けにカスタマイズできる属性など、追加の許可検査を提供してセキュリティを高めます。
 
-詳細は *{IDF_TARGET_NAME} Technical Reference Manual* の *Physical Memory Protection* [`PDF <{IDF_TARGET_TRM_EN_URL}#subsection.1.8>`__] と *Physical Memory Attribute (PMA) Checker* [`PDF <{IDF_TARGET_TRM_EN_URL}#subsection.1.9>`__] を参照してください。
+詳細は *{IDF_TARGET_NAME} Technical Reference Manual* の *Physical Memory Protection* と *Physical Memory Attribute (PMA) Checker* [`PDF <{IDF_TARGET_TRM_EN_URL}#riscvcpu>`__] を参照してください。
 
 アクセス許可管理（APM）
 ~~~~~~~~~~~~~~~~~~~~~~~
@@ -138,11 +138,11 @@ REE のメモリは IRAM （テキスト: 読み出し／実行） と DRAM （�
      - 書き込み Δ (%)
    * - ESP-TEE 無効
      - 262.01
-     - -
-     - -
+     - —
+     - —
      - 3394.23
-     - -
-     - -
+     - —
+     - —
    * - ESP-TEE 有効
      - 279.86
      - +17.85
@@ -167,9 +167,12 @@ REE のメモリは IRAM （テキスト: 読み出し／実行） と DRAM （�
 
     - アクセス許可管理 （APM） ペリフェラル
     - 割り込みコントローラー
-    - eFuse コントローラー
+    - TEE のセキュアストレージが使う eFuse キーブロック （リリースモード）
     - ブラウンアウト検出器
     - スーパーウォッチドッグタイマー （SWDT）
+    - Memory Monitor
+    - RISC-V Trace Encoder
+    :SOC_KEY_MANAGER_SUPPORT_KEY_DEPLOYMENT: - Key Manager と Hardware Unique Key （HUK） モジュール
     :SOC_AES_SUPPORTED: - AES アクセラレータ
     :SOC_SHA_SUPPORTED: - SHA アクセラレータ
     :SOC_ECC_SUPPORTED: - ECC アクセラレータ
@@ -391,7 +394,7 @@ TEE 内に、カスタムのサービスコールに対応する関数を定義�
 
 関数名は、名前の前に接頭辞 ``_ss_`` を付け、``.yml`` ファイルで指定した名前と一致している必要があります。
 
-参考として、既定のサービスコール関数はすべて :component_file:`ファイル<esp_tee/subproject/main/core/esp_secure_services.c>` で定義されています。
+参考として、既定のサービスコール関数はすべて :component_file:`このファイル <esp_tee/subproject/main/core/esp_secure_services.c>` で定義されています。
 
 3. ビルドシステムの変更
 ~~~~~~~~~~~~~~~~~~~~~~~

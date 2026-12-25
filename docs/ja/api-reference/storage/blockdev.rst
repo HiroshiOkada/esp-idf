@@ -59,7 +59,7 @@
 ハンドル
 ^^^^^^^^
 
-ブロックデバイスには :cpp:type:`esp_blockdev_handle_t` 経由でアクセスします。ハンドルは、``<component>_get_blockdev()`` の規則に従い、所有コンポーネントから取得し、デバイスが不要になったら対応する ``<component>_release_blockdev()`` ヘルパーで解放する必要があります。ハンドルは不透明として扱い、``components/esp_blockdev/include/esp_blockdev.h`` の公開 API だけを使い、参照するメモリを移動または変更しないでください。
+ブロックデバイスには :cpp:type:`esp_blockdev_handle_t` 経由でアクセスします。ハンドルは、``<component>_get_blockdev()`` の規則に従い、所有コンポーネントから返され、デバイスが不要になったら、デバイス自身の ``release`` 操作 ``dev->ops->release(dev)`` で解放する必要があります。ハンドルは不透明として扱い、``components/esp_blockdev/include/esp_blockdev.h`` の公開 API だけを使い、参照するメモリを移動または変更しないでください。
 
 ジオメトリとフラグ
 ^^^^^^^^^^^^^^^^^^
@@ -74,7 +74,7 @@
 典型的なフロー
 ^^^^^^^^^^^^^^
 
-1. ドライバまたはミドルウェアプロバイダからハンドルを取得する。
+1. ドライバまたはミドルウェアプロバイダからハンドルを得る。
 2. ジオメトリとフラグを調べ、必要な整列、利用可能な容量、特別な扱いを決める。
 3. プロバイダが公開する操作テーブル経由で読み取り、書き込み、消去、同期要求を発行する。
 4. すべての操作が完了したら、上位コンポーネントへハンドルを渡すか、解放する。
@@ -92,6 +92,59 @@
    if (dev->ops->release) {
        ESP_ERROR_CHECK(dev->ops->release(dev));
    }
+
+命名規則
+^^^^^^^^
+
+BDL のスタックは複数の所有レベルにまたがり、各レベルには動詞の組がちょうど 1 つあります。コード、ログ、ドキュメントでこれらを一貫して使ってください。これらの操作に、同義語の ``acquire`` 、``obtain`` 、``build`` 、``construct`` 、``assemble`` 、``tear down`` は使わないでください。
+
+.. list-table::
+   :header-rows: 1
+   :widths: 25 20 20 35
+
+   * - レベル
+     - 作成
+     - 破棄
+     - 例
+   * - 単一の BDL ハンドル
+     - ``get``
+     - ``release``
+     - ``wl_get_blockdev()`` 、``dev->ops->release(dev)``
+   * - 自分で媒体を割り当てる単一の BDL ハンドル
+     - ``create``
+     - ``release``
+     - ``esp_blockdev_memory_create_with_heap_caps()``
+   * - スタックに結び付いたコンシューマ
+     - コンシューマ自身の動詞
+     - 対応する相手
+     - ``esp_vfs_fat_bdl_mount()`` / ``esp_vfs_fat_bdl_unmount()``
+   * - アプリケーションが所有するスタック
+     - ``create``
+     - ``destroy``
+     - ``bdl_stack_create()`` / ``bdl_stack_destroy()``
+
+``get`` は、パーティション、フラッシュチップ、SD カード、呼び出し側が渡したバッファ、親デバイスの領域など、すでに存在する媒体を呼び出しが適合させるときに使います。その場合、媒体はハンドルより長く残り、ハンドルはその見え方にすぎません。``create`` は、呼び出し自身が裏付けの記憶域を割り当てるときに使います。そのため、ハンドルを解放するとデータも捨てられます。
+
+``release`` は常にちょうど 1 つのハンドルを指し、``destroy`` は常にスタック全体を指すので、この 2 つは入れ替えられません。スタック作成関数の中では、``unwind`` が、それまでに作った層を解放するエラー経路の名前です。途中まで作ったスタックに作用するため、完成したスタックを前提とする ``destroy`` とは別です。
+
+コンシューマは自分の領域の用語を保ち、BDL はそれを上書きしません。ファイルシステムは mount と unmount を使い、NVS は初期化と非初期化を使います。必要なのは、コンシューマの組が対称であることだけです。
+
+スタックの層では、最下層を **provider** 、両方向に BDL のリンクを持つ層を **middleware** 、最上層を **consumer** と呼びます。作成は下から上へ進み、破棄は上から下へ進みます。
+
+:example:`storage/bdl/basic` は、内部 SPI フラッシュ上のこのスタックです。VFS FatFS が BDL のコンシューマです。``esp_vfs_fat_bdl_mount()`` はウェアレベリングのハンドルを取り、ボリュームを VFS へ登録します。その層は、自分自身のブロックデバイスハンドルを上へ公開しません。ウェアレベリングが BDL のミドルウェアです。パーティションのハンドルが BDL のプロバイダです。
+
+.. mermaid::
+
+    flowchart TB
+        app["Application<br/>POSIX calls on /spiflash"]
+        vfs["BDL consumer<br/>VFS FatFS<br/>esp_vfs_fat_bdl_mount()<br/>no block-device handle upward"]
+        wl["BDL middleware<br/>wear levelling<br/>wl_get_blockdev()"]
+        part["BDL provider<br/>partition<br/>esp_partition_get_blockdev()"]
+        flash["storage partition<br/>internal SPI flash"]
+        app --> vfs
+        vfs -->|"consumes the wear-levelling handle"| wl
+        wl -->|"consumes the partition handle"| part
+        part --> flash
 
 契約
 ----
@@ -220,17 +273,29 @@ ioctl 定義を所有する各コンポーネントは、予約マクロを含�
 ``esp_blockdev`` コンポーネント自身もヘッダーを登録するため、コアコマンド （``ESP_BLOCKDEV_CMD_MARK_DELETED``、``ESP_BLOCKDEV_CMD_ERASE_CONTENTS``） は常にチェックされます。
 
 オーバーラップまたは無効な範囲が検出されると、衝突するコンポーネント名、16 進範囲、ソースファイルパスを示す診断付きでビルドが失敗します。
+- :example:`storage/bdl/advanced/fatfs_ext_flash_jrnl` （``fatfs_ext_flash_jrnl_bdl``） は外部 NOR をジャーナルします。``esp_flash`` → 汎用パーティション → ウェアレベリング → ``esp_jrnl`` → FatFS です。
 
 .. note::
 
     隣接する範囲は有効です。例えば ``0x10 – 0x1F`` と ``0x20 – 0x2F`` は **重複しません** 。
 
+- :example:`storage/bdl/advanced/fatfs_sdmmc_gpart_jrnl` （``fatfs_sdmmc_gpart_jrnl_bdl``） は SD カードの 1 スライスをジャーナルします。SDMMC → 汎用パーティション → ``esp_jrnl`` → FatFS です。
+
 .. _blockdev-apis:
+
+- :example:`storage/bdl/advanced/fatfs_sdmmc_jrnl` （``fatfs_sdmmc_jrnl_bdl``） は SD カード全体をジャーナルします。``sdmmc_get_blockdev()`` → ``esp_jrnl_get_blockdev()`` → FatFS です。
 
 アプリケーションの例
 --------------------
 
+- :example:`storage/bdl/basic` （``fatfs_wl_bdl``） は、内部 SPI フラッシュ上の読み書き可能な FAT ボリューム向けの基本的な BDL スタックを示します。``esp_partition`` → ウェアレベリング → ``esp_vfs_fat_bdl_mount()`` 経由の FatFS です。
+- :example:`storage/bdl/fatfs_sdmmc` （``fatfs_sdmmc_bdl``） は、SD カード全体に FatFS をマウントします。``sdmmc_get_blockdev()`` → ``esp_vfs_fat_bdl_mount()`` です。
+- :example:`storage/bdl/advanced/fatfs_ext_flash` （``fatfs_ext_flash_bdl``） は、外部 NOR に FatFS を置きます。``esp_flash_get_blockdev()`` → 汎用パーティション → ウェアレベリング → FatFS です。チップが 1 MiB より小さいときは、スライスはチップ全体です。
+- :example:`storage/bdl/fatfs_sdmmc_gpart` （``fatfs_sdmmc_gpart_bdl``） は、SD カードの 1 スライスに FatFS をマウントします。``sdmmc_get_blockdev()`` → ``esp_blockdev_generic_partition_get()`` → ``esp_vfs_fat_bdl_mount()`` です。
+- :example:`storage/bdl/advanced/nvs_ext_flash` （``nvs_ext_flash_bdl``） は、外部 NOR の 24 KB スライスに NVS を置きます。``esp_flash_get_blockdev()`` → ``esp_blockdev_generic_partition_get()`` → ``nvs_flash_init_partition_bdl()`` です。
+- :example:`storage/bdl/nvs_partition` （``nvs_partition_bdl``） は、パーティションのブロックデバイスから NVS を初期化します。``esp_partition_get_blockdev()`` → ``nvs_flash_init_partition_bdl()`` です。
 - :example:`storage/generic_partition_bdl` は、ブロックデバイス層だけを使って実行時に生ブロックデバイスをパーティション分割する方法を示します。MBR パーティションテーブルをディスク全体の BDL （SPI フラッシュデータパーティションまたは SD/eMMC カード） に書き込み、汎用パーティション BDL スライスに FATFS と LittleFS をマウントします。
+- :example:`storage/bdl/advanced/fatfs_wl_jrnl` （``fatfs_wl_jrnl_bdl``） は、基本スタックにジャーナルを加えたものです。``esp_partition`` → ウェアレベリング → ``esp_jrnl`` → FatFS です。
 
 API リファレンス
 ----------------

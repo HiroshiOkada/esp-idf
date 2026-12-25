@@ -778,13 +778,29 @@ Pytest のヒントとコツ
 CI で一時的に無効にしたテストをマークする
 -----------------------------------------
 
+.. warning::
+
+    ``temp_skip_ci`` と ``temp_skip`` のマーカーは非推奨です。代わりに ``idf-ci`` が提供する ``disable_test`` マーカーを使ってください。詳細は `移行ガイド <https://docs.espressif.com/projects/idf-ci/en/latest/guides/pytest-markers.html#migrating-from-temp-skip-and-temp-skip-ci>`__ を参照してください。
+
 ローカルでは通る一部のテストケースは、ランナーが不足しているため、CI で一時的に無効にする必要があるかもしれません。
+
+非推奨の方法:
 
 .. code-block:: python
 
     @pytest.mark.temp_skip_ci(targets=['esp32', 'esp32s2'], reason='lack of runners')
 
 このマーカーは、テストケースがローカルでは ``pytest --target esp32`` でまだ実行できるが、CI では実行されないことを意味します。
+
+推奨の方法:
+
+.. code-block:: python
+
+    @pytest.mark.disable_test(targets=['esp32', 'esp32s2'], reason='lack of runners')
+
+``disable_test`` マーカーが効くのは CI だけです。ローカルでは、テストケースは引き続き ``pytest --target esp32`` で実行できます。そのため、``disable_test`` は ``temp_skip_ci`` と ``temp_skip`` の両方を置き換えます。
+
+ターゲットのほかに、``disable_test`` は sdkconfig 名（``configs``）と、`esp-bool-parser <https://github.com/espressif/esp-bool-parser>`_ で評価する真偽式でも絞り込めます。適用されるのは最も近い ``disable_test`` マーカーだけなので、同じテストケースに複数の ``temp_skip`` / ``temp_skip_ci`` マーカーがある場合は、1 つにまとめる必要があります。詳細は `disable_test のドキュメント <https://docs.espressif.com/projects/idf-ci/en/latest/guides/pytest-markers.html#disable-test>`__ を参照してください。
 
 新しいマーカーを追加する
 ------------------------

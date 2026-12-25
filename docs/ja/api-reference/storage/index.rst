@@ -64,6 +64,10 @@
       - ブートローダーのコードから使える API で、NVS のデータを読む例です。
     * - :example:`nvsgen <storage/nvs/nvsgen>`
       - Python ベースの NVS イメージ生成ツールを使い、CSV ファイルの内容から NVS パーティションイメージを作る方法を示す例です。
+    * - :example:`nvs_partition_bdl <storage/bdl/nvs_partition>`
+      - ブロックデバイス経由で、IDF のパーティション上の NVS です。NVS はすでにウェアレベリングします。
+    * - :example:`nvs_ext_flash_bdl <storage/bdl/advanced/nvs_ext_flash>`
+      - 外部 NOR の 24 KB スライス上の NVS です。ジャーナルはありません。NVS はすでにウェアレベリングします。
     * - :example:`nvs_console <storage/nvs/nvs_console>`
       - 対話型コンソールから NVS を使う方法を示す例です。
 
@@ -86,9 +90,34 @@
       - **説明**
     * - :example:`fatfsgen <storage/fatfs/fatfsgen>`
       - ホストコンピュータで使える、FATFS イメージ向け Python ツールの機能を示す例です。
+    * - :example:`fatfs_sdmmc_bdl <storage/bdl/fatfs_sdmmc>`
+      - BDL のマウント経由で、SD カード全体上の FatFS です。
     * - :example:`ext_flash_fatfs <storage/fatfs/ext_flash>`
       - 外部フラッシュ上で、ウェアレベリング越しに FATFS を使う例です。
-    * - :example:`bdl_wl <storage/fatfs/bdl_wl>`
+    * - :example:`fatfs_sdmmc_gpart_bdl <storage/bdl/fatfs_sdmmc_gpart>`
+      - SD カードの 1 つの生スライス上の FatFS です。
+    * - :example:`fatfs_wl_bdl <storage/bdl/basic>`
       - 内部フラッシュ上で、BDL のウェアレベリングスタック越しに FATFS を使う例です。
+    * - :example:`fatfs_wl_jrnl_bdl <storage/bdl/advanced/fatfs_wl_jrnl>`
+      - 内部フラッシュ上の、電源断に耐える FatFS です。パーティション、ウェアレベリング、ジャーナルです。
+    * - :example:`fatfs_ext_flash_bdl <storage/bdl/advanced/fatfs_ext_flash>`
+      - 外部 NOR 上の FatFS です。チップ全体または 1 MiB のスライスで、ウェアレベリング付きです。
+    * - :example:`fatfs_sdmmc_jrnl_bdl <storage/bdl/advanced/fatfs_sdmmc_jrnl>`
+      - SD カード全体上の、クラッシュに耐える FatFS です。
     * - :example:`wear_leveling <storage/wear_levelling>`
       - 内部フラッシュ上で、ウェアレベリング越しに FATFS を使う例です。
+    * - :example:`fatfs_sdmmc_gpart_jrnl_bdl <storage/bdl/advanced/fatfs_sdmmc_gpart_jrnl>`
+      - SD カードの 1 スライス上の、ジャーナル付き FatFS です。
+
+.. list-table:: SPIFFS API の例
+    :widths: 25 75
+    :header-rows: 0
+
+    * - **コード例**
+      - **説明**
+    * - :example:`spiffs <storage/spiffs>`
+      - SPIFFS API を使い、ファイルシステムを初期化して POSIX 関数でファイルを扱う例です。
+    * - :example:`spiffsgen <storage/spiffsgen>`
+      - ホストコンピュータで使える、SPIFFS イメージ向け Python ツールの機能を示す例です。
+    * - :example:`fatfs_ext_flash_jrnl_bdl <storage/bdl/advanced/fatfs_ext_flash_jrnl>`
+      - 外部 NOR 上の、ジャーナル付き FatFS です。ジャーナルの下にウェアレベリングがあります。

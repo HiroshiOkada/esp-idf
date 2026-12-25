@@ -41,13 +41,9 @@
 
                 ``RC_FAST_CLK`` の正確な周波数は、実行時に ``RC_FAST_D256_CLK`` で校正することで求められます。
 
-            .. only:: not SOC_CLK_RC_FAST_D256_SUPPORTED and SOC_CLK_RC_FAST_SUPPORT_CALIBRATION
+            .. only:: not SOC_CLK_RC_FAST_D256_SUPPORTED
 
                 ``RC_FAST_CLK`` の正確な周波数は、実行時の校正で求められます。
-
-            .. only:: not SOC_CLK_RC_FAST_SUPPORT_CALIBRATION
-
-                ``RC_FAST_CLK`` の正確な周波数は実行時校正では求められませんが、クロック信号を GPIO へ出力し、オシロスコープやロジアナライザで周波数を測ることは可能です。
 
         - 外部 {IDF_TARGET_XTAL_FREQ} MHz 水晶（XTAL）
 

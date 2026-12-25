@@ -32,3 +32,8 @@ Wi-Fi エンタープライズ
 - ``esp_wifi_sta_wpa2_ent_set_pac_file()``: ``esp_eap_client_set_pac_file()`` を使ってください
 - ``esp_wifi_sta_wpa2_ent_set_fast_phase1_params()``: ``esp_eap_client_set_fast_params()`` を使ってください
 - ``esp_wifi_sta_wpa2_use_default_cert_bundle()``: ``esp_eap_client_use_default_cert_bundle()`` を使ってください
+
+Fine Timing Measurement（FTM）
+-------------------------------
+
+FTM の Initiator と Responder は、IEEE 802.1AS-2020 で定義された PTP 互換のバースト拡張（``wifi_ftm_initiator_cfg_t::ptp_compatible`` と ``log_sync_intvl``）に対応するようになりました。これは FTM 上で時刻同期を運ぶために使います。Responder の要求判定コールバック（``wifi_ftm_req_cb_t``）は、カムバック時間付きで ``WIFI_FTM_RESP_RETRY_LATER`` を返し、IEEE 802.11-2024 の Status Indication "Request failed"（IEEE 802.11-2024 §9.4.2.166、Table 9-321）に対応します。:example:`ftm <wifi/ftm>` の例は、PTP 互換バーストを示します。

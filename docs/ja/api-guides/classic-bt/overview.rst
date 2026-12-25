@@ -5,52 +5,36 @@
 
 :link_to_translation:`en:[English]`
 
-このドキュメントでは、ESP-IDF の Bluetooth Classic スタックのアーキテクチャを概説し、関連するドキュメントとサンプルへのリンクを示します。
+このドキュメントでは、ESP-IDF の Bluetooth Classic （BR/EDR） を紹介し、アプリケーションの要件に基づいてプロファイルとサンプルを選べるようにします。
 
-.. only:: esp32
+Bluetooth Classic （BR/EDR） は、オーディオのストリーミング、音声通話、シリアルデータ通信などの用途でよく使われます。Bluetooth Classic と Bluetooth LE の概要比較、対応チップ、ESP-IDF におけるホストとコントローラの関係については、:doc:`Bluetooth のアーキテクチャ <../bt-architecture/overview>` を参照してください。
 
-    {IDF_TARGET_NAME} はデュアルモード Bluetooth 4.2 に対応しています。
-
-ESP-IDF の Bluetooth Classic スタックは階層構造で、{IDF_TARGET_NAME} シリーズのチップ上で Bluetooth の機能を実現します。構成を次の図に示します。
-
-.. figure:: ../../../_static/classic-bluetooth-architecture.png
-    :align: center
-    :scale: 90%
-    :alt: {IDF_TARGET_NAME} の Bluetooth Classic スタック構成
-
-    {IDF_TARGET_NAME} の Bluetooth Classic スタック構成
-
-以降の節では各層を簡単に説明し、関連するドキュメントとサンプルへのリンクを示します。
-
-ESP Bluetooth コントローラ
---------------------------
-
-最下層は ESP Bluetooth コントローラです。PHY、Baseband、Link Controller、Link Manager、Device Manager、HCI などのモジュールで構成されます。ハードウェアインターフェースとリンクを管理します。機能はライブラリとして提供され、API から利用できます。この層は、ハードウェアおよび下位の Bluetooth プロトコルと直接やり取りします。
+ESP-Bluedroid は、ESP-IDF が提供するホスト実装のうち、Bluetooth Classic に対応する唯一のものです。Bluetooth LE にも対応します。Bluetooth Classic は既定で無効です。ESP Bluetooth コントローラを使う場合、そのモードに ``BR/EDR`` を含める必要があります。
 
 .. only:: SOC_ORCA_BREDR_CONTROLLER
 
-    {IDF_TARGET_NAME} では、Orca BR/EDR Controller の任意の機能を、ビルド時に Kconfig で選択します。:doc:`esp-bredr-controller-kconfig` を参照してください。
+   任意の BR/EDR コントローラ機能を変更するには、``menuconfig`` で設定します。:doc:`BR/EDR コントローラの機能設定 <esp-bredr-controller-kconfig>` を参照してください。
 
-- :doc:`API リファレンス <../../api-reference/bluetooth/controller_vhci>`
-- :example:`サンプル <bluetooth/hci/controller_hci_uart>`
+プロファイルはアプリケーションの機能と手順を定義し、プロトコルはそれを実現するために必要な通信の仕組みを提供します。プロファイルは通常、1 つ以上のプロトコルを使って実装します。ESP-Bluedroid が対応する Bluetooth Classic のプロファイルとプロトコル、各プロファイルが対応するロール、対応する API については、:doc:`プロファイルとプロトコル <profiles-protocols>` を参照してください。
 
-ホスト
-------
+アプリケーションの選択
+----------------------
 
-IDF には、Bluetooth Classic に対応するホストが 1 つあり、それが ESP-Bluedroid です。
+アプリケーションに応じて、プロファイルとサンプルを選びます。
 
-ESP-Bluedroid
-^^^^^^^^^^^^^
+- **オーディオのストリーミング**: A2DP を使います。ESP-Bluedroid は A2DP と一緒に AVRCP を有効にし、AVRCP だけを有効にすることはできません。AVRCP はメディア制御を提供します。:example:`A2DP Source <bluetooth/bluedroid/classic_bt/a2dp_source>` と :example:`A2DP Sink <bluetooth/bluedroid/classic_bt/a2dp_sink_stream>` のサンプルを参照してください。
+- **音声通話**: デバイスのロールに応じて、HFP Client （HF） または HFP AG を使います。:example:`HFP Client <bluetooth/bluedroid/classic_bt/hfp_hf>` と :example:`HFP AG <bluetooth/bluedroid/classic_bt/hfp_ag>` のサンプルを参照してください。
+- **シリアルデータ通信**: SPP を使います。Initiator と Acceptor のサンプルは、それぞれ Client ロールと Server ロールを示します。:example:`SPP Initiator <bluetooth/bluedroid/classic_bt/bt_spp_initiator>` と :example:`SPP Acceptor <bluetooth/bluedroid/classic_bt/bt_spp_acceptor>` のサンプルを参照してください。
+- **ヒューマンインターフェースデバイス**: Device ロールには HID Device を、Host ロールには HID Host を使います。:example:`HID Mouse Device <bluetooth/bluedroid/classic_bt/bt_hid_mouse_device>` と :example:`HID Host <bluetooth/esp_hid_host>` のサンプルを参照してください。ESP HID Host のサンプルは、Bluetooth Classic、Bluetooth LE、デュアルモードの動作に対応しています。
+- **パーソナルエリアネットワーキング**: ネットワークのロールに応じて、PANU、GN、または NAP を使います。:example:`PANU <bluetooth/bluedroid/classic_bt/bt_pan_panu>` 、:example:`GN <bluetooth/bluedroid/classic_bt/bt_pan_gn>` 、:example:`NAP <bluetooth/bluedroid/classic_bt/bt_pan_nap>` のサンプルを参照してください。
+- **オブジェクトプッシュ**: オブジェクトの送信には OPP Client を、受信には OPP Server を使います。:example:`OPP Client <bluetooth/bluedroid/classic_bt/bt_opp_client>` と :example:`OPP Server <bluetooth/bluedroid/classic_bt/bt_opp_server>` のサンプルを参照してください。
 
-ESP-Bluedroid は、Android 標準の Bluetooth スタックである Bluedroid を改変したものです。Bluetooth Upper Layer （BTU） と Bluetooth Transport Controller 層 （BTC） の 2 層で構成されます。BTU 層は、L2CAP などの下位の Bluetooth プロトコルと、その他のプロファイルを処理します。BTU 層は、「bta」で始まるインターフェースを提供します。BTC 層は、主にアプリケーション層へ「esp」で始まるインターフェースを提供し、その他の処理を担います。API はすべて ESP_API 層にあります。開発するときは、「esp」で始まる Bluetooth Classic の API を使ってください。
+その他の Bluetooth Classic のサンプルについては、:example:`Bluetooth Classic のサンプル <bluetooth/bluedroid/classic_bt>` を参照してください。これらのサンプルには、必要な Bluetooth の設定が含まれています。
 
-- API リファレンス
+次のステップ
+------------
 
-  - :doc:`../../api-reference/bluetooth/bt_common`
-  - :doc:`../../api-reference/bluetooth/classic_bt`
-- :example:`サンプル <bluetooth/bluedroid/classic_bt>`
-
-アプリケーション
-----------------
-
-最上位の層はアプリケーションです。提供されている API とプロファイルを使い、ESP-Bluedroid スタックの上に独自のアプリケーションを構築して、用途に合わせた Bluetooth Classic アプリケーションを作成できます。
+- :doc:`プロファイルとプロトコル <profiles-protocols>`: 対応する Bluetooth Classic のプロファイルとプロトコル、各プロファイルが対応するロール、およびその API。
+- :doc:`Bluetooth Classic API <../../api-reference/bluetooth/classic_bt>`: Bluetooth Classic のプロファイルとプロトコル。
+- :doc:`Bluetooth 共通 API <../../api-reference/bluetooth/bt_common>`: Bluetooth Classic と Bluetooth LE で共有する初期化、有効化と無効化、デバイス管理。
+- :doc:`コントローラインターフェース API <../../api-reference/bluetooth/controller_vhci>` と :example:`Controller HCI UART のサンプル <bluetooth/hci/controller_hci_uart>`: ホストが別のデバイス上で動作する、コントローラのみの用途。

@@ -172,7 +172,7 @@ TWAI メッセージには複数種類があり、ヘッダで指定されます
 フレームタイムスタンプ
 ----------------------
 
-TWAI ドライバは受信成功フレームごとに 64 ビットタイムスタンプを生成できます。ノード作成時に :cpp:member:`twai_onchip_node_config_t::timestamp_resolution_hz` を設定して有効化します。タイムスタンプは受信フレームの :cpp:member:`twai_frame_t::header::timestamp` に格納されます。
+TWAI ドライバは受信成功フレームごとに 64 ビットタイムスタンプを生成できます。ノード作成時に :cpp:member:`twai_onchip_node_config_t::timestamp_resolution_hz` を設定して有効化します。タイムスタンプは受信フレームの :cpp:member:`twai_frame_t::header::timestamp` に格納されます。:cpp:member:`twai_event_callbacks_t::on_tx_done` または :cpp:member:`twai_event_callbacks_t::on_state_change` のコールバックが登録されていると、ドライバはそれらのイベントを処理するときに同じ時間基準を採取し、:cpp:member:`twai_tx_done_event_data_t::timestamp` と :cpp:member:`twai_state_change_event_data_t::timestamp` で報告します。送信完了の場合、その採取値は送信したフレームには書き込まれません。送信フレームでは、:cpp:member:`twai_frame_t::header::timestamp` は :cpp:member:`twai_frame_t::header::trigger_time` と同じ格納場所です。
 
 ノード時間はシステム時間を継承し、チップの電源投入から始まり、ノード存続中の停止／再開／BUS_OFF 状態の影響を受けません。
 
@@ -460,7 +460,7 @@ TWAI ISR を IRAM に配置（``CONFIG_TWAI_ISR_IN_IRAM``）有効時のリソ�
     - :example:`peripherals/twai/twai_error_recovery` は bus-off 状態からのノード回復と通信再開、バスエラー報告、ノード状態変化などのイベント情報を示します。
     - :example:`peripherals/twai/twai_network` は送信用とリッスン用の 2 ノードで、単発・一括データ送信とフィルタ設定による受信の使い方を示します。
     - :example:`peripherals/twai/cybergear` は TWAI 経由で XiaoMi CyberGear モータを制御する方法を示します。
-    - :example:`peripherals/twai/usb_twai_adapter` は USB-CAN アダプタの作り方と socket can デバイスへの列挙を示します。
+    - :example:`peripherals/twai/usb_twai_adapter` は USB-CAN アダプタの作り方を示します。SocketCAN デバイスとして列挙されるか WebUSB デバイスとして列挙されるかは、menuconfig で設定した USB VID/PID によります。
 
 API リファレンス
 ================

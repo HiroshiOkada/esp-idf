@@ -103,7 +103,7 @@ I2C マスターデバイスには、:cpp:type:`i2c_device_config_t` で指定�
 - :cpp:member:`i2c_device_config_t::dev_addr_length` は、スレーブデバイスのアドレスビット長を設定します。列挙子 :cpp:enumerator:`I2C_ADDR_BIT_LEN_7`、または対応している場合は :cpp:enumerator:`I2C_ADDR_BIT_LEN_10` から選べます。
 - :cpp:member:`i2c_device_config_t::device_address` は、生の I2C デバイスアドレスを設定します。デバイスアドレスをこのメンバへ直接渡してください。7 ビットアドレスのデバイスでは、読み書きビットを含む 8 ビットアドレスではなく、**7 ビット** のアドレスを使います。
 - :cpp:member:`i2c_device_config_t::scl_speed_hz` は、このデバイスの SCL 線の周波数を設定します。
-- :cpp:member:`i2c_device_config_t::scl_wait_us` は、SCL の待ち時間（μs）を設定します。スレーブのクロックストレッチはかなり長い時間続くことがあり（12 ms に達することもあります）、通常この値はあまり小さくしないでください。``0`` を設定すると、レジスタの既定値を使います。
+- :cpp:member:`i2c_device_config_t::scl_wait_us` は、SCL の待ち時間（μs）を設定します。スレーブのクロックストレッチはかなり長い時間続くことがあり（12 ms に達することもあります）、通常この値はあまり小さくしないでください。``0`` を設定すると、レジスタの既定値を使います。設定値がハードウェアの対応する最大タイムアウトを超えると、対応する最大値に切り詰められます。
 
 必須パラメータを :cpp:type:`i2c_device_config_t` 構造体へ設定したら、:cpp:func:`i2c_master_bus_add_device` を呼んで I2C デバイスのインスタンスを割り当て、マスターバスへ追加できます。この関数は、正常に動作すると I2C デバイスのハンドルを返します。特に、I2C バスが正しく初期化されていないときにこの関数を呼ぶと、:c:macro:`ESP_ERR_INVALID_ARG` エラーになります。
 
@@ -603,7 +603,7 @@ I2C は同期式の通信プロトコルですが、上のコールバックを�
 
     I2C マスターの非同期トランザクションは、まだ実験的な機能です（非同期トランザクションが非常に大きいと、メモリの問題が起きるためです）。
 
-- :cpp:member:`i2c_master_event_callbacks_t::on_recv_done` は、マスターの「トランザクション完了」イベント用のコールバック関数を設定します。関数のプロトタイプは :cpp:type:`i2c_master_callback_t` で宣言されています。
+- :cpp:member:`i2c_master_event_callbacks_t::on_trans_done` は、マスターの「トランザクション完了」イベント用のコールバック関数を設定します。関数のプロトタイプは :cpp:type:`i2c_master_callback_t` で宣言されています。
 
 I2C スレーブのコールバック
 ~~~~~~~~~~~~~~~~~~~~~~~~~~
@@ -692,6 +692,8 @@ Kconfig オプション
 - :example:`peripherals/i2c/i2c_slave_network_sensor` は、I2C 関連のアプリケーションを開発するために I2C スレーブを使う方法を示します。I2C スレーブをネットワークセンサーとして動作させ、イベントコールバックでデータを送受信する方法を示します。
 
 - :example:`peripherals/i2c/i2c_u8g2` は、I2C マスターモードで U8G2 ライブラリと接続し、OLED ディスプレイを制御する方法を示します。
+
+- :example:`peripherals/i2c/i2c_tps55288` は、I2C マスターから TPS55288 のバックブーストコンバータを制御し、コンソールで電圧、電流制限、出力の有効化を設定する方法を示します。
 
 API リファレンス
 ----------------

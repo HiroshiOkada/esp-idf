@@ -32,6 +32,8 @@
 
 1 回のビルドで ``app1.bin`` と ``app2.bin`` の両方ができ、それぞれに ``appN-flash`` と ``appN-menuconfig`` ターゲットがあります。
 
+``idf.py menuconfig`` で設定を開くには、どれか 1 つの実行ファイルについて ``menuconfig`` ターゲットを作ります。たとえば ``idf_create_menuconfig(app1.elf TARGET menuconfig)`` です。
+
 ``idf.py gdb`` などのツールが使う ``project_description.json`` と gdbinit ファイルを出すには、各実行ファイルについて ``idf_build_generate_metadata`` を呼びます。これらの出力はプロジェクト全体の既定パスへ書かれるため、2 つ目以降の実行ファイルには、メタデータと gdbinit ファイルがほかを上書きしないよう、別々の ``OUTPUT_FILE`` と ``GDBINIT_DIR`` を与える必要があります。
 
 .. code-block:: cmake

@@ -20,3 +20,4 @@ ESP-IDF に付属するコマンドラインツールです。
    ビルドファイル <idf-build-file>
    esp-clangd <esp-clangd>
    QEMU <qemu>
+   :TARGET_SUPPORT_ESP_EMU: esp-emu <esp-emu>
