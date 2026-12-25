@@ -58,6 +58,12 @@ USB Serial/JTAG コントローラのコンソール
 
 USB Serial/JTAG コントローラは、{IDF_TARGET_NAME} を自動的にダウンロードモードへ入れられます。通常どおり書き込み、システム上の USB Serial/JTAG コントローラのポートを指定します。``PORT`` はそのポート名です。``idf.py flash -p PORT`` を実行します。
 
+.. only:: esp32s31
+
+    .. note::
+
+        フラッシュが空のとき（たとえば新しいチップ）は、既定の SPI Boot モードでチップが再起動を繰り返し、ホスト上で USB Serial/JTAG ポートが現れたり消えたりすることがあります。最初の書き込みを確実に行うには、チップをリセットするあいだ GPIO61 を Low、GPIO60 を High に保ち、手動で Joint Download Boot モードに入れてください。
+
 .. note::
 
     USB Serial/JTAG コントローラのシリアルポートは、通常は次の名前で現れます。

@@ -12,6 +12,7 @@ ESP-IDF は主に C で書かれており、C API を提供します。ただし
 - :ref:`cplusplus_exceptions`
 - :ref:`cplusplus_multithreading`
 - :ref:`cplusplus_rtti`
+- :ref:`cplusplus_static_destructors`
 - :doc:`スレッドローカルストレージ <thread-local-storage>` （``thread_local`` キーワード）
 - :ref:`cplusplus_filesystem`
 - :ref:`cplusplus_limitations` を除く GCC が実装するすべての C++ 機能。GCC が実装する機能の詳細は `GCC ドキュメント <https://gcc.gnu.org/projects/cxx-status.html>`_ を参照してください。
@@ -94,6 +95,24 @@ ESP-IDF における RTTI サポートは既定で無効ですが、``CONFIG_COM
 このオプションを有効にすると、すべての C++ ファイルが RTTI サポート付きでコンパイルされ、``dynamic_cast`` 変換と ``typeid`` 演算子が使えます。通常、バイナリサイズは数十 kB 増えます。
 
 ESP-IDF で RTTI を使う例は :example:`cxx/rtti` を参照してください。この例では RTTI を有効にし、コンパイル時 RTTI サポートを示し、オブジェクトと関数のデマングルされた型名の出力方法、および共通基底クラスから派生した 2 クラスのオブジェクトに対する dynamic_cast の挙動を示します。
+
+.. _cplusplus_static_destructors:
+
+静的オブジェクトのデストラクタ
+------------------------------
+
+GCC でビルドすると、ESP-IDF は C++ コードを ``-fuse-cxa-atexit`` 付きでコンパイルします。そのため既定では、非自明なデストラクタを持つ静的記憶域期間のオブジェクト（関数ローカルの ``static`` オブジェクトを含む）は、構築時にデストラクタを ``__cxa_atexit()`` へ登録します。newlib では、``exit()`` はこれらのデストラクタを実行してからアボートします。既定の C ライブラリである picolibc では、``exit()`` はそれらを実行せずにアボートします。:cpp:func:`esp_restart` は、それらを実行しません。
+
+``exit()`` によるこれらのデストラクタ実行に依存しないアプリケーションは、``CONFIG_COMPILER_CXX_STATIC_DESTRUCTORS`` を無効にして、登録されないようにできます。これにより、C ライブラリと、ほかに ``atexit()`` を呼ぶものがあるかどうかに応じて、静的 RAM を節約できます。
+
+- picolibc では、ほかに ``atexit()`` や ``on_exit()`` を呼ぶものがなければおよそ 380 バイト（libc の終了ハンドラ表）。そうでなければ節約なし。
+- newlib では、ほかに ``atexit()`` を呼ぶものがなければおよそ 420 バイト。そうでなければおよそ 260 バイト。
+
+これには libstdc++ 自身からの呼び出しも含まれます。たとえば、``thread_local`` オブジェクトがデストラクタを持つときや、``iostream`` を使うときです。
+
+このオプションを無効にしても、``thread_local`` オブジェクトのデストラクタは、そのスレッドが終了するときに実行されます。
+
+このオプションは GCC ツールチェーンでのみ使えます。Clang のビルドは ``-fno-use-cxa-atexit`` を使います。
 
 .. _cplusplus_filesystem:
 

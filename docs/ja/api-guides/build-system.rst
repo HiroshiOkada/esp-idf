@@ -951,7 +951,9 @@ ESP-IDF の CMake ベースのビルドシステムをデバッグするとき�
 
 既定では、未定義の変数に対する警告は無効です。
 
-有効にするには、CMake_ に ``--warn-uninitialized`` を渡すか、``idf.py`` に ``--cmake-warn-uninitialized`` を渡します。ビルドの中で未定義の変数が参照されると、警告が表示されます。不具合のある CMake ファイルを見つけるときに役立ちます。
+有効にするには、CMake_ に ``--warn-uninitialized`` フラグ（CMake 4.4 以降では ``-Wuninitialized``）を渡すか、``idf.py`` に ``--cmake-warn-uninitialized`` フラグを渡します。ビルドの中で未定義の変数が参照されると、警告が表示されます。不具合のある CMake ファイルを見つけるときに役立ちます。
+
+CMake 4.4 以降では、この設定はビルドディレクトリの CMake キャッシュに残り、そのディレクトリでの以降の CMake 実行でも警告が出続けます。再び止めるには、CMake_ に ``-Wno-uninitialized`` を渡します。``idf.py`` は、``--cmake-warn-uninitialized`` なしで CMake を実行するとき、たとえば ``idf.py reconfigure`` のときに、このフラグを渡します。ビルド処理が始めた CMake の実行では、この設定が維持されます。
 
 詳細は、:idf_file:`/tools/cmake/project.cmake` と、:idf:`/tools/cmake/` にある補助関数を参照してください。
 

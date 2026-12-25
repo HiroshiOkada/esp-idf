@@ -226,13 +226,7 @@ PWM コントローラーは、デューティサイクルを徐々に自動で�
 
 .. note::
 
-    .. only:: SOC_CLK_RC_FAST_SUPPORT_CALIBRATION
-
-        1. {IDF_TARGET_NAME} で LEDC のクロック源に RC_FAST_CLK を選ぶと、クロックの正確な周波数を得るために内部キャリブレーションが実行されます。これにより、出力 PWM 信号の周波数の精度が確保されます。
-
-    .. only:: not SOC_CLK_RC_FAST_SUPPORT_CALIBRATION
-
-        1. {IDF_TARGET_NAME} で LEDC のクロック源に RC_FAST_CLK を選ぶと、出力 PWM 信号の周波数があまり正確でないことがあります。ハードウェアの制限により、クロックの正確な周波数を得る内部キャリブレーションが行われず、理論上の周波数値が使われるためです。
+    1. {IDF_TARGET_NAME} で LEDC のクロック源に RC_FAST_CLK を選ぶと、クロックの正確な周波数を得るために内部キャリブレーションが実行されます。これにより、出力 PWM 信号の周波数の精度が確保されます。
 
     .. only:: not SOC_LEDC_HAS_TIMER_SPECIFIC_MUX
 

@@ -10,18 +10,18 @@ BR/EDR コントローラの機能設定
 
 {IDF_TARGET_NAME} は、Bluetooth Classic に **Orca BR/EDR Controller** を使います。機能は、ビルド時に :component_file:`bt/porting_btdm/controller/bredr/Kconfig.in` の Kconfig オプションで選択します。オプションは、次の 2 種類に分かれます。
 
-- **機能オプション**: Link Manager （LM/LMP） の機能と、それを実装する HCI コマンドを有効にするかどうかを制御します。無効にした機能はコントローラに登録されず、関連する HCI コマンドは **Unknown HCI Command** (``0x01``) を返します。
+- **機能オプション**: Link Manager （LM/LMP） の機能と、それを実装する HCI コマンドを有効または無効にします。無効にした機能はコントローラに登録されず、関連する HCI コマンドは **Unknown HCI Command** (``0x01``) を返します。
 - **リソースとチューニングのオプション**: 接続数の上限、バッファ数、デフォルトの TX 電力、CCA などのパラメータを設定します。これら自体では、HCI コマンドを登録したり、登録を解除したりしません。
 
 設定のパスは次のとおりです。
 
-**Component config** > **Bluetooth** > **Controller Options** > **BR/EDR Controller Options** （コンポーネント設定 > Bluetooth > コントローラのオプション > BR/EDR コントローラのオプション）
+``Component config`` > ``Bluetooth`` > ``Controller Options`` > ``BR/EDR Controller Options`` （コンポーネント設定 > Bluetooth > コントローラのオプション > BR/EDR コントローラのオプション）
 
 .. note::
 
     ESP-Bluedroid の HFP を有効にすると、``CONFIG_BT_CTRL_BR_EDR_MAX_SYNC_CONN`` のデフォルトは ``1`` になり、範囲は ``1`` から ``3`` に制限されます。HFP には、少なくとも 1 本の SCO/eSCO 接続が必要だからです。
 
-BR/EDR を有効にしている場合 （**BR/EDR Only** または **Dual Mode**）、inquiry、ACL 接続、ペアリング、暗号化、sniff、ロールスイッチ、scan/page、AFH、EIR、情報取得といった標準コマンドは、下の任意の機能オプションを有効にしなくても使えます。
+BR/EDR を有効にしている場合 （``BR/EDR Only`` または ``Dual Mode``）、inquiry、ACL 接続、ペアリング、暗号化、sniff、ロールスイッチ、scan/page、AFH、EIR、情報取得といった標準コマンドは、下の任意の機能オプションを有効にしなくても使えます。
 
 HCI の名前とオペコードは Bluetooth Core Specification に従います。表では、オペコードを Opcode Group Field （OGF） と Opcode Command Field （OCF） の組で示します。例えば ``0x01/0x0028`` です。Espressif のベンダーコマンドは OGF ``0x3F`` を使います。
 
@@ -33,7 +33,7 @@ HCI の名前とオペコードは Bluetooth Core Specification に従います�
    :widths: 30 28 42
 
    * - Kconfig オプション
-     - LM / LMP の機能
+     - LM/LMP の機能
      - HCI コマンド （オペコード）
    * - ``CONFIG_BT_CTRL_BR_EDR_MAX_SYNC_CONN`` > 0
      - SCO リンク。eSCO （EV3）
@@ -68,7 +68,7 @@ HCI の名前とオペコードは Bluetooth Core Specification に従います�
        | ``HCI_Write_Hold_Mode_Activity`` (``0x03/0x002C``)
    * - ``CONFIG_BT_CTRL_BR_EDR_APB_EN``
      - Active Peripheral Broadcast （APB）。LM での truncated page 対応
-     - APB だけの専用 HCI コマンドはありません。Truncated page と CSB 受信の HCI コマンドは、``CONFIG_BT_CTRL_BR_EDR_CPB_RX_EN`` によって登録されます。
+     - APB だけの専用 HCI コマンドはありません。Truncated page/CSB 受信の HCI コマンドは、``CONFIG_BT_CTRL_BR_EDR_CPB_RX_EN`` によって登録されます。
    * - | ``CONFIG_BT_CTRL_BR_EDR_APB_EXT_EN``
        | + ``CONFIG_BT_CTRL_BR_EDR_APB_EXT_BCST_ENC_EN``
      - ブロードキャスト暗号化
@@ -157,8 +157,9 @@ HCI の名前とオペコードは Bluetooth Core Specification に従います�
        | ``CONFIG_BT_CTRL_BR_EDR_TX_PWR_ACL_MAX``
        | ``CONFIG_BT_CTRL_BR_EDR_TX_PWR_PAGE``
        | ``CONFIG_BT_CTRL_BR_EDR_TX_PWR_PSCAN``
+       | ``CONFIG_BT_CTRL_BR_EDR_TX_PWR_INQ``
        | ``CONFIG_BT_CTRL_BR_EDR_TX_PWR_ISCAN``
-     - | ACL、Page、Page Scan、Inquiry Scan のデフォルト TX 電力です （dBm）。
+     - | ACL、Page、Page Scan、Inquiry、Inquiry Scan のデフォルト TX 電力です （dBm）。
        | チップが実際に対応する TX 電力の範囲は、関数 :cpp:func:`esp_bredr_tx_power_range_get` で取得できます。範囲外の値は拒否されます。
        | ACL リンクの電力は、ピアの LMP 電力制御リクエストに応じて調整できます。ACL の初期電力は ``TX_PWR_PAGE`` （Central） または ``TX_PWR_PSCAN`` （Peripheral） から取ります。可能なら、これらを ACL の最小値と最大値の範囲に収めてください。
    * - ``CONFIG_BT_CTRL_BR_EDR_DYNAMIC_TX_PWR_EN``

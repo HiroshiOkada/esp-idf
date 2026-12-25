@@ -682,6 +682,8 @@ ACK フレームの形式:
 
    ここに ``*`` が 2 つあるのは、送出するデータの長さが未知であることを意味します。そのため、関数自身がメモリを割り当てる（malloc する）か、グローバル変数を指すようにし、``need_free`` でそのメモリを解放する必要があるかを知らせる必要があります。
 
+   独自の Negotiate_data_handler を実装する場合は、共有鍵を入れたあとで、その中から :cpp:func:`esp_blufi_rx_worker_release` を呼んでください。MPI アクセラレータがないターゲットでは、これで NimBLE の BluFi 受信タスクが解放されます。それ以外の構成では、この呼び出しは何もしません。
+
    .. code-block:: c
 
        typedef int (* esp_blufi_encrypt_func_t)(uint8_t iv8, uint8_t *crypt_data, int crypt_len)

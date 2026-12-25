@@ -148,6 +148,12 @@ USB-UART ブリッジが外付けのこともあります。小型の開発ボ�
 
     {IDF_TARGET_NAME} の USB は、**D+** に **{IDF_TARGET_USB_PIN_DP}**、**D-** に **{IDF_TARGET_USB_PIN_DM}** を使います。
 
+    .. only:: esp32s31
+
+        .. note::
+
+            {IDF_TARGET_NAME} には、独立した USB インターフェースが 2 つあります。**GPIO33** （D-） と **GPIO34** （D+） は USB Serial/JTAG コントローラに接続され、書き込みとデバッグの既定の USB ポートです。専用の **USB_DP** ピンと **USB_DM** ピンは、別の USB 2.0 High-Speed OTG コントローラに接続されます。アプリケーションが初期化しない限り、SPI Boot モードでは USB ホストはこのコントローラを既定では認識しません。このインターフェース経由の ROM 書き込みには、Joint Download Boot モードが必要です。
+
     .. only:: SOC_USB_SERIAL_JTAG_SUPPORTED
 
         .. only:: not SOC_USB_OTG_SUPPORTED

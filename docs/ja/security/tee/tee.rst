@@ -164,7 +164,7 @@ ESP-TEE に対応するチップのセキュアサービスの一覧は、``comp
 
 TEE ファームウェアは、ESP-IDF のバージョンとは独立した自身のバージョンを、アプリケーション記述子 （:cpp:type:`esp_app_desc_t` ） の ``version`` フィールドに持ちます。このバージョンは TEE の起動ログに出力され、:doc:`アテステーション <tee-attestation>` トークンを通じて報告されます。
 
-バージョンは :component_file:`esp_tee/version.cmake` と :component_file:`esp_tee/include/esp_tee_version.h` で定義され、``<major>.<minor>.<patch>~v<IDF major>.<IDF minor>.<IDF patch>`` の形式です （たとえば ``1.2.0~v6.2.0`` ）。`セマンティックバージョニング <https://semver.org/>`_ に従います。TEE のバージョンは TEE のソースを識別し、接尾辞はビルドに使った ESP-IDF のリリースを識別します。
+バージョンは :component_file:`esp_tee/version.cmake` と :component_file:`esp_tee/include/esp_tee_version.h` で定義され、``<major>.<minor>.<patch>~v<IDF major>.<IDF minor>.<IDF patch>`` の形式です （たとえば ``1.4.0~v6.3.0`` ）。TEE のバージョンは TEE のソースを識別し、接尾辞はビルドに使った ESP-IDF のリリースを識別します。
 
 .. list-table::
    :header-rows: 1
@@ -175,10 +175,12 @@ TEE ファームウェアは、ESP-IDF のバージョンとは独立した自�
    * - ``1.0.x``
      - v5.5
    * - ``1.1.x``
-     - v6.0、v6.1
+     - v6.0
    * - ``1.2.x``
-     - v6.2
+     - v6.1
    * - ``1.3.x``
+     - v6.2
+   * - ``1.4.x``
      - v6.3
 
 .. note::
@@ -195,6 +197,29 @@ TEE バイナリは、REE アプリケーションの設定にかかわらず再
 イメージには、パッケージングのメタデータ （フラッシュのモード、周波数、サイズ、チップリビジョンの範囲、バージョン文字列、ESP-IDF のバージョン、ELF ダイジェスト） が引き続き埋め込まれます。そのため、コンパイルされたコードが変わらなくても、このメタデータが変わるとイメージ全体の SHA-256 は変わります。
 
 **コードハッシュ** は、イメージヘッダー、アプリ記述子、チェックサム、付加されたダイジェストを除き、イメージのセグメントだけを対象とするため、コンパイルされたコードを識別します。ビルド済みイメージから :component_file:`esp_tee/scripts/esp_tee_code_hash/esp_tee_code_hash.py` で計算でき、デバイスがアテステーショントークンで報告します （:doc:`アテステーション <tee-attestation>` を参照）。
+
+.. _tee-limitations:
+
+制限
+----
+
+- TEE 内のマルチタスクはサポートされていません。セキュアサービスコールは順番に処理され、新しい要求は進行中の呼び出しが完了するまで保留のままです。
+- TEE がフラッシュへアクセスしているあいだ、同時のフラッシュアクセスを防ぐため、スケジューラは停止し、IRAM にない割り込みはすべて無効になります。
+- 次の機能は、まだサポートされていません。
+
+  .. list::
+
+      - :doc:`ライトスリープとディープスリープのモード <../../api-reference/system/sleep_modes>`
+      :SOC_SPIRAM_SUPPORTED: - :doc:`外部 RAM （PSRAM） <../../api-guides/external-ram>`
+
+- 次のペリフェラルは TEE 用に予約されており、REE からはアクセスできません。
+
+  .. list::
+
+      - Memory Monitor
+      - Debug Assistant （領域の監視）
+      - RISC-V Trace Encoder （``CONFIG_ESP_RISCV_TRACE_ENABLE`` を参照）
+      :SOC_KEY_MANAGER_SUPPORT_KEY_DEPLOYMENT: - Key Manager と Hardware Unique Key （HUK）
 
 アプリケーション例
 ------------------

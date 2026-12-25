@@ -5,225 +5,78 @@
 
 :link_to_translation:`en:[English]`
 
-Bluetooth システムでは、次のように定義します。
+Bluetooth では、プロファイルとプロトコルの役割が異なります。
 
-- **プロトコル （Protocol）**: データ転送、リンク制御、セキュリティサービス、サービス情報の交換など、特定の機能を実現するために必要な下位の通信の仕組みを定義します。
-- **プロファイル （Profile）**: オーディオのストリーミング、遠隔制御、シリアル通信など、Bluetooth システムが提供する機能を定義します。これらの機能は、下位のプロトコルに依存します。
+- **プロファイル**: デバイスの発見、オーディオのストリーミング、音声通話、シリアル通信など、アプリケーションの機能と手順を定義します。通常は 1 つ以上のプロトコルの上に実装します。
+- **プロトコル**: データ転送、プロトコルの多重化、サービス発見、オーディオ転送など、通信の仕組みを提供します。
 
-ESP-Bluedroid が対応する Bluetooth Classic のプロファイルを、次の表にまとめます。
+プロファイル
+------------
+
+次の表は、ESP-Bluedroid が対応する Bluetooth Classic のプロファイルです。
 
 .. list-table::
     :header-rows: 1
 
     * - プロファイル
       - 対応ロール
-      - 説明
+      - 主な機能
+      - API
     * - GAP
       - —
-      - デバイスの検出、接続、セキュリティ管理
+      - デバイスの発見、接続の確立、セキュリティ管理
+      - :doc:`GAP API </api-reference/bluetooth/esp_gap_bt>`
     * - A2DP
       - Source, Sink
-      - 高品質なオーディオストリーミング
+      - オーディオのストリーミング
+      - :doc:`A2DP API </api-reference/bluetooth/esp_a2dp>`
     * - AVRCP
       - Controller, Target
-      - オーディオ/ビデオの遠隔制御
+      - メディアの遠隔制御
+      - :doc:`AVRCP API </api-reference/bluetooth/esp_avrc>`
     * - HFP
-      - AG, HF
-      - ハンズフリー通話
+      - Audio Gateway （AG）、Hands-Free Unit （HF）
+      - ハンズフリー音声通信
+      - :doc:`HFP Client API </api-reference/bluetooth/esp_hf_client>` 、:doc:`HFP AG API </api-reference/bluetooth/esp_hf_ag>`
     * - SPP
       - Server, Client
-      - シリアルデータの転送
-
-上のプロファイルは、L2CAP、SDP、RFCOMM、AVDTP、AVCTP を基に実装しています。プロトコルスタックを次に示します。
-
-.. code-block:: text
-
-    ┌───────────────────────────────────────────────────────┐
-    │                     Applications                      │
-    ├───────────────────────────────────────────────────────┤
-    │                       Profiles                        │
-    │ ┌───────┬───────┬───────┬───────┬───────┐             │
-    │ │  GAP  │ A2DP  │ AVRCP │  HFP  │  SPP  │             │
-    │ └───────┴───┬───┴───┬───┴───┬───┴───┬───┘             │
-    ├─────────────┼───────┼───────┼───────┼─────────────────┤
-    │             │       │       │       │    Transport    │
-    │        ┌────┴───┬───┴───┬───┴───────┴────┬───────┐    │
-    │        │ AVDTP  │ AVCTP │    RFCOMM      │  SDP  │    │
-    │        └────┬───┴───┬───┴────────┬───────┴───┬───┘    │
-    ├─────────────┴───────┴────────────┴───────────┴────────┤
-    │                        L2CAP                          │
-    ├───────────────────────────────────────────────────────┤
-    │                         HCI                           │
-    └───────────────────────────────────────────────────────┘
-
-.. centered:: Bluetooth Classic のプロトコルスタック
-
-各層の機能は次のとおりです。
-
-- **L2CAP、SDP**: Bluetooth Classic のホストスタックに必要なコアプロトコルです。
-- **RFCOMM**: シリアルケーブルをエミュレートするプロトコルで、SPP と HFP のトランスポートを提供します。
-- **AVDTP、AVCTP**: オーディオ/ビデオのトランスポートと制御のプロトコルで、A2DP と AVRCP のトランスポートを提供します。
-- **Profiles**: アプリケーション固有の機能を定義します。
+      - シリアルデータ通信
+      - :doc:`SPP API </api-reference/bluetooth/esp_spp>`
+    * - HID Device
+      - Device
+      - キーボードやマウスなどの HID デバイスとして動作します
+      - :doc:`HID Device API </api-reference/bluetooth/esp_hidd>`
+    * - HID Host
+      - Host
+      - リモートの HID デバイスに接続します
+      - :doc:`HID Host API </api-reference/bluetooth/esp_hidh>`
+    * - PAN
+      - PAN User （PANU）、Group Network （GN）、Network Access Point （NAP）
+      - Bluetooth 上の IP ネットワーキング
+      - :doc:`PAN API </api-reference/bluetooth/esp_pan>`
+    * - OPP
+      - Server, Client
+      - オブジェクトプッシュ
+      - :doc:`OPP API </api-reference/bluetooth/esp_opp>`
 
 プロトコル
 ----------
 
-L2CAP
-^^^^^
+上記のプロファイルが使う主なプロトコルは次のとおりです。
 
-論理リンク制御およびアダプテーションプロトコル （L2CAP） は、Bluetooth Classic のホストスタックの中核プロトコルです。主な機能は次のとおりです。
+**コアプロトコル**
 
-- 上位層プロトコルの多重化
-- データの分割と再構成
-- サービス品質 （QoS） の情報転送
+- **L2CAP （Logical Link Control and Adaptation Protocol）**: 上位層プロトコルを多重化し、Bluetooth Classic リンク上で通信チャネルを提供します。:doc:`L2CAP API </api-reference/bluetooth/esp_l2cap_bt>` を参照してください。
+- **SDP （Service Discovery Protocol）**: クライアントがリモートの SDP サーバーからサービスと属性を発見できるようにします。:doc:`SDP API </api-reference/bluetooth/esp_sdp>` を参照してください。
 
-L2CAP では、チャネル指向のインターフェースを介して、複数のアプリケーションが 1 本の ACL-U 論理リンクを共有できます。
+**オーディオとメディア**
 
-L2CAP チャネルは、次の動作モードに対応します。
+- **AVDTP （Audio/Video Distribution Transport Protocol）**: L2CAP 上で A2DP のオーディオを転送します。
+- **AVCTP （Audio/Video Control Transport Protocol）**: 制御チャネル上の L2CAP で AVRCP コマンドを転送します。ESP-Bluedroid は AVCTP のブラウジングチャネルを有効にしません。
+- **SCO/eSCO （Synchronous Connection-Oriented または Extended Synchronous Connection-Oriented）**: HFP のオーディオを運びます。L2CAP は経由しません。
 
-- 基本 L2CAP モード
-- フロー制御モード
-- 再送モード
-- 拡張再送モード
-- ストリーミングモード
+**データとネットワーキングのプロトコル**
 
-ACL-U 論理リンクが対応するのは、基本 L2CAP モード、拡張再送モード、ストリーミングモードです。
-
-SDP
-^^^^^
-
-サービス検出プロトコル （SDP） を使うと、アプリケーションは他の Bluetooth デバイスが提供するサービスを検出し、サービスの特性を取得できます。SDP では、SDP サーバーとクライアントが通信します。
-
-- **サーバー**: 利用できるサービスを記述したサービスレコードの表を保持します。
-- **クライアント**: SDP リクエストを送り、サーバーのサービスレコードを問い合わせます。
-
-RFCOMM
-^^^^^^
-
-シリアルケーブルエミュレーションプロトコル （RFCOMM） は L2CAP の上で動作し、アプリケーションにシリアル通信に似たインターフェースを提供します。SPP と HFP の基礎であり、複数の同時接続に対応しながら、RS-232 の制御信号とデータの流れを模擬します。
-
-AVDTP
-^^^^^
-
-オーディオ/ビデオ配信トランスポートプロトコル （AVDTP） は、L2CAP 上でオーディオとビデオのストリームを転送し、A2DP の下位トランスポートになります。AVDTP は、次の要素で構成されます。
-
-- **シグナリングエンティティ**: ストリームのパラメータをネゴシエートします。
-- **トランスポートエンティティ**: メディアストリームを伝送します。
-
-AVCTP
-^^^^^
-
-オーディオ/ビデオ制御トランスポートプロトコル （AVCTP） は、AV/C コマンドとレスポンスを運び、AVRCP のトランスポートサービスを提供します。次の 2 つのチャネルに対応します。
-
-- **制御チャネル**: 制御コマンドを伝送します。
-- **ブラウジングチャネル**: ブラウジングコマンドを伝送します。
-
-プロファイル
-------------
-
-GAP
-^^^^^
-
-汎用アクセスプロファイル （GAP） は、デバイスの検出、接続の確立、セキュリティ管理の基本手順を定義します。GAP は、他のすべてのプロファイルの基礎です。
-
-詳細は :doc:`GAP API </api-reference/bluetooth/esp_gap_bt>` を参照してください。
-
-A2DP
-^^^^
-
-高度オーディオ配信プロファイル （A2DP） は、ACL チャネル上で高品質なオーディオをストリーミングするための、アプリケーションレベルの仕様と手順を定義します。
-
-**ロール:**
-
-- **Source （SRC）**: オーディオのソースです。例: 電話、PC。
-- **Sink （SNK）**: オーディオのシンクです。例: Bluetooth スピーカー、ヘッドホン。
-
-**オーディオコーデック:**
-
-- SBC （Sub-Band Coding）。A2DP 仕様で必須です。
-
-A2DP は GAP と汎用オーディオ/ビデオ配信プロファイル （GAVDP） に基づき、オーディオ/ビデオストリームの確立を担います。依存関係は :ref:`profile-dependencies` を参照してください。
-
-詳細は :doc:`A2DP API </api-reference/bluetooth/esp_a2dp>` を参照してください。
-
-AVRCP
-^^^^^
-
-オーディオ/ビデオ遠隔制御プロファイル （AVRCP） は、オーディオ/ビデオ機器を遠隔から制御するための標準インターフェースを定義します。
-
-**ロール:**
-
-- **Controller （CT）**: 制御コマンドを開始するデバイスです。
-- **Target （TG）**: コマンドを受信して応答するデバイスです。
-
-**対応するコマンド:**
-
-PASS THROUGH コマンドで、再生、一時停止、停止、前へ、次へ、音量制御などに対応します。
-
-**機能カテゴリ:**
-
-- プレーヤー/レコーダー
-- モニター/アンプ （デフォルトの設定）
-- チューナー
-- メニュー
-
-A2DP と AVRCP は、通常は組み合わせて使います。
-
-- A2DP は、高品質なオーディオのストリーミングを扱います。
-- AVRCP は、オーディオ/ビデオ機器の遠隔制御を扱います。
-- 下位層では、AVDTP （オーディオストリーム用） と AVCTP （制御コマンド用） が、L2CAP チャネル上でデータとコマンドを伝送します。
-
-A2DP と AVRCP の依存関係は :ref:`profile-dependencies` を参照してください。
-
-.. _profile-dependencies:
-
-.. figure:: ../../../_static/profile-dependencies.png
-   :align: center
-   :width: 50%
-   :alt: プロファイルの依存関係
-
-   プロファイルの依存関係
-
-詳細は :doc:`AVRCP API </api-reference/bluetooth/esp_avrc>` を参照してください。
-
-HFP
-^^^^^
-
-ハンズフリープロファイル （HFP） は、ハンズフリー機器と携帯電話が Bluetooth 経由で通信するための、アプリケーションレベルの仕様を定義します。
-
-**ロール:**
-
-- **Audio Gateway （AG）**: 通常は電話です。
-- **Hands-Free Unit （HF）**: 例: カーキット、Bluetooth ヘッドセット。
-
-**オーディオコーデック:**
-
-- CVSD: 狭帯域の音声コーデックです。
-- mSBC: 広帯域の音声コーデックです。
-
-**主な機能:**
-
-- 着信への応答、通話の終了、着信の拒否
-- 音量制御
-- 音声ダイヤル
-- 発信者番号表示
-
-詳細は :doc:`HFP API </api-reference/bluetooth/esp_hf_defs>` を参照してください。
-
-SPP
-^^^^^
-
-シリアルポートプロファイル （SPP） は、RFCOMM プロトコルに基づくシリアル通信のアプリケーションを定義し、Bluetooth 上で RS-232 形式のデータ伝送を可能にします。
-
-**ロール:**
-
-- **Server**: 接続を待ち受けるデバイスです。
-- **Client**: 接続を開始するデバイスです。
-
-**用途:**
-
-- デバイスの設定とデバッグ
-- センサーデータの転送
-- ポイントツーポイントのデータ交換
-
-詳細は :doc:`SPP API </api-reference/bluetooth/esp_spp>` を参照してください。
+- **RFCOMM**: SPP と HFP のシグナリング向けに、L2CAP 上でシリアル通信に似た接続を提供します。
+- **BNEP （Bluetooth Network Encapsulation Protocol）**: PAN 向けに、L2CAP 上でネットワークパケットを運びます。
+- **OBEX （Object Exchange Protocol）**: オブジェクトを転送します。OPP は RFCOMM または L2CAP 上の OBEX を使えます。AVRCP のカバーアートは、L2CAP 上の OBEX を使います。

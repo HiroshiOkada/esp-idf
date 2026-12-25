@@ -4,216 +4,144 @@
 :link_to_translation:`en:[English]`
 
 
-Bluetooth\ :sup:`®` 無線技術は、信頼性、低消費電力、コスト効率で知られる短距離通信の規格です。主に次の 2 種類に分かれます。
+Bluetooth\ :sup:`®` 無線技術は、主に次の 2 種類に分かれる短距離通信の規格です。
 
-- **Bluetooth Classic:** 連続した高スループットのデータストリーミング向けに最適化されており、音声伝送などの用途に適しています。
-- **Bluetooth Low Energy（Bluetooth LE）:** 低消費電力で断続的なデータ伝送向けに設計されており、センサーやウェアラブルなどの機器に適しています。
+- **Bluetooth Classic:** 音声伝送など、連続した高スループットのデータストリーミング向けに最適化されています。
+- **Bluetooth Low Energy （Bluetooth LE）:** センサーやウェアラブルなど、低消費電力で断続的なデータ伝送向けに設計されています。
 
-.. only:: esp32
+.. only:: SOC_BT_CLASSIC_SUPPORTED
 
-   {IDF_TARGET_NAME} はデュアルモードの Bluetooth に対応しており、Bluetooth Classic と Bluetooth LE の両方の機能を使えます。
+   {IDF_TARGET_NAME} はデュアルモードの Bluetooth、つまり Bluetooth Classic と Bluetooth LE の両方に対応しています。
 
 
-チップの Bluetooth 対応
------------------------
+チップごとの Bluetooth 対応
+---------------------------
 
-次の表は、ESP-IDF で Bluetooth に対応する ESP チップと、対応する Bluetooth の種類をまとめたものです（Y は対応、N は非対応）。
+次の表は、ESP-IDF における ESP チップの Bluetooth 対応をまとめたものです。
 
 .. list-table::
     :header-rows: 1
 
     * - チップシリーズ
-      - Bluetooth Classic（BR/EDR）
+      - Bluetooth Classic （BR/EDR）
       - Bluetooth LE
     * - ESP32
-      - Y
-      - Y
+      - |supported|
+      - |supported|
     * - ESP32-S3
-      - N
-      - Y
+      - |unsupported|
+      - |supported|
+    * - ESP32-S31
+      - |supported|
+      - |supported|
     * - ESP32-C2
-      - N
-      - Y
+      - |unsupported|
+      - |supported|
     * - ESP32-C3
-      - N
-      - Y
+      - |unsupported|
+      - |supported|
     * - ESP32-C5
-      - N
-      - Y
+      - |unsupported|
+      - |supported|
     * - ESP32-C6
-      - N
-      - Y
+      - |unsupported|
+      - |supported|
     * - ESP32-C61
-      - N
-      - Y
+      - |unsupported|
+      - |supported|
     * - ESP32-H2
-      - N
-      - Y
+      - |unsupported|
+      - |supported|
+    * - ESP32-H4
+      - |unsupported|
+      - |supported|
 
 
 Bluetooth プロトコルスタック
 ----------------------------
 
-Bluetooth プロトコルスタックは、階層型の通信アーキテクチャです。Bluetooth デバイスが互いを発見し、接続を確立し、データを交換し、安全で信頼性のある通信を行う方法を定義します。図 :ref:`bluetooth-core-system-architecture` に示すとおり、スタックは主にコントローラスタックとホストスタックの 2 つからなり、HCI（Host Controller Interface）を介して通信します。
-
-.. _bluetooth-core-system-architecture:
-
-.. figure:: ../../../_static/bluetooth-core-system-architecture.png
-    :align: center
-    :width: 80%
-    :alt: Bluetooth コアシステムのアーキテクチャ
-
-    Bluetooth コアシステムのアーキテクチャ（出典: Bluetooth Core Specification）
+Bluetooth プロトコルスタックは、Bluetooth デバイスが互いを発見し、接続を確立し、データを交換する方法を定義する階層型の通信アーキテクチャです。コントローラスタックとホストスタックからなり、HCI （Host Controller Interface） を介して通信します。
 
 
 **コントローラスタック**
 
-コントローラスタックは、ハードウェアレベルの動作と下位のリンク制御を扱います。次の要素を含みます。
+コントローラスタックには、通常次の要素が含まれます。
 
-- **PHY（物理層）:** 2.4 GHz の ISM バンドで、Bluetooth 信号の送信と受信を扱います。
+- **PHY （物理層）:** Bluetooth の無線信号を送受信します。
 
-- **Baseband（ベースバンド）:** 周波数ホッピング、パケットのフォーマット、誤り訂正など、下位のタイミングと制御を扱います。
+- **Baseband （ベースバンド）:** タイミングとパケット処理を管理します。
 
-- **Link Controller（リンクコントローラ）:** デバイスの接続と切断の状態機械、フロー制御、再送を扱います。
+- **Link Layer （リンク層）:** Bluetooth リンクの確立、維持、データ伝送を管理します。
 
-- **Link Manager（リンクマネージャ）:** リンクの確立、認証、暗号化、電力制御を扱います。
-
-- **Device Manager（デバイスマネージャ）:** デバイスの状態を管理し、ページングと問い合わせを処理し、セキュリティのために保存したリンクキーを管理します。
+具体的な実装と対応機能は、Bluetooth の種類とチップによって異なります。
 
 
 **ホストスタック**
 
-ホストスタックは、アプリケーションとのやり取りのための上位プロトコルを実装します。次の要素を含みます。
+ホストスタックには、次のプロトコルとプロファイルが含まれます。
 
-- **L2CAP（論理リンク制御および適応プロトコル）:** データの分割、再構成、多重化を扱います。
+- **GAP （汎用アクセスプロファイル）:** デバイスの発見、接続の確立、デバイスのロールを管理します。
 
-- **SMP（セキュリティマネージャプロトコル）:** 認証、暗号化、安全なペアリングを扱います。
+- **L2CAP （論理リンク制御および適応プロトコル）:** 上位層プロトコルのデータを多重化し、転送します。
 
-- **GAP（汎用アクセスプロファイル）:** デバイスの発見と接続の確立を扱い、Bluetooth デバイスのロールとモードを定義します。
+- **ATT/GATT （属性プロトコル／汎用属性プロファイル）:** Bluetooth LE で、属性に基づくデータ交換に使います。
 
-- **ATT/GATT（属性プロトコル／汎用属性プロファイル）:** サービスとキャラクタリスティックを通じて、属性に基づくデータ交換を実装します。主に Bluetooth LE で使います。
+- **SMP （セキュリティマネージャプロトコル）:** Bluetooth LE で、ペアリングとセキュリティに使います。
 
-- **SDP（サービス発見プロトコル）:** デバイスが利用可能なサービスを公開し、探索できるようにします。主に Bluetooth Classic で使います。
+- **SDP （サービス発見プロトコル）:** Bluetooth Classic で、サービス発見に使います。
 
-
-.. only:: esp32
-
-   Bluetooth のホストとコントローラは、同じデバイスに実装することも、別々のデバイスに実装することもできます。{IDF_TARGET_NAME} はどちらの方式にも対応します。図 :ref:`bt-host-controller-structure` は、典型的なアプリケーション構成を示します。
-
-   .. _bt-host-controller-structure:
-
-   .. figure:: ../../../_static/bt-host-controller-structure.png
-       :align: center
-       :width: 70%
-       :alt: {IDF_TARGET_NAME} の Bluetooth ホストとコントローラの構成
-
-       {IDF_TARGET_NAME} の Bluetooth ホストとコントローラの構成
+ホストとコントローラは、通常は同じチップ上で動作します。その場合、ESP-IDF は VHCI （Virtual Host Controller Interface） を介して両者を接続します。チップはコントローラのみとしても動作でき、その場合ホストは別のデバイス上で動作します。
 
 
-   - **シナリオ 1（ESP-IDF の既定）**
+ESP-IDF のホスト実装
+--------------------
 
-     Bluetooth ホストとして Bluedroid を使い、VHCI（ソフトウェアで実装した仮想 HCI）がホストとコントローラの通信を仲介します。Bluedroid とコントローラはどちらも同じデバイス（つまり {IDF_TARGET_NAME} チップ）上で動作するため、外部のホストデバイスは不要です。
+ESP-IDF は、ESP-Bluedroid と ESP-NimBLE の 2 つのホスト実装を提供します。ESP-Bluedroid が既定のホストです。ESP-NimBLE は、ESP-Bluedroid よりもヒープメモリとフラッシュメモリの使用量が少なくて済みます。
 
-   - **シナリオ 2（コントローラのみのモード）**
+.. only:: SOC_BT_CLASSIC_SUPPORTED
 
-     {IDF_TARGET_NAME} は Bluetooth コントローラとしてのみ動作します。外部のホストデバイス（BlueZ を載せた Linux PC や、Bluedroid を載せた Android デバイスなど）が Bluetooth の処理を管理します。
+   ESP-Bluedroid は Bluetooth Classic と Bluetooth LE に対応します。ESP-NimBLE は Bluetooth LE のみに対応します。
 
-   - **シナリオ 3（試験／認証）**
+.. only:: not SOC_BT_CLASSIC_SUPPORTED
 
-     シナリオ 2 と似ていますが、Bluetooth 認定機関（BQB）によるコントローラの試験または認証に使います。{IDF_TARGET_NAME} チップは、UART 経由で試験ツールに接続します。
+   {IDF_TARGET_NAME} では、ESP-Bluedroid と ESP-NimBLE は Bluetooth LE のみに対応します。
+
+.. only:: SOC_BLE_SUPPORTED
+
+   :doc:`Bluetooth LE の概要 <../ble/overview>` では、2 つのホストを比較しています。:doc:`ESP ホストの主要機能の対応状況 <../ble/host-feature-support-status>` では、各ホストにおける主要機能の対応状況を示します。
 
 
 Bluetooth の動作環境
 --------------------
 
-ESP-IDF の Bluetooth 実装は FreeRTOS 環境で動作し、Bluetooth のタスクは機能と優先度に応じて割り当てられます。コントローラタスクはリアルタイム性が求められるため最も高い優先度を持ちます。ただし、CPU コア間の処理を調整する一部のプロセス間通信（IPC）タスクは除きます。
-
-.. only:: esp32
-
-   {IDF_TARGET_NAME} はデュアルコアの FreeRTOS 上で動作します。コントローラタスクの優先度は、2 つの CPU コア間の通信を管理する IPC タスクに次いで最も高くなります。既定の Bluetooth ホストである Bluedroid は、BTC、BTU、HCI の 3 つのタスクからなります。
+有効にすると、Bluetooth ホストは 1 つ以上の FreeRTOS タスクで動作します。ESP-Bluedroid はホストの処理を複数のタスクに分散し、ESP-NimBLE は単一のホストタスクを使います。
 
 
-Bluedroid
----------
+関連ドキュメント
+----------------
 
-.. only:: SOC_BT_CLASSIC_SUPPORTED
+.. only:: SOC_BLE_SUPPORTED
 
-   ESP-Bluedroid は、Android の Bluedroid スタックを改変したもので、Bluetooth Classic と Bluetooth LE の両方に対応します。次の 2 つの層からなります。
-
-.. only:: not SOC_BT_CLASSIC_SUPPORTED
-
-   ESP-Bluedroid は、Android の Bluedroid スタックを改変したものです。{IDF_TARGET_NAME} では、Bluetooth LE のみに対応します。次の 2 つの層からなります。
-
-- **Bluetooth 上位層（BTU）:** 中核プロトコル（L2CAP、GATT、SMP など）を実装します。
-- **Bluetooth トランスポートコントローラ層（BTC）:** アプリケーションレベルの API を提供し、プロファイルを管理します。
+   - Bluetooth LE の紹介とアプリケーション例については、:doc:`Bluetooth LE 入門 <../ble/get-started/ble-introduction>` を参照してください。
 
 .. only:: SOC_BT_CLASSIC_SUPPORTED
 
-   **用途:** Bluetooth Classic と Bluetooth LE の両方が必要なアプリケーションに推奨します。
+   - Bluetooth Classic のプロファイル、プロトコル、アプリケーション例については、:doc:`Bluetooth Classic <../classic-bt/overview>` を参照してください。
+
+.. only:: SOC_BLE_MESH_SUPPORTED
+
+   - Bluetooth LE Mesh については、:doc:`ESP-BLE-MESH <../esp-ble-mesh/ble-mesh-index>` を参照してください。
+
+.. only:: SOC_BLE_AUDIO_SUPPORTED
+
+   - Bluetooth LE Audio については、:doc:`Bluetooth LE Audio <../esp-ble-audio/ble-audio-index>` を参照してください。
 
 
-OS への適応
-^^^^^^^^^^^
-
-Bluedroid は、システム関連の機能を適応させることで FreeRTOS と統合します。
-
-- **タイマー（Alarm）:** FreeRTOS のタイマーを Alarm として包み、特定のタスクを起動するタイマーを開始するために使います。
-
-- **タスク（Thread）:** POSIX のスレッドの代わりに FreeRTOS のタスクを使い、FreeRTOS のキューでタスクを起動します（ウェイクアップします）。
-
-- **Future Await/Ready（セマフォ）:** ``xSemaphoreTake`` を ``future_await`` として、``xSemaphoreGive`` を ``future_ready`` として包みます。これらの関数は、同じタスクのコンテキストから呼び出さないでください。
-
-- **アロケータ（malloc/free）:** 標準ライブラリの ``malloc/free`` を、メモリを確保（malloc）または解放する ``Allocator`` 関数として包みます。
-
-
-Bluedroid のディレクトリ構成
-^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-ESP-IDF のディレクトリ *component/bt/host/bluedroid* には、次のサブフォルダがあります。
-
-
-.. code-block:: text
-
-    ├── api
-    ├── bta
-    ├── btc
-    ├── common/include/common
-    ├── config
-    ├── device
-    ├── external/sbc
-    ├── hci
-    ├── main
-    ├── stack
-    └── Kconfig.in
-
-
-各サブフォルダの詳細は、次の表のとおりです。
-
-.. list-table:: ESP-IDF の *component/bt/host/bluedroid* の説明
-    :header-rows: 1
-    :widths: 20 80
-
-    * - **サブフォルダ**
-      - **説明**
-    * - *api*
-      - API のディレクトリです。コントローラに関連するものを除く、すべての API を含みます。
-    * - *bta*
-      - Bluetooth 適応層です。ホスト内の一部の下位プロトコルのインターフェースに合わせます。
-    * - *btc*
-      - Bluetooth 制御層です。ホスト内の上位プロトコル（プロファイルを含む）とその他の処理を制御します。
-    * - *common*
-      - プロトコルスタックの共通ヘッダーファイルです。
-    * - *config*
-      - プロトコルスタックの一部のパラメータを設定します。
-    * - *device*
-      - コントローラのデバイス制御に関する処理です。たとえば、コントローラが処理する基本的な HCI コマンドのセットなどです。
-    * - *external*
-      - Bluetooth 自体には直接関係しませんが、利用するコードです。たとえば、SBC コーデックのソフトウェアなどです。
-    * - *hci*
-      - HCI 層のプロトコルです。
-    * - *main*
-      - メインプログラムです（主に処理の開始と停止を行います）。
-    * - *stack*
-      - ホスト内の下位プロトコルスタックです（GAP、ATT、GATT、SDP、SMP など）。
-    * - *Kconfig.in*
-      - Menuconfig のファイルです。
+.. |supported| image:: ../../../_static/ble/feature_status/supported.svg
+   :class: align-center
+   :width: 65px
+   :height: 20px
+.. |unsupported| image:: ../../../_static/ble/feature_status/unsupported.svg
+   :class: align-center
+   :width: 79px
+   :height: 20px

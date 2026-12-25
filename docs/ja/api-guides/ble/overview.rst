@@ -19,7 +19,7 @@
 
 ESP-IDF の Bluetooth LE スタックは階層構造で、{IDF_TARGET_NAME} シリーズのチップ上で Bluetooth の機能を実現します。構成を次の図に示します。
 
-.. only:: esp32 or esp32s3 or esp32c3 or esp32c6 or esp32c5 or esp32c61
+.. only:: esp32 or esp32s3 or esp32s31 or esp32c3 or esp32c6 or esp32c5 or esp32c61
 
     .. figure:: ../../../_static/bluetooth-architecture.png
         :align: center
@@ -76,6 +76,14 @@ ESP-IDF の Bluetooth LE スタックは階層構造で、{IDF_TARGET_NAME} シ�
       - Y
       - \–
       - \–
+      - Y
+    * - ESP32-S31
+      - Y
+      - Y
+      - Y
+      - Y
+      - Y
+      - Y
       - Y
     * - ESP32-C2
       - Y
@@ -151,7 +159,7 @@ ESP Bluetooth コントローラー
 
 - どちらも Bluetooth LE に対応していますが、ESP-NimBLE の方がヒープとフラッシュの使用量が少なくて済みます。
 
-.. only:: esp32
+.. only:: SOC_BT_CLASSIC_SUPPORTED
 
   - ESP-Bluedroid は Bluetooth Classic と Bluetooth LE の両方に対応し、ESP-NimBLE は Bluetooth LE のみに対応しています。
 
@@ -160,11 +168,11 @@ ESP-Bluedroid
 
 ESP-Bluedroid は、Android 標準の Bluetooth スタックである Bluedroid を改変したものです。Bluetooth Upper Layer （BTU）と Bluetooth Transport Controller 層（BTC）の 2 層で構成されます。BTU 層は、L2CAP、GATT/ATT、SMP、GAP などの下位の Bluetooth プロトコルと、その他のプロファイルを処理します。BTU 層は、「bta」で始まるインターフェースを提供します。BTC 層は、アプリケーション層へ「esp」で始まるインターフェースを提供し、GATT ベースのプロファイルの処理や、その他の処理を担います。API はすべて ESP_API 層にあります。開発するときは、「esp」で始まる Bluetooth LE の API を使ってください。
 
-.. only:: esp32
+.. only:: SOC_BT_CLASSIC_SUPPORTED
 
   {IDF_TARGET_NAME} 向けの ESP-Bluedroid は、Bluetooth Classic と Bluetooth LE に対応しています。
 
-.. only:: not esp32
+.. only:: not SOC_BT_CLASSIC_SUPPORTED
 
   {IDF_TARGET_NAME} 向けの ESP-Bluedroid は Bluetooth LE のみに対応しています。Bluetooth Classic には対応していません。
 

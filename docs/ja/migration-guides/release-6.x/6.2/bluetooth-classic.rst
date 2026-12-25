@@ -111,13 +111,15 @@ Bluedroid
 
         - ``esp_a2d_sink_set_active_device()`` は、``conn_hdl`` より前にスタックの状態を確認します。スタックが無効なとき、または非初期化の途中に不正なハンドルを渡すと、``ESP_ERR_INVALID_STATE`` を返します。以前は ``ESP_ERR_INVALID_ARG`` を返していました。
 
+        - 内部コーデックを使うとき （``CONFIG_BT_A2DP_USE_EXTERNAL_CODEC`` が無効）、``esp_a2d_sink_register_stream_endpoint()`` と ``esp_a2d_source_register_stream_endpoint()`` は ``ESP_ERR_NOT_SUPPORTED`` を返します。その構成では、スタックは符号化されたフレームを渡さないため、``esp_a2d_sink_register_audio_data_callback()`` も ``ESP_ERR_NOT_SUPPORTED`` を返します。外部コーデックが有効なとき、スタックには PCM コーデックがないため、``esp_a2d_sink_register_data_callback()`` と ``esp_a2d_source_register_data_callback()`` は ``ESP_ERR_NOT_SUPPORTED`` を返します。以前は、各呼び出しは ``ESP_OK`` を返し、何も保存しませんでした。戻り値を調べるコードは、いまは ``ESP_ERR_NOT_SUPPORTED`` を見ます。
+
     - :component_file:`/bt/host/bluedroid/api/include/api/esp_avrc_api.h`
 
         - ``*_by_handle`` の AVRCP コントローラ送信 API は、トランザクションラベル ``0`` から ``ESP_USER_AVRC_TRANS_LABEL_MAX`` （13） を受け付けます。ラベル ``14`` と ``15`` は、スタック用に予約されています （A2DP シンクのアクティブデバイスに対する再生と一時停止、Play/Pause）。これらの API に 14 または 15 を渡すと、``ESP_ERR_INVALID_ARG`` を返します。非推奨の送信 API は、引き続き ``0`` から ``ESP_AVRC_TRANS_LABEL_MAX`` （15） を受け付けます。
 
         - AVRCP の CT と TG のコールバックにある ``conn_hdl`` は、``esp_avrc_conn_hdl_t`` になりました。無効値は ``ESP_AVRC_INVALID_CONN_HDL`` です。以前は ``esp_a2d_conn_hdl_t`` であり、同じ相手の A2DP 接続から埋められていました。AVRCP が A2DP より先に接続したとき、``ESP_AVRC_CT_CONNECTION_STATE_EVT`` は ``conn_hdl`` として 0 を報告することがよくありました。相手に一致する A2DP リンクがないとき、応答イベントも 0 を報告していました。
 
-        - ハンドルは、``ESP_AVRC_CT_CONNECTION_STATE_EVT`` または ``ESP_AVRC_TG_CONNECTION_STATE_EVT`` で報告される ``conn_hdl`` になりました。A2DP には依存しません。セッションスロット （通常は ``1`` から ``N``） について、そのスロットの切断と再接続をまたいでも同じ値のままです。``remote_bda`` と組にして使ってください。切断のあと、別の相手が同じスロットと同じハンドルを再利用できます。カバーアート （Cover Art） のコールバックは ``conn_hdl`` を持たず、変わっていません。
+        - ハンドルは、``ESP_AVRC_CT_CONNECTION_STATE_EVT`` または ``ESP_AVRC_TG_CONNECTION_STATE_EVT`` で報告される ``conn_hdl`` になりました。A2DP には依存しません。セッションスロット （通常は ``1`` から ``N``） について、そのスロットの切断と再接続をまたいでも同じ値のままです。``remote_bda`` と組にして使ってください。切断のあと、別の相手が同じスロットと同じハンドルを再利用できます。
 
         - ``esp_avrc_ct_send_*_by_handle()`` と ``esp_avrc_tg_send_rn_rsp_by_handle()`` は、このハンドルを取ります。``ESP_AVRC_INVALID_CONN_HDL`` を渡すと ``ESP_ERR_INVALID_ARG`` を返します。A2DP の ``conn_hdl`` は有効な引数ではありません。ハンドルなしの非推奨の送信 API は変わっていません。アクティブな A2DP 相手の AVRCP セッションに作用し、アクティブな相手がいないときは、最初に接続した AVRCP セッションに作用します。それらの API だけを使い、``conn_hdl`` を読まないコードは、変更する必要はありません。
 
@@ -136,6 +138,42 @@ Bluedroid
                       esp_avrc_ct_send_get_rn_capabilities_cmd_by_handle(s_avrc_conn_hdl, tl);
                   }
                   break;
+
+        - カバーアートの接続、切断、画像取得は、同じ AVRCP ハンドルを取ります。以前のハンドルなし API は残り、非推奨です。
+
+            .. list-table::
+               :header-rows: 1
+               :widths: 50 50
+
+               * - 非推奨の API
+                 - 置き換え
+               * - ``esp_avrc_ct_cover_art_connect()``
+                 - ``esp_avrc_ct_cover_art_connect_by_handle()``
+               * - ``esp_avrc_ct_cover_art_disconnect()``
+                 - ``esp_avrc_ct_cover_art_disconnect_by_handle()``
+               * - ``esp_avrc_ct_cover_art_get_image_properties()``
+                 - ``esp_avrc_ct_cover_art_get_image_properties_by_handle()``
+               * - ``esp_avrc_ct_cover_art_get_image()``
+                 - ``esp_avrc_ct_cover_art_get_image_by_handle()``
+               * - ``esp_avrc_ct_cover_art_get_linked_thumbnail()``
+                 - ``esp_avrc_ct_cover_art_get_linked_thumbnail_by_handle()``
+
+        - ``ESP_AVRC_CT_COVER_ART_STATE_EVT`` （``cover_art_state``） と ``ESP_AVRC_CT_COVER_ART_DATA_EVT`` （``cover_art_data``） には、カバーアートイベントの相手を識別する ``remote_bda`` と ``conn_hdl`` （``esp_avrc_conn_hdl_t``） が含まれます。その ``conn_hdl`` を、カバーアートの ``*_by_handle`` API へ渡してください。A2DP のハンドルは有効な引数ではありません。
+        - ``esp_avrc_tg_init()`` は非推奨です。A2DP を初期化する前に、``esp_avrc_tg_init_with_cfg()`` と ``esp_avrc_tg_cfg_t`` を使ってください。``ESP_AVRC_TG_CFG_DEFAULT()`` （``app_settings`` は false） から始め、アプリケーションが Player Application Settings に対応するときは ``app_settings`` を設定します。非推奨の関数は引き続き ``ESP_AVRC_TG_CFG_DEFAULT()`` を使い、Player Application Settings の SDP ビットをクリアしたまま、それらのコマンドをすぐに拒否します。
+
+        - GetPlayStatus と GetElementAttributes は、常に ``ESP_AVRC_TG_GET_PLAY_STATUS_EVT`` と ``ESP_AVRC_TG_GET_ELEM_ATTR_EVT`` として転送されます。A2DP Source の Target SDP レコードは Category 1 を宣言し、AVRCP は Category 1 の Target に両方のコマンドへの対応を求めます。``ESP_AVRC_TG_INFORM_DISPLAY_CHARSET_EVT`` は、スタックが常に受け付けます。``esp_avrc_tg_cfg_t::app_settings`` を設定すると、AVRCP Target の SDP レコードで Player Application Settings を通知し、``ESP_AVRC_TG_LIST_PLAYER_APP_ATTR_EVT`` から ``ESP_AVRC_TG_GET_PLAYER_APP_VALUE_TEXT_EVT`` までと ``ESP_AVRC_TG_SET_PLAYER_APP_VALUE_EVT`` をアプリケーションへ転送します。アプリケーションは GetPlayStatus と GetElementAttributes に応答する必要があります。どちらかに応答しないと、スタックは約 800 ms 後に内部エラーで拒否します。
+
+        - 転送された各問い合わせ、または ``ESP_AVRC_TG_SET_PLAYER_APP_VALUE_EVT`` は、16 ビットのトランザクション ID ``trans_id`` を持ちます。800 ms 以内に、対応する ``esp_avrc_tg_send_xxx_rsp()`` API （``SetPlayerApplicationSettingValue`` なら ``esp_avrc_tg_send_set_app_value_rsp()`` ）、または ``esp_avrc_tg_send_meta_reject()`` で応答し、イベントで報告された ``esp_avrc_conn_hdl_t`` と ``trans_id`` を渡してください。``ESP_AVRC_TG_SEND_META_RSP_EVT`` は、応答が送られたか （``ESP_AVRC_TG_RSP_ACCEPTED`` ）、捨てられたかを報告します。アプリケーションが約 800 ms 以内に応答しないと、スタックはそのコマンドを内部エラーで拒否し、``ESP_AVRC_TG_RSP_REJECTED_TIMEOUT`` 付きの ``ESP_AVRC_TG_SEND_META_RSP_EVT`` を報告し、その ``trans_id`` に対する後の応答を捨てます。
+
+        - 長いテキストやメディア属性を含む応答が内部の応答バッファに収まらない場合、要求は再試行のために保留のまま、応答 API は ``ESP_ERR_INVALID_ARG`` を返します。その後スタック側の構築が失敗すると、要求を完了する前に Controller へ ``INTERNAL_ERR`` の拒否を送ります。
+
+        - ``ESP_AVRC_TG_SET_PLAYER_APP_VALUE_EVT`` （``set_app_value``）: ``trans_id`` が追加されました。``p_vals`` はコールバックのあいだだけ有効な一時バッファを指します。イベントを別のタスクへ渡す場合は、深いコピーをしてください。要求された属性と値がすべてローカルのプレーヤーで対応しているかを確認し、``esp_avrc_tg_send_set_app_value_rsp()`` または ``esp_avrc_tg_send_meta_reject(..., ESP_AVRC_META_STS_BAD_PARAM)`` を呼んでください。
+
+        - ``esp_avrc_tg_send_rn_rsp_by_handle()`` は、``ESP_AVRC_RN_VOLUME_CHANGE`` だけでなく、``ESP_AVRC_RN_CAP_ALLOWED_EVT`` のすべてのイベントに対応するようになりました。``esp_avrc_rn_param_t`` に ``sys_status`` と ``app_setting`` のメンバーが加わります。``app_setting`` は最大 ``ESP_AVRC_RN_APP_SETTING_MAX`` （8） 個の属性を持つため、共用体は 8 バイトから 20 バイトへ大きくなります。ソースコードには互換性がありますが、古いサイズに依存するビルド済みコードは再ビルドする必要があります。
+
+        - Controller は、List/GetCurrent/GetText の player-application-setting コマンドと InformDisplayableCharacterSet を送れます。応答は ``ESP_AVRC_CT_LIST_APP_ATTR_RSP_EVT`` から ``ESP_AVRC_CT_SET_PLAYER_APP_VALUE_RSP_EVT`` までです。``ESP_AVRC_RN_APP_SETTING_CHANGE`` も登録できるようになりました。これらの API を呼ばないアプリケーションは、以前の動作のままです。
+
+        - 新しい Player Application Settings の応答イベントには、要求のトランザクションラベル ``tl`` が含まれます。属性テキストと値テキストの応答は、応答ごとに 1 回、``num`` とすべてのテキスト項目とともに届けられるので、アプリケーションは同時の要求を対応付け、完了を検出できます。各テキスト項目は 31 バイトに制限され、必要なときは ``truncated`` を報告します。UTF-8 のテキストは、コードポイントの境界でのみ切り詰められます。
 
     - :component_file:`/bt/host/bluedroid/api/include/api/esp_spp_api.h`
 
@@ -234,7 +272,7 @@ Bluedroid
 
         - まだ接続を開いている途中であることは、単独のイベントでは報告されなくなりました。完了しないオープンは、``status`` が ``ESP_PAN_FAILURE`` である ``ESP_PAN_OPEN_EVT`` としてだけ報告されます。接続が完了したときは、``ESP_PAN_SUCCESS`` の ``ESP_PAN_OPEN_EVT`` が引き続き報告されます。
 
-    関数シグネチャは変わっていません。もともと有効だった引数は、要求が送られたとき、引き続き ``ESP_OK`` を返します。結果が ``ESP_OK`` かどうかだけを調べるコードは、変更する必要はありません。NULL ポインタの失敗を ``ESP_FAIL`` として扱うコードは、``ESP_ERR_INVALID_ARG`` も受け付ける必要があります。
+    関数シグネチャは変わっていません。もともと有効だった引数は、要求が送られたとき、引き続き ``ESP_OK`` を返します。結果が ``ESP_OK`` かどうかだけを調べるコードは、いま ``ESP_ERR_NOT_SUPPORTED`` を返す上記の A2DP 登録呼び出しを除き、変更する必要はありません。NULL ポインタの失敗を ``ESP_FAIL`` として扱うコードは、``ESP_ERR_INVALID_ARG`` も受け付ける必要があります。
 
     置き換えの例:
 

@@ -189,6 +189,8 @@ ESP-IDF の PSA Internal Trusted Storage （ITS）実装は、永続的な PSA C
 
 設定した範囲内の PSA 鍵 ID は登録されたバックエンドへルーティングされます。その他の鍵 ID（乱数シードなどの内部 PSA データを含む）は、引き続き既定の NVS バックエンドを使います。
 
+カスタムバックエンドでは、``nvs_flash`` コンポーネントがビルドに含まれている必要があります。コンポーネント（たとえば ``main``）の ``REQUIRES`` または ``PRIV_REQUIRES`` に追加してください。``nvs_flash`` がないと、ビルドはエラーで失敗します。このオプションは Linux ターゲットでは使えません。
+
 カスタムバックエンドの実装
 ^^^^^^^^^^^^^^^^^^^^^^^^^^
 
@@ -417,5 +419,5 @@ mbedTLS のデバッグ
 ``Component Config`` > ``mbedTLS`` では、既定で多くの Mbed TLS 機能が有効です。不要であれば無効にしてコードサイズを節約できます。詳細は :ref:`MbedTLS の機能 <minimizing_binary_mbedtls>` のドキュメントを参照してください。
 
 
-.. _`API Reference`: https://mbed-tls.readthedocs.io/projects/api/en/v4.1.1/
+.. _`API Reference`: https://mbed-tls.readthedocs.io/projects/api/en/v4.1.2/
 .. _`Knowledge Base`: https://mbed-tls.readthedocs.io/en/latest/kb/

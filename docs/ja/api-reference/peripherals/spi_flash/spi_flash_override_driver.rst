@@ -239,7 +239,7 @@ QE ビットは変更しないでください。さもないと QUAD モード�
 ハイパフォーマンスフラッシュ実装
 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
 
-ハイパフォーマンスモードは 80 MHz を超える周波数で動作します。フラッシュのデータシートの *DC Characteristics* セクションを確認し、80 MHz を超える周波数に到達できるアプローチを特定してください。一部の動作は `high performance file <https://github.com/espressif/esp-idf/blob/master/components/spi_flash/spi_flash_hpm_enable.c>`_ に既に定義されています。フラッシュが指定された動作を満たす場合は、``bootloader_flash_unlock`` セクションで紹介したようにリストを拡張してください。フラッシュの動作が異なる場合は新しい動作を追加し、動作テーブル ``spi_flash_hpm_enable_list`` を上書きしてください。
+ハイパフォーマンスモードは 80 MHz を超える周波数で動作します。フラッシュのデータシートの *DC Characteristics* セクションを確認し、80 MHz を超える周波数に到達できるアプローチを特定してください。一部の動作は `high performance file <https://github.com/espressif/esp-idf/blob/master/components/esp_mspi/spi_flash_hpm_enable.c>`_ に既に定義されています。フラッシュが指定された動作を満たす場合は、``bootloader_flash_unlock`` セクションで紹介したようにリストを拡張してください。フラッシュの動作が異なる場合は新しい動作を追加し、動作テーブル ``spi_flash_hpm_enable_list`` を上書きしてください。
 
 .. important::
 

@@ -548,6 +548,28 @@ ESP-IDF は上書き可能な追加の lwIP フックを提供しています。
    target_compile_options(${lwip} PRIVATE "-I${PROJECT_DIR}/main")
    target_compile_definitions(${lwip} PRIVATE "-DESP_IDF_LWIP_HOOK_FILENAME=\"my_hook.h\"")
 
+IPv4/IPv6 出力フック
+~~~~~~~~~~~~~~~~~~~~~
+
+ESP-IDF の lwIP ポートは、上流の lwIP にはない ``LWIP_HOOK_IP4_OUTPUT`` と ``LWIP_HOOK_IP6_OUTPUT`` を追加します。IPv4 フックは ``ip4_output_if_src()`` から、IPv6 フックは ``ip6_output_if_src()`` から呼ばれます。呼び出しは、IP ヘッダーが置かれたあと、パケットがループバック、フラグメント、または netif ドライバへ渡される前です。典型的な用途は、送信方向のファイアウォールと接続追跡です。
+
+フックは、``ESP_IDF_LWIP_HOOK_FILENAME`` で指定したアプリケーションのフックヘッダーに定義します。例は次のとおりです。
+
+.. code-block:: c
+
+   err_t my_ip4_output_hook(struct pbuf *p, const ip4_addr_t *src, const ip4_addr_t *dest,
+                            u8_t ttl, u8_t tos, u8_t proto, struct netif *netif,
+                            void *ip_options, u16_t optlen);
+   #define LWIP_HOOK_IP4_OUTPUT my_ip4_output_hook
+
+   err_t my_ip6_output_hook(struct pbuf *p, const ip6_addr_t *src, const ip6_addr_t *dest,
+                            u8_t hl, u8_t tc, u8_t nexth, struct netif *netif);
+   #define LWIP_HOOK_IP6_OUTPUT my_ip6_output_hook
+
+パケットを許可するには ``ERR_OK`` を返し、破棄するにはそれ以外の ``err_t`` を返します。**フックの中で pbuf を解放しないでください** 。多くの lwIP の呼び出し元は、返されたエラーにかかわらず ``ip*_output_if*()`` のあとで必ず ``pbuf_free()`` を呼ぶため、フックの中で解放すると二重解放になることがあります。
+
+これらのフックで送信パケットを記録し、必要なら破棄する TCP クライアントの全体は、:example:`protocols/sockets/lwip_filtered_host` の例を参照してください。
+
 ESP-IDF ビルドシステムからのカスタム lwIP オプション
 ++++++++++++++++++++++++++++++++++++++++++++++++++++
 

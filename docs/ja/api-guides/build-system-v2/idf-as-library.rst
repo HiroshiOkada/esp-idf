@@ -86,3 +86,8 @@ ESP-IDF の部分が明示されているため、同じプロジェクトで素
 .. note::
 
     この方法でライブラリを 1 つだけビルドするプロジェクトは、既定で IMMEDIATE の任意依存モードを使います。``idf_project_default`` と同じ、最小で v1 に近いコンポーネント集合にするには、``idf_project_init`` のあとでモードを DEFERRED に設定します。:ref:`cmakev2-optional-requires` を参照してください。
+
+別のビルドシステムから ESP-IDF を使う
+=====================================
+
+別のビルドシステム、または ESP-IDF を読み込まない CMake プロジェクトは、エクスポートを通じて ESP-IDF のライブラリを使えます。``idf_export_library`` は、``idf_build_library`` で作ったライブラリのコンパイルフラグとリンク行を GCC のレスポンスファイルとして書き出し、pkg-config ファイル、CMake パッケージ、Meson の machine ファイルも書き出します。``STANDALONE`` を付けると、ヘッダーファイル、アーカイブ、リンカスクリプトもコピーするので、エクスポートを移動して ESP-IDF なしで使えます。:example:`idf_export の例 <build_system/cmakev2/features/idf_export>` は、:example:`app <build_system/cmakev2/features/idf_export/app>` のアプリケーションを GNU Make、CMake、Meson でビルドします。
